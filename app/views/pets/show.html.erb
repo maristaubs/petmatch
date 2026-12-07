@@ -1,0 +1,32 @@
+<div class="container my-4">
+  <h1><%= @pet.nome %></h1>
+  <p><%= @pet.especie %>, porte <%= @pet.porte %>, <%= @pet.idade %> anos, <%= @pet.sexo %></p>
+  <p><%= @pet.personalidade %></p>
+
+  <ul>
+    <li>Vacinado: <%= @pet.vacinado ? "sim" : "não" %></li>
+    <li>Castrado: <%= @pet.castrado ? "sim" : "não" %></li>
+    <li>Vermifugado: <%= @pet.vermifugado ? "sim" : "não" %></li>
+    <li>Convive com crianças: <%= @pet.convive_com_criancas ? "sim" : "não" %></li>
+    <li>Convive com cachorros: <%= @pet.convive_com_cachorros ? "sim" : "não" %></li>
+    <li>Convive com gatos: <%= @pet.convive_com_gatos ? "sim" : "não" %></li>
+    <li>Se adapta a apartamento: <%= @pet.se_adapta_a_ape ? "sim" : "não" %></li>
+  </ul>
+
+  <p>Quem cuida: <%= @pet.user.nome_publico %></p>
+
+  <% if !user_signed_in? %>
+    <%= link_to "Entre para adotar", new_user_session_path, class: "btn btn-primary" %>
+  <% elsif @pet.user == current_user %>
+    <p>Este pet é seu.</p>
+  <% elsif current_user.adoptions.empty? %>
+    <%= link_to "Quero adotar", new_adoption_path, class: "btn btn-primary" %>
+  <% else %>
+    <%= simple_form_for [@pet, @match] do |f| %>
+      <%= f.association :adoption, collection: current_user.adoptions,
+                                   label_method: ->(adoption) { adoption.address.completo },
+                                   label: "Para qual casa?", include_blank: false %>
+      <%= f.button :submit, "Quero adotar", class: "btn btn-primary" %>
+    <% end %>
+  <% end %>
+</div>

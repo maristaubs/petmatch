@@ -1,0 +1,11 @@
+<div class="container my-4">
+  <h1>Endereço</h1>
+
+  <%= simple_form_for @address do |f| %>
+    <%= f.input :cep, label: "CEP" %>
+    <%= f.input :rua %>
+    <%= f.input :numero, label: "Número" %>
+    <%= f.input :cidade %>
+    <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
+  <% end %>
+</div>

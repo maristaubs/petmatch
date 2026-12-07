@@ -1,0 +1,20 @@
+<div class="container my-4">
+  <h1>Pets para adoção</h1>
+
+  <% if @adoption %>
+    <p>Mostrando os pets que combinam com o seu pedido: <%= @adoption.especie_procurada %>, porte <%= @adoption.porte_procurado %>.</p>
+  <% elsif user_signed_in? %>
+    <p><%= link_to "Conte como é a sua casa", new_adoption_path %> para ver os pets que combinam com você.</p>
+  <% end %>
+
+  <% if @pets.empty? %>
+    <p>Nenhum pet combina com o seu pedido agora.</p>
+  <% end %>
+
+  <% @pets.each do |pet| %>
+    <div class="border rounded p-3 mb-3">
+      <h2><%= link_to pet.nome, pet_path(pet) %></h2>
+      <p><%= pet.especie %>, porte <%= pet.porte %>, <%= pet.idade %> anos, <%= pet.sexo %></p>
+    </div>
+  <% end %>
+</div>

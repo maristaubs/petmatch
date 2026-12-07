@@ -1,0 +1,44 @@
+class AdoptionsController < ApplicationController
+  def index
+    @adoptions = current_user.adoptions
+  end
+
+  def new
+    # o pedido precisa de uma casa: se a pessoa ainda não tem endereço, cadastra primeiro
+    if current_user.addresses.empty?
+      redirect_to new_address_path
+    else
+      @adoption = Adoption.new
+    end
+  end
+
+  def create
+    @adoption = Adoption.new(adoption_params)
+    @adoption.user = current_user
+    if @adoption.save
+      redirect_to pets_path
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+    @adoption = current_user.adoptions.find(params[:id])
+  end
+
+  def update
+    @adoption = current_user.adoptions.find(params[:id])
+    if @adoption.update(adoption_params)
+      redirect_to adoptions_path
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def adoption_params
+    params.require(:adoption).permit(:address_id, :especie_procurada, :porte_procurado, :idade_procurada,
+                                     :tipo_moradia, :tem_criancas, :tem_cachorros, :tem_gatos, :distancia_maxima)
+  end
+end

@@ -1,0 +1,19 @@
+<div class="container my-4">
+  <h1>Matches</h1>
+
+  <h2>Pedidos que eu fiz</h2>
+  <% if @meus_pedidos.empty? %>
+    <p>Você ainda não pediu para adotar nenhum pet. <%= link_to "Ver pets", pets_path %></p>
+  <% end %>
+  <% @meus_pedidos.each do |match| %>
+    <p><%= link_to match.pet.nome, match_path(match) %>: <%= match.status %></p>
+  <% end %>
+
+  <h2>Pedidos para os meus pets</h2>
+  <% if @pedidos_recebidos.empty? %>
+    <p>Nenhum pedido por enquanto.</p>
+  <% end %>
+  <% @pedidos_recebidos.each do |match| %>
+    <p><%= link_to "#{match.adoption.user.nome} quer adotar #{match.pet.nome}", match_path(match) %>: <%= match.status %></p>
+  <% end %>
+</div>

@@ -1,0 +1,20 @@
+<div class="container my-4">
+  <h1>Cadastrar um pet</h1>
+
+  <%= simple_form_for @pet do |f| %>
+    <%= f.input :nome %>
+    <%= f.input :especie, collection: ["cachorro", "gato"] %>
+    <%= f.input :porte, collection: ["pequeno", "médio", "grande"] %>
+    <%= f.input :idade, label: "Idade (anos)" %>
+    <%= f.input :sexo, collection: ["macho", "fêmea"] %>
+    <%= f.input :personalidade %>
+    <%= f.input :vacinado %>
+    <%= f.input :castrado %>
+    <%= f.input :vermifugado %>
+    <%= f.input :convive_com_criancas, label: "Convive com crianças" %>
+    <%= f.input :convive_com_cachorros %>
+    <%= f.input :convive_com_gatos %>
+    <%= f.input :se_adapta_a_ape, label: "Se adapta a apartamento" %>
+    <%= f.button :submit, "Cadastrar", class: "btn btn-primary" %>
+  <% end %>
+</div>

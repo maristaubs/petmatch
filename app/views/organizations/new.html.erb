@@ -1,0 +1,9 @@
+<div class="container my-4">
+  <h1>Cadastrar ONG</h1>
+
+  <%= simple_form_for @organization do |f| %>
+    <%= f.input :nome, label: "Nome da ONG" %>
+    <%= f.input :sobre, label: "Sobre a ONG" %>
+    <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
+  <% end %>
+</div>
