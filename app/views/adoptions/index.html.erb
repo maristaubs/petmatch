@@ -5,6 +5,7 @@
     <div class="border rounded p-3 mb-3">
       <p><%= adoption.address.completo %></p>
       <p><%= adoption.especie_procurada %>, porte <%= adoption.porte_procurado %>, <%= adoption.idade_procurada %></p>
+      <%= link_to "Ver pets para este pedido", pets_path(adoption_id: adoption.id) %> |
       <%= link_to "Editar", edit_adoption_path(adoption) %>
     </div>
   <% end %>

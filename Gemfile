@@ -74,3 +74,5 @@ group :test do
 end
 
 gem "faker", "~> 3.8"
+
+gem "geocoder", "~> 1.8"

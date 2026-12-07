@@ -14,6 +14,9 @@
   </ul>
 
   <p>Quem cuida: <%= @pet.user.nome_publico %></p>
+  <% if @adoption && @pet.endereco&.geocoded? && @adoption.address.geocoded? %>
+    <p><%= @adoption.address.distance_to(@pet.endereco).round(1) %> km de você</p>
+  <% end %>
 
   <% if !user_signed_in? %>
     <%= link_to "Entre para adotar", new_user_session_path, class: "btn btn-primary" %>

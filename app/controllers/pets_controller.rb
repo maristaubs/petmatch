@@ -5,20 +5,35 @@ class PetsController < ApplicationController
     @pets = Pet.where(status: "disponível")
 
     # se a pessoa já tem um pedido de adoção, mostra só os pets que combinam
-    @adoption = current_user.adoptions.last if user_signed_in?
+    if user_signed_in?
+      @adoption = params[:adoption_id] ? current_user.adoptions.find(params[:adoption_id]) : current_user.adoptions.last
+    end
     if @adoption
       @pets = @pets.where(especie: @adoption.especie_procurada) unless @adoption.especie_procurada == "tanto faz"
       @pets = @pets.where(porte: @adoption.porte_procurado)
+
+      # só os pets de quem mora dentro da distância que a pessoa escolheu
+      casa = @adoption.address
+      if casa.geocoded?
+        perto = Address.near([casa.latitude, casa.longitude], @adoption.distancia_maxima || 10)
+        @pets = @pets.where(user_id: perto.map(&:user_id))
+      end
     end
   end
 
   def show
     @pet = Pet.find(params[:id])
     @match = Match.new
+    @adoption = current_user.adoptions.last if user_signed_in?
   end
 
   def new
-    @pet = Pet.new
+    # o pet fica no endereço de quem cuida: sem endereço, cadastra primeiro
+    if current_user.addresses.empty?
+      redirect_to new_address_path(para: "pet")
+    else
+      @pet = Pet.new
+    end
   end
 
   def create

@@ -2,6 +2,7 @@
   <h1>Endereço</h1>
 
   <%= simple_form_for @address do |f| %>
+    <%= hidden_field_tag :para, params[:para] %>
     <%= f.input :cep, label: "CEP" %>
     <%= f.input :rua %>
     <%= f.input :numero, label: "Número" %>
