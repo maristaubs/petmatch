@@ -62,6 +62,20 @@ Adoption.create!(
   tipo_moradia: "casa com quintal", tem_criancas: false, tem_cachorros: true, tem_gatos: false, distancia_maxima: 30
 )
 
+18.times do |index|
+  user = User.create!(email: "adotante#{index + 1}@petmatch.com", password: "123456", nome: Faker::Name.name)
+  casa = Address.create!(user: user, rua: ruas.sample, numero: rand(10..2000).to_s, cidade: "São Paulo", cep: Faker::Address.zip_code)
+  Adoption.create!(
+    user: user, address: casa,
+    especie_procurada: ["cachorro", "gato", "tanto faz"].sample,
+    porte_procurado: ["pequeno", "médio", "grande"].sample,
+    idade_procurada: ["filhote", "adulto", "idoso"].sample,
+    tipo_moradia: ["apartamento", "casa", "casa com quintal"].sample,
+    tem_criancas: [true, false].sample, tem_cachorros: [true, false].sample, tem_gatos: [true, false].sample,
+    distancia_maxima: [5, 10, 20, 30].sample
+  )
+end
+
 puts "Criando os pets..."
 nomes = [
   "Marie", "Mel", "Lilica", "Bidu", "Luna", "Café", "Nina", "Tufão", "Paçoca", "Pipoca",
