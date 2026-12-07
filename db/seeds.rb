@@ -97,11 +97,69 @@ end
 
 puts "Criando os pets..."
 nomes = [
-  "Marie", "Mel", "Lilica", "Bidu", "Luna", "Café", "Nina", "Tufão", "Paçoca", "Pipoca",
-  "Amora", "Thor", "Frida", "Bolinha", "Pandora", "Chico", "Mingau", "Fumaça", "Pretinha", "Tobias",
-  "Belinha", "Zeca", "Jujuba", "Sushi", "Pérola", "Caramelo", "Pingo", "Lola", "Bento", "Cacau",
-  "Nescau", "Biscoito", "Mia", "Simba", "Fubá", "Toddy", "Princesa", "Rex", "Kiara", "Bob"
+  { nome: "Marie", especie: "gato", sexo: "fêmea" },
+  { nome: "Mel", especie: "cachorro", sexo: "fêmea" },
+  { nome: "Lilica", especie: "cachorro", sexo: "fêmea" },
+  { nome: "Bidu", especie: "cachorro", sexo: "macho" },
+  { nome: "Luna", especie: "gato", sexo: "fêmea" },
+  { nome: "Nina", especie: "gato", sexo: "fêmea" },
+  { nome: "Tufão", especie: "cachorro", sexo: "macho" },
+  { nome: "Paçoca", especie: "cachorro", sexo: "macho" },
+  { nome: "Amora", especie: "gato", sexo: "fêmea" },
+  { nome: "Thor", especie: "cachorro", sexo: "macho" },
+  { nome: "Frida", especie: "gato", sexo: "fêmea" },
+  { nome: "Pandora", especie: "gato", sexo: "fêmea" },
+  { nome: "Chico", especie: "cachorro", sexo: "macho" },
+  { nome: "Mingau", especie: "gato", sexo: "macho" },
+  { nome: "Pretinha", especie: "cachorro", sexo: "fêmea" },
+  { nome: "Tobias", especie: "gato", sexo: "macho" },
+  { nome: "Belinha", especie: "cachorro", sexo: "fêmea" },
+  { nome: "Zeca", especie: "cachorro", sexo: "macho" },
+  { nome: "Jujuba", especie: "gato", sexo: "fêmea" },
+  { nome: "Pérola", especie: "gato", sexo: "fêmea" },
+  { nome: "Caramelo", especie: "cachorro", sexo: "macho" },
+  { nome: "Pingo", especie: "cachorro", sexo: "macho" },
+  { nome: "Lola", especie: "gato", sexo: "fêmea" },
+  { nome: "Bento", especie: "cachorro", sexo: "macho" },
+  { nome: "Cacau", especie: "gato", sexo: "fêmea" },
+  { nome: "Mia", especie: "gato", sexo: "fêmea" },
+  { nome: "Simba", especie: "gato", sexo: "macho" },
+  { nome: "Toddy", especie: "cachorro", sexo: "macho" },
+  { nome: "Princesa", especie: "cachorro", sexo: "fêmea" },
+  { nome: "Rex", especie: "cachorro", sexo: "macho" },
+  { nome: "Kiara", especie: "gato", sexo: "fêmea" },
+  { nome: "Bob", especie: "cachorro", sexo: "macho" },
+  { nome: "Ozzy", especie: "cachorro", sexo: "macho" },
+  { nome: "Tico", especie: "cachorro", sexo: "macho" },
+  { nome: "Xani", especie: "gato", sexo: "fêmea" },
+  { nome: "Boris", especie: "cachorro", sexo: "macho" },
+  { nome: "Brutus", especie: "cachorro", sexo: "macho" },
+  { nome: "Beethoven", especie: "cachorro", sexo: "macho" },
+  { nome: "Mozart", especie: "gato", sexo: "macho" },
+  { nome: "Junior", especie: "cachorro", sexo: "macho" },
+  { nome: "Ruby", especie: "gato", sexo: "fêmea" },
+  { nome: "Marley", especie: "cachorro", sexo: "macho" },
+  { nome: "Sebastião", especie: "gato", sexo: "macho" },
+  { nome: "Frajola", especie: "gato", sexo: "macho" },
+  { nome: "Celso", especie: "cachorro", sexo: "macho" },
+  { nome: "Mollie", especie: "cachorro", sexo: "fêmea" },
+  { nome: "Eddie", especie: "cachorro", sexo: "macho" },
+  { nome: "Candy", especie: "gato", sexo: "fêmea" },
+  { nome: "Madona", especie: "gato", sexo: "fêmea" },
+  { nome: "Dara", especie: "cachorro", sexo: "fêmea" },
+  { nome: "Safira", especie: "gato", sexo: "fêmea" },
+  { nome: "Magnus", especie: "cachorro", sexo: "macho" },
+  { nome: "Hulk", especie: "cachorro", sexo: "macho" },
+  { nome: "Romeu", especie: "gato", sexo: "macho" },
+  { nome: "Meg", especie: "cachorro", sexo: "fêmea" },
+  { nome: "Zeus", especie: "cachorro", sexo: "macho" },
+  { nome: "Jade", especie: "gato", sexo: "fêmea" },
+  { nome: "Chloe", especie: "gato", sexo: "fêmea" },
+  { nome: "Fred", especie: "cachorro", sexo: "macho" },
+  { nome: "Maia", especie: "gato", sexo: "fêmea" }
 ]
+# Mixa os nomes para evitar repetições entre os pets
+nomes_disponiveis = nomes.shuffle
 
 personalidades = [
   "Gosta de colo, de carinho atrás da orelha e de dormir perto da janela.",
@@ -116,15 +174,15 @@ personalidades = [
   "Fica na dele com estranhos, mas é muito apegado a quem cuida."
 ]
 
-60.times do
+nomes.each do |dados|
   porte = ["pequeno", "médio", "grande"].sample
-  Pet.create!(
+ Pet.create!(
     user: cuidadores.sample,
-    nome: nomes.sample,
-    especie: ["cachorro", "gato"].sample,
+    nome: dados[:nome],
+    especie: dados[:especie],
     porte: porte,
     idade: rand(1..15),
-    sexo: ["macho", "fêmea"].sample,
+    sexo: dados[:sexo],
     personalidade: personalidades.sample,
     vacinado: [true, true, false].sample,
     castrado: [true, true, false].sample,
