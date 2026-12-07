@@ -2,7 +2,10 @@ Faker::Config.locale = "pt-BR"
 
 puts "Apagando os dados antigos..."
 Match.destroy_all
+Adoption.destroy_all
 Pet.destroy_all
+Address.destroy_all
+Organization.destroy_all
 User.destroy_all
 
 # Ruas de verdade em São Paulo, para o mapa e a distância funcionarem depois
@@ -23,35 +26,40 @@ puts "Criando quem cuida dos pets..."
 cuidadores = []
 
 ongs.each_with_index do |ong, index|
-  cuidadores << User.create!(
-    email: "ong#{index + 1}@petmatch.com", password: "123456",
-    nome: Faker::Name.first_name, tipo: "cuidador", nome_organizacao: ong,
-    sobre: "Resgata pets desde #{rand(2005..2022)}.",
-    cidade: "São Paulo", endereco: "#{ruas.sample}, #{rand(10..2000)}, São Paulo"
-  )
+  user = User.create!(email: "ong#{index + 1}@petmatch.com", password: "123456", nome: Faker::Name.first_name)
+  Organization.create!(user: user, nome: ong, sobre: "Resgata pets desde #{rand(2005..2022)}.")
+  Address.create!(user: user, rua: ruas.sample, numero: rand(10..2000).to_s, cidade: "São Paulo", cep: Faker::Address.zip_code)
+  cuidadores << user
 end
 
 15.times do |index|
-  cuidadores << User.create!(
-    email: "protetor#{index + 1}@petmatch.com", password: "123456",
-    nome: Faker::Name.name, tipo: "cuidador",
-    sobre: "Protetor independente.",
-    cidade: "São Paulo", endereco: "#{ruas.sample}, #{rand(10..2000)}, São Paulo"
-  )
+  user = User.create!(email: "protetor#{index + 1}@petmatch.com", password: "123456", nome: Faker::Name.name)
+  Address.create!(user: user, rua: ruas.sample, numero: rand(10..2000).to_s, cidade: "São Paulo", cep: Faker::Address.zip_code)
+  cuidadores << user
 end
 
 puts "Criando quem quer adotar..."
-User.create!(
-  email: "ana@petmatch.com", password: "123456",
-  nome: "Ana", tipo: "adotante", cidade: "São Paulo", endereco: "Rua Cardeal Arcoverde, 800, São Paulo",
+ana = User.create!(email: "ana@petmatch.com", password: "123456", nome: "Ana")
+casa_ana = Address.create!(user: ana, rua: "Rua Cardeal Arcoverde", numero: "800", cidade: "São Paulo", cep: "05407-001")
+Adoption.create!(
+  user: ana, address: casa_ana,
   especie_procurada: "tanto faz", porte_procurado: "médio", idade_procurada: "adulto",
   tipo_moradia: "apartamento", tem_criancas: true, tem_cachorros: false, tem_gatos: false, distancia_maxima: 10
 )
-User.create!(
-  email: "bruno@petmatch.com", password: "123456",
-  nome: "Bruno", tipo: "adotante", cidade: "São Paulo", endereco: "Rua Teodoro Sampaio, 1000, São Paulo",
-  especie_procurada: "cachorro", porte_procurado: "grande", idade_procurada: "filhote",
-  tipo_moradia: "casa com quintal", tem_criancas: false, tem_cachorros: true, tem_gatos: false, distancia_maxima: 20
+
+bruno = User.create!(email: "bruno@petmatch.com", password: "123456", nome: "Bruno")
+casa_bruno = Address.create!(user: bruno, rua: "Rua Teodoro Sampaio", numero: "1000", cidade: "São Paulo", cep: "05406-050")
+sitio_bruno = Address.create!(user: bruno, rua: "Estrada do Embu", numero: "300", cidade: "Cotia", cep: "06713-100")
+# o Bruno tem dois pedidos: um gato para o apartamento e um cachorro grande para o sítio
+Adoption.create!(
+  user: bruno, address: casa_bruno,
+  especie_procurada: "gato", porte_procurado: "pequeno", idade_procurada: "filhote",
+  tipo_moradia: "apartamento", tem_criancas: false, tem_cachorros: false, tem_gatos: false, distancia_maxima: 10
+)
+Adoption.create!(
+  user: bruno, address: sitio_bruno,
+  especie_procurada: "cachorro", porte_procurado: "grande", idade_procurada: "adulto",
+  tipo_moradia: "casa com quintal", tem_criancas: false, tem_cachorros: true, tem_gatos: false, distancia_maxima: 30
 )
 
 puts "Criando os pets..."
@@ -96,4 +104,4 @@ personalidades = [
   )
 end
 
-puts "Pronto: #{User.count} usuários e #{Pet.count} pets."
+puts "Pronto: #{User.count} usuários, #{Organization.count} ONGs, #{Adoption.count} pedidos de adoção e #{Pet.count} pets."

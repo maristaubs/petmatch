@@ -4,6 +4,10 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
+  # só existe se o usuário for uma ONG
+  has_one :organization, dependent: :destroy
+  has_many :addresses, dependent: :destroy
+  has_many :adoptions, dependent: :destroy
+  has_many :matches, through: :adoptions
   has_many :pets, dependent: :destroy
-  has_many :matches, dependent: :destroy
 end

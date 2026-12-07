@@ -1,5 +1,5 @@
 class Match < ApplicationRecord
-  # user = quem quer adotar; quem cuida é pet.user
-  belongs_to :user
+  # quem quer adotar é adoption.user; quem cuida é pet.user
+  belongs_to :adoption
   belongs_to :pet
 end
