@@ -1,34 +1,44 @@
+Faker::Config.locale = "pt-BR"
+
 puts "Apagando os dados antigos..."
 Match.destroy_all
 Pet.destroy_all
 User.destroy_all
 
+# Ruas de verdade em São Paulo, para o mapa e a distância funcionarem depois
+ruas = [
+  "Rua dos Pinheiros", "Rua Augusta", "Avenida Paulista", "Rua Harmonia", "Rua Fradique Coutinho",
+  "Rua Cardeal Arcoverde", "Rua Teodoro Sampaio", "Rua Oscar Freire", "Rua Haddock Lobo", "Rua da Consolação",
+  "Rua Vergueiro", "Rua Domingos de Morais", "Avenida Brigadeiro Faria Lima", "Rua Joaquim Floriano", "Rua Turiassu",
+  "Rua Clélia", "Rua Aspicuelta", "Rua Mourato Coelho", "Avenida Pompeia", "Rua Tuim"
+]
+
+ongs = [
+  "ONG Patas Livres", "Abrigo Quatro Patas", "Instituto Cão Feliz", "ONG Bigodes", "Abrigo Lar Temporário",
+  "ONG Focinho Amigo", "Instituto Miau", "ONG Segunda Chance", "Abrigo Rabo Abanando", "ONG Adote um Vira-lata",
+  "Instituto Gato de Rua", "ONG Amor de Bicho", "Abrigo Casa dos Pets", "ONG Resgate Animal", "Instituto Pata Solidária"
+]
+
 puts "Criando quem cuida dos pets..."
-patas_livres = User.create!(
-  email: "pataslivres@petmatch.com", password: "123456",
-  nome: "Fernanda", tipo: "cuidador", nome_organizacao: "ONG Patas Livres",
-  sobre: "Resgata pets desde 2016.", cidade: "São Paulo", endereco: "Rua dos Pinheiros, 500, São Paulo"
-)
-quatro_patas = User.create!(
-  email: "quatropatas@petmatch.com", password: "123456",
-  nome: "Ricardo", tipo: "cuidador", nome_organizacao: "Abrigo Quatro Patas",
-  sobre: "Abrigo com 40 cães e gatos esperando um lar.", cidade: "São Paulo", endereco: "Rua Augusta, 1200, São Paulo"
-)
-cao_feliz = User.create!(
-  email: "caofeliz@petmatch.com", password: "123456",
-  nome: "Paula", tipo: "cuidador", nome_organizacao: "Instituto Cão Feliz",
-  sobre: "Cuida de cães resgatados da rua.", cidade: "São Paulo", endereco: "Avenida Paulista, 900, São Paulo"
-)
-carla = User.create!(
-  email: "carla@petmatch.com", password: "123456",
-  nome: "Carla M.", tipo: "cuidador",
-  sobre: "Protetora independente.", cidade: "São Paulo", endereco: "Rua Harmonia, 300, São Paulo"
-)
-rafael = User.create!(
-  email: "rafael@petmatch.com", password: "123456",
-  nome: "Rafael M.", tipo: "cuidador",
-  sobre: "Resgatou o Café na rua de casa.", cidade: "São Paulo", endereco: "Rua Fradique Coutinho, 150, São Paulo"
-)
+cuidadores = []
+
+ongs.each_with_index do |ong, index|
+  cuidadores << User.create!(
+    email: "ong#{index + 1}@petmatch.com", password: "123456",
+    nome: Faker::Name.first_name, tipo: "cuidador", nome_organizacao: ong,
+    sobre: "Resgata pets desde #{rand(2005..2022)}.",
+    cidade: "São Paulo", endereco: "#{ruas.sample}, #{rand(10..2000)}, São Paulo"
+  )
+end
+
+15.times do |index|
+  cuidadores << User.create!(
+    email: "protetor#{index + 1}@petmatch.com", password: "123456",
+    nome: Faker::Name.name, tipo: "cuidador",
+    sobre: "Protetor independente.",
+    cidade: "São Paulo", endereco: "#{ruas.sample}, #{rand(10..2000)}, São Paulo"
+  )
+end
 
 puts "Criando quem quer adotar..."
 User.create!(
@@ -45,53 +55,45 @@ User.create!(
 )
 
 puts "Criando os pets..."
-Pet.create!(
-  user: patas_livres, nome: "Marie", especie: "gato", porte: "médio", idade: 11, sexo: "fêmea",
-  personalidade: "Calma e carinhosa. Gosta de colo, de carinho atrás da orelha e de dormir perto da janela.",
-  vacinado: true, castrado: true, vermifugado: true, convive_com_criancas: true,
-  convive_com_cachorros: false, convive_com_gatos: true, se_adapta_a_ape: true, status: "disponível"
-)
-Pet.create!(
-  user: quatro_patas, nome: "Mel", especie: "cachorro", porte: "pequeno", idade: 2, sexo: "fêmea",
-  personalidade: "Agitada e brincalhona. Adora bolinha e segue a gente pela casa toda.",
-  vacinado: true, castrado: true, vermifugado: true, convive_com_criancas: true,
-  convive_com_cachorros: true, convive_com_gatos: false, se_adapta_a_ape: true, status: "disponível"
-)
-Pet.create!(
-  user: carla, nome: "Lilica", especie: "cachorro", porte: "médio", idade: 14, sexo: "fêmea",
-  personalidade: "Idosa e tranquila. Passa o dia dormindo e pede pouco: comida, água e um cantinho quente.",
-  vacinado: true, castrado: true, vermifugado: true, convive_com_criancas: true,
-  convive_com_cachorros: true, convive_com_gatos: true, se_adapta_a_ape: true, status: "disponível"
-)
-Pet.create!(
-  user: patas_livres, nome: "Bidu", especie: "gato", porte: "pequeno", idade: 1, sexo: "macho",
-  personalidade: "Curioso e medroso no começo. Depois que pega confiança, não sai do lado.",
-  vacinado: true, castrado: false, vermifugado: true, convive_com_criancas: false,
-  convive_com_cachorros: false, convive_com_gatos: true, se_adapta_a_ape: true, status: "disponível"
-)
-Pet.create!(
-  user: cao_feliz, nome: "Luna", especie: "cachorro", porte: "médio", idade: 4, sexo: "fêmea",
-  personalidade: "Animada na hora do passeio e calma dentro de casa. Já sabe andar na guia.",
-  vacinado: true, castrado: true, vermifugado: true, convive_com_criancas: true,
-  convive_com_cachorros: true, convive_com_gatos: false, se_adapta_a_ape: true, status: "disponível"
-)
-Pet.create!(
-  user: rafael, nome: "Café", especie: "gato", porte: "pequeno", idade: 6, sexo: "macho",
-  personalidade: "Independente. Gosta de carinho quando ele quer e de observar a rua pela janela.",
-  vacinado: true, castrado: true, vermifugado: false, convive_com_criancas: true,
-  convive_com_cachorros: false, convive_com_gatos: false, se_adapta_a_ape: true, status: "disponível"
-)
-Pet.create!(
-  user: quatro_patas, nome: "Nina", especie: "cachorro", porte: "pequeno", idade: 1, sexo: "fêmea",
-  personalidade: "Filhote cheia de energia. Ainda está aprendendo a fazer as necessidades no lugar certo.",
-  vacinado: true, castrado: false, vermifugado: true, convive_com_criancas: true,
-  convive_com_cachorros: true, convive_com_gatos: true, se_adapta_a_ape: true, status: "disponível"
-)
-Pet.create!(
-  user: cao_feliz, nome: "Tufão", especie: "cachorro", porte: "grande", idade: 3, sexo: "macho",
-  personalidade: "Grandão e dócil. Precisa de espaço e de passeios longos todos os dias.",
-  vacinado: true, castrado: true, vermifugado: true, convive_com_criancas: true,
-  convive_com_cachorros: true, convive_com_gatos: false, se_adapta_a_ape: false, status: "disponível"
-)
+nomes = [
+  "Marie", "Mel", "Lilica", "Bidu", "Luna", "Café", "Nina", "Tufão", "Paçoca", "Pipoca",
+  "Amora", "Thor", "Frida", "Bolinha", "Pandora", "Chico", "Mingau", "Fumaça", "Pretinha", "Tobias",
+  "Belinha", "Zeca", "Jujuba", "Sushi", "Pérola", "Caramelo", "Pingo", "Lola", "Bento", "Cacau",
+  "Nescau", "Biscoito", "Mia", "Simba", "Fubá", "Toddy", "Princesa", "Rex", "Kiara", "Bob"
+]
+
+personalidades = [
+  "Gosta de colo, de carinho atrás da orelha e de dormir perto da janela.",
+  "Adora brincar de bolinha e segue a gente pela casa toda.",
+  "Passa boa parte do dia dormindo e pede pouco: comida, água e um cantinho quente.",
+  "Tem medo no começo. Depois que pega confiança, não sai do lado.",
+  "Fica animado na hora do passeio e tranquilo dentro de casa. Já sabe andar na guia.",
+  "Gosta de carinho quando quer e passa horas olhando a rua.",
+  "Tem muita energia e ainda está aprendendo a fazer as necessidades no lugar certo.",
+  "Precisa de espaço e de passeios longos todos os dias.",
+  "Se dá bem com gente, com cachorro e com gato.",
+  "Fica na dele com estranhos, mas é muito apegado a quem cuida."
+]
+
+60.times do
+  porte = ["pequeno", "médio", "grande"].sample
+  Pet.create!(
+    user: cuidadores.sample,
+    nome: nomes.sample,
+    especie: ["cachorro", "gato"].sample,
+    porte: porte,
+    idade: rand(1..15),
+    sexo: ["macho", "fêmea"].sample,
+    personalidade: personalidades.sample,
+    vacinado: [true, true, false].sample,
+    castrado: [true, true, false].sample,
+    vermifugado: [true, true, false].sample,
+    convive_com_criancas: [true, false].sample,
+    convive_com_cachorros: [true, false].sample,
+    convive_com_gatos: [true, false].sample,
+    se_adapta_a_ape: porte != "grande",
+    status: "disponível"
+  )
+end
 
 puts "Pronto: #{User.count} usuários e #{Pet.count} pets."
