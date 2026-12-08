@@ -4,7 +4,7 @@ Rails.application.routes.draw do
 
   resources :pets, only: [:index, :show, :new, :create] do
     # "quero adotar": cria o match com status pendente
-    resources :matches, only: [:create]
+    resources :matches, only: [:new, :create]
   end
   resources :matches, only: [:index, :show, :update]
   resources :adoptions, only: [:index, :new, :create, :edit, :update]

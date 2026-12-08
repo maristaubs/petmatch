@@ -1,6 +1,7 @@
 <% if @match.status == "pendente" && @sou_quem_adota %>
-  <%= render "shared/topo", titulo: "Pedido <strong>enviado</strong>".html_safe %>
-<% elsif @match.status == "pendente" %>
+  <%= render "matches/enviado", match: @match %>
+<% else %>
+<% if @match.status == "pendente" %>
   <%= render "shared/topo", titulo: "#{@match.adoption.user.nome} quer adotar #{@match.pet.nome}" %>
 <% elsif @match.status == "aceito" %>
   <%= render "shared/topo", titulo: "Deu match com <strong>#{@match.pet.nome}</strong>!".html_safe %>
@@ -19,9 +20,9 @@
     </div>
 
     <% if @match.status == "pendente" %>
-      <% if @sou_quem_adota %>
-        <p>Seu pedido para adotar <%= @match.pet.nome %> está esperando a resposta de <%= @match.pet.user.nome_publico %>.</p>
-      <% else %>
+      <% if @match.recado.present? %>
+        <blockquote class="pedido-recado">“<%= @match.recado %>”</blockquote>
+      <% end %>
         <ul class="pet-checklist">
           <li class="sim">Mora em: <%= @match.adoption.tipo_moradia %></li>
           <li class="<%= @match.adoption.tem_criancas ? "sim" : "nao" %>">Tem crianças</li>
@@ -38,7 +39,6 @@
             <%= f.button :submit, "Recusar", class: "btn btn-outline-secondary" %>
           <% end %>
         </div>
-      <% end %>
 
     <% elsif @match.status == "aceito" %>
       <% if @match.data_visita %>
@@ -57,6 +57,7 @@
       <p>O pedido para adotar <%= @match.pet.nome %> foi recusado.</p>
     <% end %>
 
-    <p class="mt-4 mb-0"><%= link_to "Voltar para os matches", matches_path %></p>
+    <p class="mt-4 mb-0"><%= link_to "Ver meus pedidos", matches_path %></p>
   </div>
 </div>
+<% end %>

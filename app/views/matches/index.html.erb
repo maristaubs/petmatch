@@ -1,6 +1,7 @@
 <%= render "shared/topo", titulo: "Meus <strong>matches</strong>".html_safe %>
 
 <div class="container">
+  <% if @quero_adotar %>
   <div class="secao">
     <h2>Pedidos que eu fiz</h2>
     <% if @meus_pedidos.empty? %>
@@ -12,7 +13,9 @@
       <% end %>
     </div>
   </div>
+  <% end %>
 
+  <% if @tenho_pets %>
   <div class="secao">
     <h2>Pedidos para os meus pets</h2>
     <% if @pedidos_recebidos.empty? %>
@@ -24,4 +27,5 @@
       <% end %>
     </div>
   </div>
+  <% end %>
 </div>

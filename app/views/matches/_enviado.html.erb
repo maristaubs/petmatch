@@ -1,0 +1,14 @@
+<%# quem pediu para adotar vê isto enquanto espera a resposta %>
+<section class="pedido-enviado">
+  <div class="pedido-foto pedido-foto-grande"><%= render "shared/foto_pet", pet: match.pet, largura: 500, altura: 500 %></div>
+  <%= render "matches/status", match: match %>
+  <h1>Pedido <strong>enviado</strong>!</h1>
+  <p>
+    <%= match.pet.user.nome_publico %> responde por aqui.
+    Quando aceitarem, você escolhe o dia da visita para conhecer <%= match.pet.artigo %> <%= match.pet.nome %>.
+  </p>
+  <div class="pedido-caminhos">
+    <%= render "shared/botao", texto: "Ver meus pedidos", caminho: matches_path %>
+    <%= link_to "Ver outros pets", pets_path, class: "pedido-link" %>
+  </div>
+</section>

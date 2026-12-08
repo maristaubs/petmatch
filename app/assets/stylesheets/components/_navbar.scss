@@ -93,8 +93,11 @@
 }
 
 // celular: os links vão para dentro do menu redondo
+// sem espaço para os links: some com eles e o logo vai para a esquerda
 @media (max-width: 900px) {
-  .nb-links { visibility: hidden; }
+  .nb { grid-template-columns: auto 1fr; }
+  .nb-links { display: none; }
+  .nb-logo { justify-self: start; }
 }
 
 @media (max-width: 520px) {

@@ -18,4 +18,9 @@ class Pet < ApplicationRecord
     partes << "porte #{porte}" if porte.present?
     "#{partes.compact_blank.join(", ")}."
   end
+
+  # "a" para fêmea, "o" para macho: "Quer adotar a Mel?", "Quer adotar o Caramelo?"
+  def artigo
+    sexo == "fêmea" ? "a" : "o"
+  end
 end
