@@ -176,12 +176,12 @@ personalidades = [
 
 nomes.each do |dados|
   porte = ["pequeno", "médio", "grande"].sample
- Pet.create!(
+  pet = Pet.create!(
     user: cuidadores.sample,
     nome: dados[:nome],
     especie: dados[:especie],
     porte: porte,
-    idade: rand(1..15),
+    idade: ["filhote", "adulto", "idoso"].sample,
     sexo: dados[:sexo],
     personalidade: personalidades.sample,
     vacinado: [true, true, false].sample,
@@ -193,6 +193,11 @@ nomes.each do |dados|
     se_adapta_a_ape: porte != "grande",
     status: "disponível"
   )
+
+  # fotos: tudo o que estiver na pasta db/fotos/nome-do-pet (ex.: db/fotos/mel)
+  Dir.glob("db/fotos/#{pet.nome.downcase}/*").each do |arquivo|
+    pet.photos.attach(io: File.open(arquivo), filename: File.basename(arquivo))
+  end
 end
 
 puts "Pronto: #{User.count} usuários, #{Organization.count} ONGs, #{Adoption.count} pedidos de adoção e #{Pet.count} pets."

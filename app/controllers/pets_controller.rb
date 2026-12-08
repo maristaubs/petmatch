@@ -11,6 +11,7 @@ class PetsController < ApplicationController
     if @adoption
       @pets = @pets.where(especie: @adoption.especie_procurada) unless @adoption.especie_procurada == "tanto faz"
       @pets = @pets.where(porte: @adoption.porte_procurado)
+      @pets = @pets.where(idade: @adoption.idade_procurada)
 
       # só os pets de quem mora dentro da distância que a pessoa escolheu
       casa = @adoption.address
@@ -52,6 +53,6 @@ class PetsController < ApplicationController
   def pet_params
     params.require(:pet).permit(:nome, :especie, :porte, :idade, :sexo, :personalidade,
                                 :vacinado, :castrado, :vermifugado,
-                                :convive_com_criancas, :convive_com_cachorros, :convive_com_gatos, :se_adapta_a_ape)
+                                :convive_com_criancas, :convive_com_cachorros, :convive_com_gatos, :se_adapta_a_ape, photos: [])
   end
 end

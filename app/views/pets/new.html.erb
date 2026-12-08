@@ -5,9 +5,10 @@
     <%= f.input :nome %>
     <%= f.input :especie, collection: ["cachorro", "gato"] %>
     <%= f.input :porte, collection: ["pequeno", "médio", "grande"] %>
-    <%= f.input :idade, label: "Idade (anos)" %>
+    <%= f.input :idade, collection: ["filhote", "adulto", "idoso"] %>
     <%= f.input :sexo, collection: ["macho", "fêmea"] %>
     <%= f.input :personalidade %>
+    <%= f.input :photos, as: :file, label: "Fotos", input_html: { multiple: true } %>
     <%= f.input :vacinado %>
     <%= f.input :castrado %>
     <%= f.input :vermifugado %>

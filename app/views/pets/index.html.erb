@@ -14,8 +14,11 @@
 
   <% @pets.each do |pet| %>
     <div class="border rounded p-3 mb-3">
+      <% if pet.photos.attached? %>
+        <%= cl_image_tag pet.photos.first.key, width: 400, height: 300, crop: :fill, class: "rounded mb-2" %>
+      <% end %>
       <h2><%= link_to pet.nome, pet_path(pet) %></h2>
-      <p><%= pet.especie %>, porte <%= pet.porte %>, <%= pet.idade %> anos, <%= pet.sexo %></p>
+      <p><%= pet.especie %>, porte <%= pet.porte %>, <%= pet.idade %>, <%= pet.sexo %></p>
       <% if @adoption && pet.endereco&.geocoded? && @adoption.address.geocoded? %>
         <p><%= @adoption.address.distance_to(pet.endereco).round(1) %> km de você</p>
       <% end %>
