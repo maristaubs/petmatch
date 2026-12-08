@@ -28,6 +28,7 @@ export default class extends Controller {
   }
 
   enter(event) {
+    if (event.target.tagName === "TEXTAREA") return
     event.preventDefault()
     this.avancar()
   }
@@ -47,6 +48,6 @@ export default class extends Controller {
   }
 
   campoDeTexto(passo) {
-    return passo.querySelector("input[type=text], input[type=email], input[type=password], input[type=number]")
+    return passo.querySelector("input[type=text], input[type=email], input[type=password], input[type=number], textarea")
   }
 }

@@ -2,9 +2,32 @@
                     html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
   <%= render "shared/topo_perguntas" %>
 
+  <%# quem veio do "Achar meu pet" da home já disse que quer adotar %>
+  <% if params[:quem].present? %>
+    <%= hidden_field_tag :quem, params[:quem] %>
+  <% else %>
+    <section class="pergunta" data-perguntas-target="passo">
+      <h1>O que te traz <strong>aqui</strong>?</h1>
+      <p class="pergunta-sub">Depois dá para fazer o outro também.</p>
+      <div class="opcoes">
+        <label class="opcao">
+          <%= radio_button_tag :quem, "adotar", false, data: { action: "change->perguntas#escolher" } %>
+          <span class="opcao-desenho"><%= render "icones/coracao" %></span>
+          <span class="opcao-nome">Quero adotar</span>
+        </label>
+        <label class="opcao">
+          <%= radio_button_tag :quem, "doar", false, data: { action: "change->perguntas#escolher" } %>
+          <span class="opcao-desenho"><%= render "icones/casa" %></span>
+          <span class="opcao-nome">Tenho pet para doar</span>
+        </label>
+      </div>
+      <p class="pergunta-rodape">Já tem conta? <%= link_to "Entrar", new_user_session_path %></p>
+    </section>
+  <% end %>
+
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Como você <strong>se chama</strong>?</h1>
-    <p class="pergunta-sub">É assim que a ONG vai te chamar quando der match.</p>
+    <p class="pergunta-sub">É assim que vão te chamar no app.</p>
     <%= f.input :nome, label: false, required: true, input_html: { class: "campo-grande", placeholder: "Seu nome", autocomplete: "name" } %>
     <%= render "shared/continuar", texto: "Continuar" %>
   </section>

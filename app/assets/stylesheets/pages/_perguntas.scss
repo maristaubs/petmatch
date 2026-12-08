@@ -102,3 +102,17 @@
 @media (prefers-reduced-motion: reduce) {
   .pergunta.ativa { animation: none; }
 }
+
+// "Sim"/"Não" que são botão ou link, não radio
+button.opcao { border: 0; font: inherit; color: $preto; }
+a.opcao { color: $preto; text-decoration: none; }
+
+// texto mais longo (sobre a ONG): letra de leitura
+.campo-texto.form-control {
+  font: 400 1.2rem/1.5 $body-font;
+  text-align: left;
+  border: 3px solid $preto;
+  border-radius: 18px;
+  padding: 14px 16px;
+  resize: vertical;
+}

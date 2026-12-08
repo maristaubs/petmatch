@@ -1,12 +1,33 @@
-<%= render "shared/topo", titulo: "Cadastrar <strong>ONG</strong>".html_safe,
-           texto: "Os pets que você cadastrar vão aparecer com o nome da ONG." %>
+<%= simple_form_for(@organization, html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
+  <%= render "shared/topo_perguntas" %>
 
-<div class="container">
-  <div class="cartao-form">
-    <%= simple_form_for @organization do |f| %>
-      <%= f.input :nome, label: "Nome da ONG" %>
-      <%= f.input :sobre, label: "Sobre a ONG" %>
-      <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
-    <% end %>
-  </div>
-</div>
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Você é de uma <strong>ONG</strong>?</h1>
+    <p class="pergunta-sub">Ou cuida dos bichos por conta própria.</p>
+    <div class="opcoes">
+      <%# "Sim" só passa para a próxima pergunta; "Não" pula a ONG e vai para o endereço %>
+      <button type="button" class="opcao" data-action="perguntas#avancar">
+        <span class="opcao-desenho">Sim</span>
+        <span class="opcao-nome">Sou de uma ONG</span>
+      </button>
+      <%= link_to new_address_path(para: "pet"), class: "opcao" do %>
+        <span class="opcao-desenho">Não</span>
+        <span class="opcao-nome">Sou protetor independente</span>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Qual o nome da <strong>ONG</strong>?</h1>
+    <p class="pergunta-sub">Vai aparecer em todos os pets que vocês cadastrarem.</p>
+    <%= f.input :nome, label: false, required: true, input_html: { class: "campo-grande", placeholder: "Nome da ONG" } %>
+    <%= render "shared/continuar", texto: "Continuar" %>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Conta um pouco <strong>sobre vocês</strong></h1>
+    <p class="pergunta-sub">Há quanto tempo resgatam, quantos bichos cuidam, onde ficam.</p>
+    <%= f.input :sobre, label: false, input_html: { class: "campo-grande campo-texto", rows: 3 } %>
+    <%= render "shared/continuar", texto: "Continuar" %>
+  </section>
+<% end %>
