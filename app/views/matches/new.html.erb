@@ -1,0 +1,45 @@
+<%# confirmação do pedido de adoção: tela cheia amarela, com recado opcional para quem cuida %>
+<div class="perguntas">
+  <div class="perguntas-topo">
+    <%= link_to root_path, class: "nb-logo", aria: { label: "PetMatch, página inicial" } do %>
+      <%= render "shared/logo", completo: false %>
+    <% end %>
+    <span></span>
+    <%= link_to "Voltar", pet_path(@pet), class: "perguntas-voltar" %>
+  </div>
+
+  <section class="pergunta ativa pedido-confirma">
+    <div class="pedido-foto"><%= render "shared/foto_pet", pet: @pet, largura: 400, altura: 400 %></div>
+    <h1>Quer adotar <%= @pet.artigo %> <strong><%= @pet.nome %></strong>?</h1>
+    <p class="pergunta-sub">
+      <%= @pet.user.nome_publico %> vai receber seu pedido com as respostas que você deu: casa, criança e bichos.
+    </p>
+
+    <%= simple_form_for [@pet, @match] do |f| %>
+      <% if current_user.adoptions.count > 1 %>
+        <%= f.association :adoption, collection: current_user.adoptions,
+                                     label_method: ->(adoption) { adoption.address.completo },
+                                     label: "Para qual casa?", include_blank: false %>
+      <% else %>
+        <%= f.hidden_field :adoption_id %>
+      <% end %>
+
+      <%= f.input :recado, as: :text, required: false,
+                           label: "Quer mandar um recado? <span>(opcional)</span>".html_safe,
+                           label_html: { class: "pedido-recado-label" },
+                           input_html: { class: "campo-grande campo-texto", rows: 3,
+                                         placeholder: "Conte um pouco de você e por que #{@pet.artigo} #{@pet.nome}" } %>
+
+      <div>
+        <button type="submit" class="botao">
+          <span class="botao-txt">Enviar pedido</span>
+          <span class="botao-bola">
+            <span class="botao-seta s1"><%= render "icones/seta" %></span>
+            <span class="botao-seta s2"><%= render "icones/seta" %></span>
+          </span>
+        </button>
+      </div>
+      <%= link_to "Agora não", pet_path(@pet), class: "opcao-tanto-faz" %>
+    <% end %>
+  </section>
+</div>

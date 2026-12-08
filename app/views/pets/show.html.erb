@@ -49,18 +49,7 @@
       <% elsif current_user.adoptions.empty? %>
         <%= render "shared/botao", texto: "Quero adotar", caminho: new_adoption_path %>
       <% else %>
-        <%= simple_form_for [@pet, @match] do |f| %>
-          <%= f.association :adoption, collection: current_user.adoptions,
-                                       label_method: ->(adoption) { adoption.address.completo },
-                                       label: "Para qual casa?", include_blank: false %>
-          <button type="submit" class="botao">
-            <span class="botao-txt">Quero adotar</span>
-            <span class="botao-bola">
-              <span class="botao-seta s1"><%= render "icones/seta" %></span>
-              <span class="botao-seta s2"><%= render "icones/seta" %></span>
-            </span>
-          </button>
-        <% end %>
+        <%= render "shared/botao", texto: "Quero adotar", caminho: new_pet_match_path(@pet) %>
       <% end %>
     </div>
   </div>

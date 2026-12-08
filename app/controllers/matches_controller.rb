@@ -1,4 +1,7 @@
 class MatchesController < ApplicationController
+  # a confirmação do pedido é tela cheia, como as perguntas
+  layout "perguntas", only: [:new, :create]
+
   def index
     # pedidos que eu fiz para adotar
     @meus_pedidos = current_user.matches
@@ -14,9 +17,19 @@ class MatchesController < ApplicationController
     redirect_to matches_path unless @sou_quem_cuida || @sou_quem_adota
   end
 
+  def new
+    @pet = Pet.find(params[:pet_id])
+    # para pedir, a pessoa precisa ter respondido as preferências (casa, criança, bichos)
+    if current_user.adoptions.empty?
+      redirect_to new_adoption_path
+    else
+      @match = Match.new(adoption: current_user.adoptions.last)
+    end
+  end
+
   def create
     @pet = Pet.find(params[:pet_id])
-    @match = Match.new
+    @match = Match.new(recado: params[:match][:recado])
     @match.pet = @pet
     # o pedido de adoção tem que ser da própria pessoa
     @match.adoption = current_user.adoptions.find_by(id: params[:match][:adoption_id])
@@ -24,7 +37,7 @@ class MatchesController < ApplicationController
     if @match.save
       redirect_to match_path(@match)
     else
-      redirect_to pet_path(@pet), alert: @match.errors.full_messages.to_sentence
+      render :new, status: :unprocessable_entity
     end
   end
 
