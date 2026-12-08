@@ -15,8 +15,8 @@
   <% end %>
 
   <section class="pergunta" data-perguntas-target="passo">
-    <h1>Você é de <strong>cachorro</strong> ou de <strong>gato</strong>?</h1>
-    <p class="pergunta-sub">(Pode ser os dois. A gente não julga.)</p>
+    <h1>Cachorro ou <strong>gato</strong>?</h1>
+    <p class="pergunta-sub">Qual você quer levar para casa?</p>
     <div class="opcoes opcoes-bichos">
       <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "cachorro", nome: "Cachorro", icone: "cao_pincel" %>
       <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "gato", nome: "Gato", icone: "gato_pincel" %>
