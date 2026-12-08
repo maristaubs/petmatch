@@ -4,15 +4,17 @@
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Você é de uma <strong>ONG</strong>?</h1>
     <p class="pergunta-sub">Ou cuida dos bichos por conta própria.</p>
-    <div class="opcoes">
-      <%# "Sim" só passa para a próxima pergunta; "Não" pula a ONG e vai para o endereço %>
+    <div class="opcoes opcoes-bichos">
+      <%# "Sou de uma ONG" só passa para a próxima pergunta; o outro pula a ONG e vai para o endereço %>
       <button type="button" class="opcao" data-action="perguntas#avancar">
-        <span class="opcao-desenho">Sim</span>
+        <span class="opcao-desenho"><%= render "icones/abrigo" %></span>
         <span class="opcao-nome">Sou de uma ONG</span>
+        <small class="opcao-apoio">temos abrigo ou lar temporário</small>
       </button>
       <%= link_to new_address_path(para: "pet"), class: "opcao" do %>
-        <span class="opcao-desenho">Não</span>
-        <span class="opcao-nome">Sou protetor independente</span>
+        <span class="opcao-desenho"><%= render "icones/casa_gato" %></span>
+        <span class="opcao-nome">Cuido por conta própria</span>
+        <small class="opcao-apoio">o pet está comigo em casa</small>
       <% end %>
     </div>
   </section>
