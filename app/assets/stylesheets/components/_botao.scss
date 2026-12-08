@@ -1,0 +1,63 @@
+// Botões do Bootstrap com a cara do manual: pílula preta que fica amarela
+.btn { transition: background .35s $ease, color .35s $ease, border-color .35s $ease; }
+
+.btn-primary {
+  &:hover, &:focus-visible {
+    background: $amarelo;
+    border-color: $amarelo;
+    color: $preto;
+  }
+}
+
+.btn-outline-secondary {
+  background: $branco;
+  border-color: $linha;
+  color: $preto;
+  &:hover { background: $cinza-card; border-color: $linha; color: $preto; }
+}
+
+// Botão principal da tela: a bolinha amarela com a seta cresce até cobrir o botão
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  height: 58px;
+  padding: 0 9px 0 26px;
+  border: 0;
+  border-radius: 99px;
+  font: 600 15px $body-font;
+  background: $preto;
+  color: $branco;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: $amarelo;
+    clip-path: inset(9px 9px 9px calc(100% - 49px) round 99px);
+    transition: clip-path .65s $ease;
+  }
+
+  .botao-txt { position: relative; z-index: 2; transition: transform .65s $ease, color .65s $ease; }
+  .botao-bola { position: relative; z-index: 2; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; color: $preto; }
+  .botao-seta { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .65s $ease; }
+  .s2 { transform: translateX(-130%); }
+
+  &:hover, &:focus-visible {
+    &::before { clip-path: inset(0 round 99px); }
+    .botao-txt { color: $preto; transform: translateX(-4px); }
+    .s1 { transform: translateX(130%); }
+    .s2 { transform: translateX(0); }
+  }
+  &:focus-visible { outline: 3px solid $preto; outline-offset: 3px; }
+}
+
+// no fundo amarelo, a bolinha cresce em branco
+.topo-pagina .botao::before { background: $branco; }

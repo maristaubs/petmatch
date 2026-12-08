@@ -1,0 +1,10 @@
+<%# faixa amarela com o título da página: render "shared/topo", titulo: "...", texto: "..." %>
+<div class="topo-pagina">
+  <div class="container">
+    <h1><%= titulo %></h1>
+    <% if local_assigns[:texto] %>
+      <p><%= texto %></p>
+    <% end %>
+  </div>
+</div>
+<%= render "icones/pelo" %>

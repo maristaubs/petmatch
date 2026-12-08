@@ -1,0 +1,8 @@
+<%# primeira foto do pet; sem foto, o ícone da espécie %>
+<% if pet.photos.attached? %>
+  <%= cl_image_tag pet.photos.first.key, width: largura, height: altura, crop: :fill, gravity: :auto, alt: pet.nome %>
+<% elsif pet.especie == "gato" %>
+  <%= render "icones/gato" %>
+<% else %>
+  <%= render "icones/cachorro" %>
+<% end %>

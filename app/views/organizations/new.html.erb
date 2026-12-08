@@ -1,9 +1,12 @@
-<div class="container my-4">
-  <h1>Cadastrar ONG</h1>
+<%= render "shared/topo", titulo: "Cadastrar <strong>ONG</strong>".html_safe,
+           texto: "Os pets que você cadastrar vão aparecer com o nome da ONG." %>
 
-  <%= simple_form_for @organization do |f| %>
-    <%= f.input :nome, label: "Nome da ONG" %>
-    <%= f.input :sobre, label: "Sobre a ONG" %>
-    <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
-  <% end %>
+<div class="container">
+  <div class="cartao-form">
+    <%= simple_form_for @organization do |f| %>
+      <%= f.input :nome, label: "Nome da ONG" %>
+      <%= f.input :sobre, label: "Sobre a ONG" %>
+      <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
+    <% end %>
+  </div>
 </div>

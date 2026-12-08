@@ -1,12 +1,15 @@
-<div class="container my-4">
-  <h1>Endereço</h1>
+<%= render "shared/topo", titulo: "Onde fica a <strong>casa</strong>".html_safe,
+           texto: "Usamos o endereço para calcular a distância até os pets." %>
 
-  <%= simple_form_for @address do |f| %>
-    <%= hidden_field_tag :para, params[:para] %>
-    <%= f.input :cep, label: "CEP" %>
-    <%= f.input :rua %>
-    <%= f.input :numero, label: "Número" %>
-    <%= f.input :cidade %>
-    <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
-  <% end %>
+<div class="container">
+  <div class="cartao-form">
+    <%= simple_form_for @address do |f| %>
+      <%= hidden_field_tag :para, params[:para] %>
+      <%= f.input :cep, label: "CEP" %>
+      <%= f.input :rua %>
+      <%= f.input :numero, label: "Número" %>
+      <%= f.input :cidade %>
+      <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
+    <% end %>
+  </div>
 </div>

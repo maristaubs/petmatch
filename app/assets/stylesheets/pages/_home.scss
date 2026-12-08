@@ -1,1 +1,140 @@
-// Specific CSS for your home-page
+// Topo da home: o nome gigante, o cachorro (ou o gato) de pincel na frente e o seletor
+.hero-pm {
+  position: relative;
+  background: $amarelo;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.nome-gigante {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font: 900 20.5cqw/.9 $headers-font;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  letter-spacing: -.05em;
+}
+
+.hero-cao {
+  position: relative;
+  z-index: 2;
+  width: 40%;
+  margin: -5.5cqw auto 0;
+  display: grid;
+  .bicho { grid-area: 1 / 1; transition: transform .7s $ease, opacity .4s ease; }
+  .b-gato { opacity: 0; transform: translateY(12%); }
+  .cao-rabisco { display: block; width: 100%; height: auto; overflow: visible; margin-bottom: -2px; }
+}
+.hero-pm[data-bicho="gato"] {
+  .b-cao { opacity: 0; transform: translateY(12%); }
+  .b-gato { opacity: 1; transform: none; }
+}
+
+// os pelos balançam e a língua mexe
+.cao-rabisco .m1, .cao-rabisco .m2, .cao-rabisco .m3 {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: balanca 4.2s ease-in-out infinite;
+}
+.cao-rabisco .m2 { animation-duration: 5.1s; animation-delay: -1.3s; }
+.cao-rabisco .m3 { animation-duration: 3.7s; animation-delay: -2.2s; }
+.cao-rabisco .lingua { transform-box: fill-box; transform-origin: 50% 0; animation: ofega .9s ease-in-out infinite; }
+@keyframes balanca { 0%, 100% { transform: rotate(0) translateY(0); } 50% { transform: rotate(.8deg) translateY(1.5px); } }
+@keyframes ofega { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.18); } }
+
+// os tracinhos colados na cabeça do bicho
+.hero-risco {
+  position: absolute;
+  z-index: 3;
+  width: 15%;
+  left: 3%;
+  top: 20%;
+  overflow: visible;
+  path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: risca 3.2s $ease infinite; }
+  path:nth-child(2) { animation-delay: .08s; }
+  path:nth-child(3) { animation-delay: .16s; }
+}
+@keyframes risca { 0% { stroke-dashoffset: 1; } 22%, 78% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+
+.hero-base {
+  position: absolute;
+  z-index: 3;
+  left: 28px;
+  right: 28px;
+  bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.hero-cta {
+  max-width: 270px;
+  p { margin: 0 0 14px; font-size: 16px; line-height: 1.45; }
+}
+.hero-pm .botao::before { background: $branco; }
+
+.link-seta {
+  font-weight: 600;
+  color: $preto;
+  text-decoration: none;
+  border-bottom: 2px solid $preto;
+  padding-bottom: 2px;
+}
+
+// seletor cachorro/gato: o fundo amarelo desliza até o bicho escolhido
+.seletor {
+  position: relative;
+  display: inline-flex;
+  background: $branco;
+  border-radius: 99px;
+  padding: 6px;
+  box-shadow: 0 8px 30px rgba($preto, .08);
+  button {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    border: 0;
+    background: none;
+    padding: 8px;
+    border-radius: 99px;
+    cursor: pointer;
+    color: #9A958C;
+    transition: color .4s $ease;
+    .ico { width: 34px; height: 34px; }
+  }
+  button[aria-pressed="true"] { color: $preto; }
+  .fundo {
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    border-radius: 99px;
+    background: $amarelo;
+    transition: transform .5s $ease, width .5s $ease;
+  }
+}
+
+// janela menor: o texto e o seletor descem para baixo do bicho
+@media (max-width: 900px) {
+  .hero-cao { width: 56%; margin-top: -3cqw; }
+  .hero-base {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px 20px 64px;
+  }
+  .hero-cta { max-width: none; }
+  .hero-base .seletor { align-self: flex-start; }
+}
+@media (max-width: 520px) {
+  .hero-cao { width: 78%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pm * { animation: none !important; transition: none !important; }
+}

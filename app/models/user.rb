@@ -11,6 +11,11 @@ class User < ApplicationRecord
   has_many :matches, through: :adoptions
   has_many :pets, dependent: :destroy
 
+  # ONG ou pessoa que já cadastrou pet para adoção
+  def cuida_de_pets?
+    organization.present? || pets.any?
+  end
+
   # nome que aparece para os outros: o da ONG, se tiver, ou o da pessoa
   def nome_publico
     organization ? organization.nome : nome

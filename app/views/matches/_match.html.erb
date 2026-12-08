@@ -1,0 +1,23 @@
+<%# card de um match na lista; titulo muda se o pedido foi feito ou recebido %>
+<%= link_to match_path(match), class: "cm" do %>
+  <div class="cm-foto">
+    <%= render "shared/foto_pet", pet: match.pet, largura: 200, altura: 200 %>
+  </div>
+  <div class="cm-txt">
+    <h3><%= titulo %></h3>
+    <p class="cp-linha">
+      <%= render "icones/visita" %>
+      <% if match.data_visita %>
+        Visita <%= match.data_visita.strftime("%d/%m às %H:%M") %>
+      <% elsif match.status == "aceito" %>
+        Falta marcar a visita
+      <% elsif match.status == "pendente" %>
+        Esperando <%= match.pet.user.nome_publico %> responder
+      <% else %>
+        Não deu dessa vez
+      <% end %>
+    </p>
+    <%= render "matches/status", match: match %>
+  </div>
+  <span class="cp-ir"><%= render "icones/seta" %></span>
+<% end %>
