@@ -64,7 +64,11 @@
   <%# porte só vale para cachorro: quem escolheu gato pula esta pergunta (fica "tanto faz") %>
   <section class="pergunta" data-perguntas-target="passo" data-pular-se="adoption_especie_procurada_gato">
     <h1>Cachorro de que <strong>tamanho</strong>?</h1>
-    <p class="pergunta-sub">Cachorro grande precisa de mais espaço e passeio.</p>
+    <%# o subtítulo muda para quem mora em apartamento, que não vê a opção Grande %>
+    <p class="pergunta-sub">
+      <span class="sub-casa">Cachorro grande precisa de mais espaço e passeio.</span>
+      <span class="sub-apartamento">Para apartamento, pequeno e médio combinam melhor.</span>
+    </p>
     <div class="opcoes opcoes-bichos opcoes-porte">
       <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "pequeno", nome: "Pequeno", icone: "osso_pequeno" %>
       <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "médio", nome: "Médio", icone: "osso_medio" %>

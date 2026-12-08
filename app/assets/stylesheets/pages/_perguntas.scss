@@ -178,3 +178,8 @@ button.opcao-tanto-faz { background: none; border: 0; border-bottom: 2px solid $
 // quem mora em apartamento não vê a opção de cachorro grande
 .perguntas:has(#adoption_tipo_moradia_apartamento:checked) .opcao:has(input[value="grande"]) { display: none; }
 .opcoes-porte .opcao-desenho { height: clamp(70px, 11vw, 100px); display: flex; align-items: flex-end; justify-content: center; }
+.sub-apartamento { display: none; }
+.perguntas:has(#adoption_tipo_moradia_apartamento:checked) {
+  .sub-casa { display: none; }
+  .sub-apartamento { display: inline; }
+}
