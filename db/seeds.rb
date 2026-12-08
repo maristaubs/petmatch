@@ -78,7 +78,7 @@ Adoption.create!(
 Adoption.create!(
   user: bruno, address: sitio_bruno,
   especie_procurada: "cachorro", porte_procurado: "grande", idade_procurada: "adulto",
-  tipo_moradia: "casa com quintal", tem_criancas: false, tem_cachorros: true, tem_gatos: false, distancia_maxima: 30
+  tipo_moradia: "casa", tem_criancas: false, tem_cachorros: true, tem_gatos: false, distancia_maxima: 30
 )
 
 18.times do |index|
@@ -89,7 +89,7 @@ Adoption.create!(
     especie_procurada: ["cachorro", "gato", "tanto faz"].sample,
     porte_procurado: ["pequeno", "médio", "grande"].sample,
     idade_procurada: ["filhote", "adulto", "idoso"].sample,
-    tipo_moradia: ["apartamento", "casa", "casa com quintal"].sample,
+    tipo_moradia: ["apartamento", "casa"].sample,
     tem_criancas: [true, false].sample, tem_cachorros: [true, false].sample, tem_gatos: [true, false].sample,
     distancia_maxima: [5, 10, 20, 30].sample
   )

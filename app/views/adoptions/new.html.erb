@@ -26,10 +26,9 @@
 
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Como é a sua <strong>casa</strong>?</h1>
-    <div class="opcoes">
-      <% [["apartamento", "Apartamento"], ["casa", "Casa"], ["casa com quintal", "Casa com quintal"]].each do |valor, nome| %>
-        <%= render "adoptions/opcao", f: f, campo: :tipo_moradia, valor: valor, nome: nome, icone: "casa" %>
-      <% end %>
+    <div class="opcoes opcoes-bichos">
+      <%= render "adoptions/opcao", f: f, campo: :tipo_moradia, valor: "apartamento", nome: "Apartamento", icone: "moradia_apartamento" %>
+      <%= render "adoptions/opcao", f: f, campo: :tipo_moradia, valor: "casa", nome: "Casa", icone: "moradia_casa" %>
     </div>
   </section>
 

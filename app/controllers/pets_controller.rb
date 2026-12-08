@@ -13,6 +13,9 @@ class PetsController < ApplicationController
       @pets = @pets.where(porte: @adoption.porte_procurado) unless @adoption.porte_procurado == "tanto faz"
       @pets = @pets.where(idade: @adoption.idade_procurada) unless @adoption.idade_procurada == "tanto faz"
 
+      # cachorro grande não aparece para quem mora em apartamento
+      @pets = @pets.where.not(especie: "cachorro", porte: "grande") if @adoption.tipo_moradia == "apartamento"
+
       # só os pets de quem mora dentro da distância que a pessoa escolheu
       casa = @adoption.address
       if casa.geocoded?
