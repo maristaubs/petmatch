@@ -19,8 +19,9 @@ class AdoptionsController < ApplicationController
     @adoption = Adoption.new(adoption_params)
     @adoption.user = current_user
     # porte só vale para cachorro, e em apartamento não tem cachorro grande
-    @adoption.porte_procurado = "tanto faz" if @adoption.especie_procurada == "gato"
-    @adoption.porte_procurado = "tanto faz" if @adoption.tipo_moradia == "apartamento" && @adoption.porte_procurado == "grande"
+    @adoption.limpar_listas
+    @adoption.portes = [] if @adoption.especies == ["gato"]
+    @adoption.portes -= ["grande"] if @adoption.tipo_moradia == "apartamento"
     if @adoption.save
       redirect_to pets_path
     else
@@ -49,7 +50,7 @@ class AdoptionsController < ApplicationController
   private
 
   def adoption_params
-    params.require(:adoption).permit(:address_id, :especie_procurada, :porte_procurado, :idade_procurada,
-                                     :tipo_moradia, :tem_criancas, :tem_cachorros, :tem_gatos, :distancia_maxima)
+    params.require(:adoption).permit(:address_id, :tipo_moradia, :tem_criancas, :tem_cachorros, :tem_gatos,
+                                     :distancia_maxima, especies: [], portes: [], idades: [])
   end
 end

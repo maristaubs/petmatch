@@ -8,9 +8,9 @@
         <div class="cm-txt">
           <p class="cp-linha"><%= render "icones/casa" %><%= adoption.address.completo %></p>
           <div class="pills mb-2">
-            <span class="pill"><%= adoption.especie_procurada.capitalize %></span>
-            <span class="pill">Porte <%= adoption.porte_procurado %></span>
-            <span class="pill"><%= adoption.idade_procurada.capitalize %></span>
+            <% adoption.preferencias.each do |preferencia| %>
+              <span class="pill"><%= preferencia %></span>
+            <% end %>
           </div>
           <%= link_to "Ver pets para este pedido", pets_path(adoption_id: adoption.id), class: "fw-semibold" %>
           · <%= link_to "Editar", edit_adoption_path(adoption) %>

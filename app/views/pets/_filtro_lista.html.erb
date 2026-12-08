@@ -1,0 +1,13 @@
+<%# uma linha de caixinhas do painel de filtros; o campo vazio garante que desmarcar tudo também salva %>
+<%= hidden_field_tag "adoption[#{campo}][]", "", id: nil %>
+<fieldset class="painel-linha painel-<%= campo %>">
+  <legend><%= titulo %></legend>
+  <div class="painel-chips">
+    <% opcoes.each do |texto, valor| %>
+      <label class="painel-chip">
+        <%= check_box_tag "adoption[#{campo}][]", valor, marcados.include?(valor), id: "filtro_#{campo}_#{valor}" %>
+        <span><%= texto %></span>
+      </label>
+    <% end %>
+  </div>
+</fieldset>
