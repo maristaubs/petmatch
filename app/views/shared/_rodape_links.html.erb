@@ -1,0 +1,32 @@
+<%# os links do rodapé: só páginas que existem %>
+<div class="rodape-colunas">
+  <div>
+    <h3>Adotar</h3>
+    <ul>
+      <li><%= link_to "Ver os pets", pets_path(todos: true) %></li>
+      <li><%= link_to "Achar meu pet", user_signed_in? ? new_adoption_path : new_user_registration_path(quem: "adotar") %></li>
+      <% if user_signed_in? %>
+        <li><%= link_to "Meus pedidos", matches_path %></li>
+      <% end %>
+    </ul>
+  </div>
+  <div>
+    <h3>Quem cuida de pets</h3>
+    <ul>
+      <li><%= link_to "Cadastrar um pet", user_signed_in? ? new_pet_path : new_user_registration_path(quem: "doar") %></li>
+      <li><%= link_to "Cadastrar uma ONG", user_signed_in? ? new_organization_path : new_user_registration_path(quem: "doar") %></li>
+    </ul>
+  </div>
+  <div>
+    <h3>Sua conta</h3>
+    <ul>
+      <% if user_signed_in? %>
+        <li><%= link_to "O que eu procuro", adoptions_path %></li>
+        <li><%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete } %></li>
+      <% else %>
+        <li><%= link_to "Entrar", new_user_session_path %></li>
+        <li><%= link_to "Criar conta", new_user_registration_path %></li>
+      <% end %>
+    </ul>
+  </div>
+</div>

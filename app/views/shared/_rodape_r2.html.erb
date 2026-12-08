@@ -1,0 +1,16 @@
+<%# R2: amarelo, com um convite para responder as perguntas e os links ao lado %>
+<%= render "icones/pelo", cor: "#FFD94A", classe: "pelo-rodape" %>
+<footer class="rodape rodape-r2">
+  <div class="container">
+    <div class="rodape-meio">
+      <div class="rodape-convite">
+        <h2>Ainda procurando <strong>seu pet</strong>?</h2>
+        <p>Conte da sua rotina e a gente mostra os que combinam com você.</p>
+        <%= render "shared/botao", texto: "Achar meu pet",
+                   caminho: user_signed_in? ? new_adoption_path : new_user_registration_path(quem: "adotar") %>
+      </div>
+      <%= render "shared/rodape_links" %>
+    </div>
+    <p class="rodape-fim"><%= render "shared/logo", completo: true %> <span>projeto final do Le Wagon · 2026</span></p>
+  </div>
+</footer>
