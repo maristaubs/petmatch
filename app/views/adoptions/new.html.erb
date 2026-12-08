@@ -90,10 +90,12 @@
 
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Até que <strong>distância</strong> você vai buscar?</h1>
-    <div class="opcoes">
-      <% [5, 10, 20, 50].each do |km| %>
-        <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: km, nome: "", texto: "#{km} km" %>
-      <% end %>
+    <p class="pergunta-sub">Contando da sua casa até onde o pet está.</p>
+    <div class="opcoes opcoes-bichos opcoes-distancia">
+      <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: 5, nome: "5 km", apoio: "no seu bairro", icone: "tenis" %>
+      <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: 10, nome: "10 km", apoio: "na sua região", icone: "bicicleta" %>
+      <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: 20, nome: "20 km", apoio: "na cidade toda", icone: "onibus" %>
+      <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: 50, nome: "50 km", apoio: "até a cidade vizinha", icone: "carro" %>
     </div>
     <%# "tanto faz a distância" guarda 100 km %>
     <%= render "adoptions/tanto_faz", f: f, campo: :distancia_maxima, valor: 100, texto: "Tanto faz a distância" %>

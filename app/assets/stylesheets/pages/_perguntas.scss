@@ -188,3 +188,8 @@ button.opcao-tanto-faz { background: none; border: 0; border-bottom: 2px solid $
 .opcoes-bichos .pata-filhote { width: clamp(40px, 7vw, 56px); }
 .opcoes-bichos .pata-adulto, .opcoes-bichos .pata-idoso { width: clamp(70px, 12vw, 96px); }
 .opcoes-porte .opcao-apoio { margin-top: 2px; }
+
+// distância: quatro meios de transporte; 2×2 em tela estreita, uma linha em tela larga
+.opcoes-distancia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 10px; max-width: 360px; margin-inline: auto; align-items: end; }
+.opcoes-distancia .objeto { width: clamp(84px, 14vw, 110px); height: auto; display: block; }
+@media (min-width: 760px) { .opcoes-distancia { grid-template-columns: repeat(4, 1fr); max-width: 680px; } }
