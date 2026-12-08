@@ -41,16 +41,19 @@
     inset: 0;
     z-index: 1;
     background: $amarelo;
-    clip-path: inset(9px 9px 9px calc(100% - 49px) round 99px);
+    clip-path: inset(10px 10px 10px calc(100% - 48px) round 99px); // escondida atrás da bolinha
     transition: clip-path .65s $ease;
   }
 
   .botao-txt { position: relative; z-index: 2; transition: transform .65s $ease, color .65s $ease; }
-  .botao-bola { position: relative; z-index: 2; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; color: $preto; }
+  .botao-bola { position: relative; z-index: 2; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; color: $preto; background: $amarelo; } // fundo próprio: a borda fica lisa no Safari
   .botao-seta { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .65s $ease; }
   .s2 { transform: translateX(-130%); }
 
   &:hover, &:focus-visible {
+    // o fundo vira amarelo quando a bolinha termina de crescer, para o preto não vazar na borda
+    background: $amarelo;
+    transition: background 0s .6s;
     &::before { clip-path: inset(0 round 99px); }
     .botao-txt { color: $preto; transform: translateX(-4px); }
     .s1 { transform: translateX(130%); }
@@ -60,4 +63,7 @@
 }
 
 // no fundo amarelo, a bolinha cresce em branco
-.topo-pagina .botao::before { background: $branco; }
+.topo-pagina .botao::before, .topo-pagina .botao .botao-bola,
+.tela-perguntas .botao::before, .tela-perguntas .botao .botao-bola { background: $branco; }
+.topo-pagina .botao:hover, .topo-pagina .botao:focus-visible,
+.tela-perguntas .botao:hover, .tela-perguntas .botao:focus-visible { background: $branco; }
