@@ -2,7 +2,7 @@
   <ul class="nb-links">
     <li><%= link_to "Pets", pets_path %></li>
     <% if user_signed_in? %>
-      <li><%= link_to "Meus pedidos", adoptions_path %></li>
+      <li><%= link_to "Meus pedidos", matches_path %></li>
       <li><%= link_to "Cadastrar pet", new_pet_path %></li>
     <% else %>
       <li><%= link_to "Entrar", new_user_session_path %></li>
@@ -15,7 +15,7 @@
 
   <div class="nb-dir">
     <% if user_signed_in? %>
-      <%= link_to matches_path, class: "nb-ic", aria: { label: "Meus matches" } do %>
+      <%= link_to matches_path, class: "nb-ic", aria: { label: "Meus pedidos" } do %>
         <%= render "icones/coracao" %>
       <% end %>
       <% if current_user.cuida_de_pets? %>
@@ -32,8 +32,8 @@
       <ul class="dropdown-menu dropdown-menu-end">
         <li><%= link_to "Pets", pets_path, class: "dropdown-item" %></li>
         <% if user_signed_in? %>
-          <li><%= link_to "Meus matches", matches_path, class: "dropdown-item" %></li>
-          <li><%= link_to "Meus pedidos de adoção", adoptions_path, class: "dropdown-item" %></li>
+          <li><%= link_to "Meus pedidos", matches_path, class: "dropdown-item" %></li>
+          <li><%= link_to "O que eu procuro", adoptions_path, class: "dropdown-item" %></li>
           <li><%= link_to "Cadastrar pet", new_pet_path, class: "dropdown-item" %></li>
           <% unless current_user.organization %>
             <li><%= link_to "Sou uma ONG", new_organization_path, class: "dropdown-item" %></li>
