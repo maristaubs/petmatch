@@ -1,0 +1,19 @@
+<%# rodapé: preto, com o pelo preto subindo; marca à esquerda e os links em colunas na mesma linha %>
+<%= render "icones/pelo", cor: "#141414", classe: "pelo-rodape" %>
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <%= link_to root_path, class: "plaquinha", aria: { label: "PetMatch, página inicial" } do %>
+          <%= render "icones/focinho" %>
+        <% end %>
+        <p>Cachorros e gatos esperando uma casa, perto de você.</p>
+      </div>
+      <%= render "shared/rodape_links" %>
+    </div>
+    <div class="rodape-fim">
+      <span>© 2026 PetMatch</span>
+      <a href="#" class="rodape-subir">Voltar para o topo ↑</a>
+    </div>
+  </div>
+</footer>

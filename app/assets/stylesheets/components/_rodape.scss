@@ -1,0 +1,63 @@
+// rodapé do site: preto, com o pelo preto subindo
+
+.pelo-rodape { margin-top: 64px; margin-bottom: -1px; }
+// na home o pelo branco do topo já está logo acima: os dois ficam colados
+.pelo + .pelo-rodape { margin-top: -24px; }
+.rodape h3 { font: 700 13px $body-font; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 14px; }
+.rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rodape a { text-decoration: none; }
+.rodape a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rodape-colunas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.rodape-fim { font-size: 13px; margin: 0; }
+
+.rodape { background: $preto; color: $branco; padding: 60px 0 36px; }
+.rodape a { color: $branco; }
+.rodape h3 { color: $amarelo; margin-bottom: 20px; }
+.rodape ul { gap: 14px; }
+.rodape-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 72px;
+  align-items: start;
+}
+.rodape .rodape-colunas { gap: 40px; }
+.rodape-marca { display: flex; flex-direction: column; gap: 22px; }
+.rodape-marca p {
+  margin: 0;
+  max-width: 18ch;
+  font: 400 24px/1.2 $headers-font;
+  font-variation-settings: "SOFT" 100;
+  color: $branco;
+}
+.plaquinha {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: $amarelo;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .12);
+}
+.plaquinha .focinho { width: 40px; height: auto; }
+.rodape .rodape-colunas a { color: rgba(255, 255, 255, .85); font-size: 15px; }
+.rodape .rodape-colunas a:hover { color: $branco; }
+.rodape .rodape-fim {
+  margin-top: 72px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  color: rgba(255, 255, 255, .55);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.rodape .rodape-subir { color: rgba(255, 255, 255, .55); }
+.rodape .rodape-subir:hover { color: $branco; }
+@media (max-width: 760px) {
+  .rodape { padding-top: 40px; }
+  .rodape-colunas { grid-template-columns: 1fr 1fr; }
+  .rodape-grade { grid-template-columns: 1fr; gap: 40px; }
+  .rodape-marca p { font-size: 21px; max-width: 22ch; }
+  .rodape .rodape-colunas { gap: 32px 24px; }
+  .rodape .rodape-fim { margin-top: 48px; }
+}
