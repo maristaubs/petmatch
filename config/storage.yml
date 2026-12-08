@@ -28,4 +28,3 @@ local:
 
 cloudinary:
   service: Cloudinary
-  folder: <%= Rails.env %>
