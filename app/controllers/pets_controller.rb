@@ -15,6 +15,8 @@ class PetsController < ApplicationController
       @sugestoes = @adoption.sugestoes if @pets.empty?
     end
 
+    @total_pets = @pets.count
+
     # 12 pets por página
     @pagina = params[:pagina].to_i
     @pagina = 1 if @pagina < 1

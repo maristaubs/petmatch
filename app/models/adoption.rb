@@ -32,6 +32,19 @@ class Adoption < ApplicationRecord
     lista
   end
 
+  # nas mudanças, [""] quer dizer "tanto faz": lista vazia não é enviada pelo formulário
+
+  # os filtros ativos na barra da lista de pets: [texto, mudança que tira esse filtro]
+  def filtros_ativos
+    ou = { two_words_connector: " ou ", last_word_connector: " ou " }
+    lista = []
+    lista << [especies.first.capitalize, { especies: [""] }] if especies.size == 1
+    lista << ["Porte #{portes.to_sentence(ou)}", { portes: [""] }] if portes.any? && especies != ["gato"]
+    lista << [idades.to_sentence(ou).capitalize, { idades: [""] }] if idades.any?
+    lista << ["Até #{distancia_maxima || 10} km", { distancia_maxima: 100 }] if distancia_maxima.to_i < 100
+    lista
+  end
+
   # os pets disponíveis que combinam com as preferências deste pedido
   def pets_que_combinam
     pets = Pet.where(status: "disponível")
@@ -56,9 +69,9 @@ class Adoption < ApplicationRecord
     # distância: o primeiro raio maior que já mostra algum pet
     km = [10, 20, 50, 100].find { |raio| raio > (distancia_maxima || 10) && com(distancia_maxima: raio).pets_que_combinam.any? }
     mudancas << [km == 100 ? "Buscar em qualquer distância" : "Buscar até #{km} km", { distancia_maxima: km }] if km
-    mudancas << ["Aceitar qualquer porte", { portes: [] }] if portes.any?
-    mudancas << ["Aceitar qualquer idade", { idades: [] }] if idades.any?
-    mudancas << ["Ver cachorros e gatos", { especies: [] }] if especies.any?
+    mudancas << ["Aceitar qualquer porte", { portes: [""] }] if portes.any?
+    mudancas << ["Aceitar qualquer idade", { idades: [""] }] if idades.any?
+    mudancas << ["Ver cachorros e gatos", { especies: [""] }] if especies.any?
 
     sugestoes = mudancas.map { |texto, mudanca| [texto, mudanca, com(mudanca).pets_que_combinam.count] }
     sugestoes.select { |_texto, _mudanca, total| total.positive? }
@@ -70,6 +83,7 @@ class Adoption < ApplicationRecord
   def com(mudanca)
     copia = dup
     copia.assign_attributes(mudanca)
+    copia.limpar_listas
     copia
   end
 end

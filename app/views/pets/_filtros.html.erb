@@ -1,12 +1,23 @@
-<%# botão "Filtros" + as preferências em pílulas; o botão abre o painel ao lado %>
-<div class="pills topo-pills filtros-linha">
-  <button type="button" class="botao-filtros" data-bs-toggle="offcanvas" data-bs-target="#painel-filtros">
-    <%= render "icones/filtros" %> Filtros
-    <span class="filtros-total"><%= adoption.preferencias.size %></span>
-  </button>
-  <% adoption.preferencias.each do |preferencia| %>
-    <span class="pill"><%= preferencia %></span>
-  <% end %>
+<%# barra logo acima das fotos: botão que abre o painel, os filtros ativos (cada um com × para tirar) e o total %>
+<div class="barra-filtros">
+  <div class="container barra-filtros-dentro">
+    <button type="button" class="botao-filtros" data-bs-toggle="offcanvas" data-bs-target="#painel-filtros">
+      <%= render "icones/filtros" %> Filtros
+      <% if adoption.filtros_ativos.any? %>
+        <span class="filtros-total"><%= adoption.filtros_ativos.size %></span>
+      <% end %>
+    </button>
+    <div class="filtros-ativos">
+      <% adoption.filtros_ativos.each do |texto, mudanca| %>
+        <%= button_to adoption_path(adoption), method: :patch, class: "filtro-ativo",
+                      params: { adoption: mudanca, voltar_para_pets: true },
+                      form: { class: "filtro-ativo-form" }, title: "Tirar este filtro" do %>
+          <%= texto %> <span aria-hidden="true">×</span>
+        <% end %>
+      <% end %>
+    </div>
+    <span class="barra-filtros-total"><%= pluralize(@total_pets, "pet") %></span>
+  </div>
 </div>
 
 <div class="offcanvas offcanvas-end painel-filtros" tabindex="-1" id="painel-filtros" aria-labelledby="painel-filtros-titulo">

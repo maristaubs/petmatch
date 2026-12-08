@@ -1,9 +1,6 @@
 <% if @adoption %>
-  <% filtros = capture do %>
-    <%= render "pets/filtros", adoption: @adoption %>
-  <% end %>
-  <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe,
-             conteudo: filtros %>
+  <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe %>
+  <%= render "pets/filtros", adoption: @adoption %>
 <% else %>
   <%= render "shared/topo", titulo: "Pets para <strong>adoção</strong>".html_safe,
              texto: "Cachorros e gatos esperando uma casa." %>
