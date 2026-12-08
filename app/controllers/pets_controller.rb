@@ -20,6 +20,13 @@ class PetsController < ApplicationController
         @pets = @pets.where(user_id: perto.map(&:user_id))
       end
     end
+
+    # 12 pets por página
+    @pagina = params[:pagina].to_i
+    @pagina = 1 if @pagina < 1
+    @total_paginas = (@pets.count / 12.0).ceil
+    @pagina = @total_paginas if @pagina > @total_paginas && @total_paginas > 0
+    @pets = @pets.order(:id).limit(12).offset((@pagina - 1) * 12)
   end
 
   def show

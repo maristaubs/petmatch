@@ -51,4 +51,16 @@
       <% end %>
     <% end %>
   </div>
+
+  <% if @total_paginas > 1 %>
+    <nav class="paginas" aria-label="Páginas">
+      <% if @pagina > 1 %>
+        <%= link_to "Anteriores", pets_path(adoption_id: params[:adoption_id], pagina: @pagina - 1), class: "btn btn-outline-secondary" %>
+      <% end %>
+      <span>Página <%= @pagina %> de <%= @total_paginas %></span>
+      <% if @pagina < @total_paginas %>
+        <%= link_to "Próximos", pets_path(adoption_id: params[:adoption_id], pagina: @pagina + 1), class: "btn btn-primary" %>
+      <% end %>
+    </nav>
+  <% end %>
 </div>
