@@ -20,8 +20,8 @@
     <div class="opcoes opcoes-bichos">
       <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "cachorro", nome: "Cachorro", icone: "cao_pincel" %>
       <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "gato", nome: "Gato", icone: "gato_pincel" %>
-      <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "tanto faz", nome: "Os dois", icone: "pata" %>
     </div>
+    <%= render "adoptions/tanto_faz", f: f, campo: :especie_procurada, valor: "tanto faz", texto: "Gosto dos dois" %>
   </section>
 
   <section class="pergunta" data-perguntas-target="passo">
@@ -67,6 +67,7 @@
         <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: valor, nome: nome, icone: "pata" %>
       <% end %>
     </div>
+    <%= render "adoptions/tanto_faz", f: f, campo: :porte_procurado, valor: "tanto faz", texto: "Tanto faz" %>
   </section>
 
   <section class="pergunta" data-perguntas-target="passo">
@@ -77,6 +78,7 @@
         <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: valor, nome: "", texto: nome %>
       <% end %>
     </div>
+    <%= render "adoptions/tanto_faz", f: f, campo: :idade_procurada, valor: "tanto faz", texto: "Tanto faz" %>
   </section>
 
   <section class="pergunta" data-perguntas-target="passo">
@@ -86,5 +88,7 @@
         <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: km, nome: "", texto: "#{km} km" %>
       <% end %>
     </div>
+    <%# "tanto faz a distância" guarda 100 km %>
+    <%= render "adoptions/tanto_faz", f: f, campo: :distancia_maxima, valor: 100, texto: "Tanto faz a distância" %>
   </section>
 <% end %>

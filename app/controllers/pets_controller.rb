@@ -10,8 +10,8 @@ class PetsController < ApplicationController
     end
     if @adoption
       @pets = @pets.where(especie: @adoption.especie_procurada) unless @adoption.especie_procurada == "tanto faz"
-      @pets = @pets.where(porte: @adoption.porte_procurado)
-      @pets = @pets.where(idade: @adoption.idade_procurada)
+      @pets = @pets.where(porte: @adoption.porte_procurado) unless @adoption.porte_procurado == "tanto faz"
+      @pets = @pets.where(idade: @adoption.idade_procurada) unless @adoption.idade_procurada == "tanto faz"
 
       # só os pets de quem mora dentro da distância que a pessoa escolheu
       casa = @adoption.address

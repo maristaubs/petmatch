@@ -116,3 +116,19 @@ a.opcao { color: $preto; text-decoration: none; }
   padding: 14px 16px;
   resize: vertical;
 }
+
+// quando não tem subtítulo, as opções não podem grudar no título
+.pergunta h1 + .opcoes,
+.pergunta h1 + div { margin-top: 40px; }
+
+// "Tanto faz": link de texto embaixo dos desenhos, sempre no mesmo lugar
+.opcao-tanto-faz {
+  display: inline-block;
+  margin-top: 28px;
+  font-weight: 600;
+  border-bottom: 2px solid $preto;
+  padding-bottom: 2px;
+  cursor: pointer;
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  &:hover, &:has(input:checked) { border-bottom-width: 4px; }
+}

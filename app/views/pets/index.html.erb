@@ -1,6 +1,6 @@
 <% if @adoption %>
   <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe,
-             texto: "#{@adoption.especie_procurada.capitalize}, porte #{@adoption.porte_procurado}, #{@adoption.idade_procurada}, até #{@adoption.distancia_maxima || 10} km de #{@adoption.address.completo}." %>
+             texto: @adoption.resumo %>
 <% else %>
   <%= render "shared/topo", titulo: "Pets para <strong>adoção</strong>".html_safe,
              texto: "Cachorros e gatos resgatados por ONGs e protetores, esperando uma casa." %>
