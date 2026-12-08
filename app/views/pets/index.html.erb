@@ -26,7 +26,7 @@
             <h2><%= pet.nome %></h2>
             <span><%= pet.sexo.capitalize %></span>
           </div>
-          <p class="cp-linha"><%= render "icones/pata" %><%= pet.especie.capitalize %> · <%= pet.idade %></p>
+          <p class="cp-linha"><%= render "icones/pata" %><%= [pet.especie.capitalize, pet.idade].compact_blank.join(" · ") %></p>
           <p class="cp-linha">
             <%= render "icones/local" %>
             <%= pet.endereco&.cidade %>

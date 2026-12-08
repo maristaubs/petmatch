@@ -1,5 +1,5 @@
 <%= render "shared/topo", titulo: @pet.nome,
-           texto: "#{@pet.especie.capitalize}, #{@pet.sexo}, #{@pet.idade}, porte #{@pet.porte}." %>
+           texto: @pet.descricao %>
 
 <div class="container">
   <div class="pet-perfil">
