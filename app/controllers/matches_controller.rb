@@ -27,7 +27,7 @@ class MatchesController < ApplicationController
     if current_user.adoptions.empty?
       redirect_to new_adoption_path
     else
-      @match = Match.new(adoption: current_user.adoptions.last)
+      @match = Match.new(adoption: adoption_escolhida)
     end
   end
 

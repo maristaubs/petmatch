@@ -10,6 +10,8 @@ Rails.application.routes.draw do
   resources :matches, only: [:index, :show, :update]
   resources :adoptions, only: [:index, :new, :create, :edit, :update]
   resources :addresses, only: [:new, :create]
+  # "+ Outro endereço" na lista de pets: cria o endereço e copia os filtros do endereço atual
+  post "adoptions/:id/outro_endereco", to: "adoptions#outro_endereco", as: :outro_endereco
   resources :organizations, only: [:new, :create]
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

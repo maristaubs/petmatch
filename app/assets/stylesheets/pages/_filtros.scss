@@ -114,3 +114,63 @@
   font: 700 15px $body-font;
   color: $preto;
 }
+
+// "Perto de": o endereço de onde a distância é contada
+.botao-endereco {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid #E6E0D4;
+  border-radius: 99px;
+  background: $branco;
+  padding: 8px 14px 8px 12px;
+  font: 500 14px $body-font;
+  color: $preto;
+  white-space: nowrap;
+  max-width: 300px;
+}
+.botao-endereco::after {
+  content: "";
+  border: 4.5px solid transparent;
+  border-top-color: currentColor;
+  margin-top: 4px;
+  opacity: .6;
+}
+.botao-endereco .ico { width: 16px; height: 16px; flex-shrink: 0; }
+.botao-endereco-txt { overflow: hidden; text-overflow: ellipsis; }
+.botao-endereco:hover, .botao-endereco[aria-expanded="true"] { border-color: $preto; }
+.menu-endereco { border: 0; border-radius: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, .18); padding: 8px; min-width: 300px; margin-top: 6px !important; }
+.menu-endereco-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: 500 15px $body-font;
+  color: $preto;
+  text-align: left;
+  text-decoration: none;
+}
+a.menu-endereco-item:hover, .menu-endereco-novo:hover { background: #F6F2E8; }
+.menu-endereco-item.escolhido { background: $creme; font-weight: 700; }
+.menu-endereco-novo { font-weight: 600; margin-top: 4px; border-top: 1px solid #EEE9DF; border-radius: 0 0 10px 10px; }
+
+// pop-up do endereço novo
+.modal-endereco .modal-content { border: 0; border-radius: 22px; }
+.modal-endereco .modal-header { border: 0; padding: 26px 28px 4px; }
+.modal-endereco h2 { font-size: 28px; margin: 0; }
+.modal-endereco .modal-body { padding: 8px 28px 4px; }
+.campos-endereco { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+.campos-endereco label { font: 600 13px $body-font; display: grid; gap: 6px; }
+.campos-endereco .campo-rua { grid-column: 1 / -1; }
+.campos-endereco .form-control { border-radius: 12px; border: 1.5px solid #E6E0D4; padding: 10px 12px; font-size: 15px; }
+.campos-endereco .form-control:focus { border-color: $preto; box-shadow: none; }
+
+@media (max-width: 600px) {
+  .botao-endereco { max-width: 170px; }
+  .perto-de { display: none; }
+  .botao-endereco-txt { font-size: 13px; }
+}
