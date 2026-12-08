@@ -35,7 +35,9 @@
             <% end %>
           </p>
           <div class="pills">
-            <span class="pill">Porte <%= pet.porte %></span>
+            <% if pet.especie == "cachorro" && pet.porte.present? %>
+              <span class="pill">Porte <%= pet.porte %></span>
+            <% end %>
             <% if pet.castrado %>
               <span class="pill"><%= pet.sexo == "fêmea" ? "Castrada" : "Castrado" %></span>
             <% end %>

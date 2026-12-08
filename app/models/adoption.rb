@@ -26,7 +26,7 @@ class Adoption < ApplicationRecord
     ou = { two_words_connector: " ou ", last_word_connector: " ou " }
     lista = []
     lista << especies.first.capitalize if especies.size == 1
-    lista << "Porte #{portes.to_sentence(ou)}" if portes.any? && especies != ["gato"]
+    lista << rotulo_porte if portes.any? && especies != ["gato"]
     lista << idades.to_sentence(ou).capitalize if idades.any?
     lista << (distancia_maxima.to_i >= 100 ? "Qualquer distância" : "Até #{distancia_maxima || 10} km")
     lista
@@ -39,7 +39,7 @@ class Adoption < ApplicationRecord
     ou = { two_words_connector: " ou ", last_word_connector: " ou " }
     lista = []
     lista << [especies.first.capitalize, { especies: [""] }] if especies.size == 1
-    lista << ["Porte #{portes.to_sentence(ou)}", { portes: [""] }] if portes.any? && especies != ["gato"]
+    lista << [rotulo_porte, { portes: [""] }] if portes.any? && especies != ["gato"]
     lista << [idades.to_sentence(ou).capitalize, { idades: [""] }] if idades.any?
     lista << ["Até #{distancia_maxima || 10} km", { distancia_maxima: 100 }] if distancia_maxima.to_i < 100
     lista
@@ -75,6 +75,12 @@ class Adoption < ApplicationRecord
 
     sugestoes = mudancas.map { |texto, mudanca| [texto, mudanca, com(mudanca).pets_que_combinam.count] }
     sugestoes.select { |_texto, _mudanca, total| total.positive? }
+  end
+
+  # "Porte médio" quando só aparecem cachorros; "Cachorro de porte médio" quando gatos também aparecem
+  def rotulo_porte
+    ou = { two_words_connector: " ou ", last_word_connector: " ou " }
+    especies == ["cachorro"] ? "Porte #{portes.to_sentence(ou)}" : "Cachorro de porte #{portes.to_sentence(ou)}"
   end
 
   private

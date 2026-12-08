@@ -47,6 +47,25 @@ class AdoptionsController < ApplicationController
     end
   end
 
+  def outro_endereco
+    atual = current_user.adoptions.find(params[:id])
+    address = Address.new(params.require(:address).permit(:cep, :rua, :numero, :cidade))
+    address.user = current_user
+    if address.save
+      # o endereço novo começa com os mesmos filtros e respostas do atual; só muda o lugar
+      nova = atual.dup
+      nova.address = address
+      nova.tipo_moradia = params[:tipo_moradia] if params[:tipo_moradia].present?
+      nova.portes -= ["grande"] if nova.tipo_moradia == "apartamento"
+      nova.save!
+      session[:adoption_id] = nova.id
+      aviso = "Não achamos esse endereço no mapa: a distância não vai funcionar." unless address.geocoded?
+      redirect_to pets_path(adoption_id: nova.id), alert: aviso
+    else
+      redirect_to pets_path(adoption_id: atual.id), alert: "Faltou a rua, o número ou a cidade."
+    end
+  end
+
   private
 
   def adoption_params

@@ -5,8 +5,13 @@ class Address < ApplicationRecord
   validates :rua, :numero, :cidade, presence: true
 
   # transforma o endereço em latitude e longitude (só no Brasil)
-  geocoded_by :completo, params: { countrycodes: "br" }
+  # com o CEP junto, o mapa não confunde ruas de mesmo nome em outras cidades
+  geocoded_by :para_o_mapa, params: { countrycodes: "br" }
   after_validation :geocode, if: -> { latitude.blank? }
+
+  def para_o_mapa
+    ["#{rua}, #{numero}", cep, cidade].compact_blank.join(", ")
+  end
 
   def completo
     "#{rua}, #{numero}, #{cidade}"

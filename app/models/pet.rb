@@ -4,7 +4,10 @@ class Pet < ApplicationRecord
   has_many :matches, dependent: :destroy
   has_many_attached :photos
 
-  validates :nome, :especie, :porte, presence: true
+  validates :nome, :especie, presence: true
+  # porte é só de cachorro
+  validates :porte, presence: true, if: -> { especie == "cachorro" }
+  before_save { self.porte = nil if especie == "gato" }
 
   # o pet fica no endereço de quem cuida dele
   def endereco
@@ -15,7 +18,7 @@ class Pet < ApplicationRecord
   # ex.: "Cachorro, macho, adulto, porte pequeno."
   def descricao
     partes = [especie.capitalize, sexo, idade]
-    partes << "porte #{porte}" if porte.present?
+    partes << "porte #{porte}" if porte.present? && especie == "cachorro"
     "#{partes.compact_blank.join(", ")}."
   end
 

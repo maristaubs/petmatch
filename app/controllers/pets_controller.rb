@@ -7,7 +7,8 @@ class PetsController < ApplicationController
     # se a pessoa já tem um pedido de adoção, mostra só os pets que combinam
     # (?todos=true mostra todos, sem filtro)
     if user_signed_in? && params[:todos].blank?
-      @adoption = params[:adoption_id] ? current_user.adoptions.find(params[:adoption_id]) : current_user.adoptions.last
+      session[:adoption_id] = params[:adoption_id] if params[:adoption_id]
+      @adoption = adoption_escolhida
     end
     if @adoption
       @pets = @adoption.pets_que_combinam
@@ -36,7 +37,7 @@ class PetsController < ApplicationController
   def show
     @pet = Pet.find(params[:id])
     @match = Match.new
-    @adoption = current_user.adoptions.last if user_signed_in?
+    @adoption = adoption_escolhida if user_signed_in?
   end
 
   def new
