@@ -1,10 +1,14 @@
 // Tela cheia amarela com uma pergunta por vez (conta, endereço e preferências)
 .tela-perguntas { background: $amarelo; }
 
+// a pergunta fica no meio da tela; se for mais alta que a janela, a página só cresce
 .perguntas {
   max-width: 920px;
+  min-height: 100svh;
   margin: 0 auto;
-  padding: 20px 24px 64px;
+  padding: 20px 24px 40px;
+  display: flex;
+  flex-direction: column;
 }
 
 .perguntas-topo {
@@ -12,7 +16,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 24px;
-  margin-bottom: 56px;
+  margin-bottom: 32px;
 }
 .progresso {
   height: 6px;
@@ -25,11 +29,11 @@
 
 // só a pergunta da vez aparece, entrando de baixo
 .pergunta { display: none; text-align: center; }
-.pergunta.ativa { display: block; animation: entra .55s $ease; }
+.pergunta.ativa { display: block; margin: auto 0; padding-bottom: 6vh; animation: entra .55s $ease; }
 @keyframes entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-.pergunta h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); margin: 0 auto 12px; max-width: 16ch; }
-.pergunta-sub { font-size: 1.05rem; margin: 0 auto 36px; max-width: 46ch; }
+.pergunta h1 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); margin: 0 auto 10px; max-width: 16ch; }
+.pergunta-sub { font-size: 1rem; margin: 0 auto 32px; max-width: 46ch; }
 .pergunta-rodape { margin-top: 24px; font-size: 14px; a { font-weight: 600; color: $preto; } }
 .pergunta .botao { margin-top: 28px; }
 
@@ -88,7 +92,7 @@
 .opcoes-bichos .opcao { background: transparent; padding: 0 0 14px; }
 .opcoes-bichos .opcao:hover, .opcoes-bichos .opcao:has(input:checked) { background: transparent; box-shadow: none; }
 .opcoes-bichos .opcao:has(input:checked) .opcao-nome { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.opcoes-bichos .cao-rabisco { width: clamp(130px, 22vw, 220px); height: auto; display: block; }
+.opcoes-bichos .cao-rabisco { width: clamp(120px, 18vw, 190px); height: auto; display: block; }
 .opcoes-bichos .opcao-desenho { min-height: 0; align-items: end; }
 
 @media (max-width: 520px) {
