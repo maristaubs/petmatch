@@ -8,6 +8,7 @@
     <%= f.input :idade, label: "Idade (anos)" %>
     <%= f.input :sexo, collection: ["macho", "fêmea"] %>
     <%= f.input :personalidade %>
+    <%= f.input :photos, as: :file, label: "Fotos", input_html: { multiple: true } %>
     <%= f.input :vacinado %>
     <%= f.input :castrado %>
     <%= f.input :vermifugado %>

@@ -1,5 +1,8 @@
 <div class="container my-4">
   <h1><%= @pet.nome %></h1>
+  <% @pet.photos.each do |photo| %>
+    <%= cl_image_tag photo.key, width: 400, height: 400, crop: :fill, class: "rounded mb-2" %>
+  <% end %>
   <p><%= @pet.especie %>, porte <%= @pet.porte %>, <%= @pet.idade %> anos, <%= @pet.sexo %></p>
   <p><%= @pet.personalidade %></p>
 
