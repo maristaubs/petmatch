@@ -42,7 +42,7 @@
   </section>
 
   <section class="pergunta" data-perguntas-target="passo">
-    <h1>Cria uma <strong>senha</strong></h1>
+    <h1>Crie uma <strong>senha</strong></h1>
     <p class="pergunta-sub">Pelo menos <%= @minimum_password_length || 6 %> caracteres.</p>
     <%= f.input :password, label: false, required: true,
                 input_html: { class: "campo-grande", minlength: @minimum_password_length, autocomplete: "new-password" } %>
