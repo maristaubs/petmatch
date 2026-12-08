@@ -18,7 +18,11 @@
       <%= link_to matches_path, class: "nb-ic", aria: { label: "Meus matches" } do %>
         <%= render "icones/coracao" %>
       <% end %>
-      <%= link_to "Quero adotar", new_adoption_path, class: "pilula-nav" %>
+      <% if current_user.cuida_de_pets? %>
+        <%= link_to "Cadastrar pet", new_pet_path, class: "pilula-nav" %>
+      <% else %>
+        <%= link_to "Quero adotar", new_adoption_path, class: "pilula-nav" %>
+      <% end %>
     <% else %>
       <%= link_to "Quero adotar", new_user_registration_path, class: "pilula-nav" %>
     <% end %>
