@@ -35,9 +35,9 @@
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Tem <strong>criança</strong> em casa?</h1>
     <p class="pergunta-sub">Alguns pets ficam nervosos com criança pequena.</p>
-    <div class="opcoes">
-      <%= render "adoptions/opcao", f: f, campo: :tem_criancas, valor: true, nome: "", texto: "Sim" %>
-      <%= render "adoptions/opcao", f: f, campo: :tem_criancas, valor: false, nome: "", texto: "Não" %>
+    <div class="opcoes opcoes-bichos">
+      <%= render "adoptions/opcao", f: f, campo: :tem_criancas, valor: true, nome: "Tem, sim", icone: "crianca_sim" %>
+      <%= render "adoptions/opcao", f: f, campo: :tem_criancas, valor: false, nome: "Só adultos", icone: "crianca_nao" %>
     </div>
   </section>
 

@@ -139,3 +139,6 @@ a.opcao { color: $preto; text-decoration: none; }
 
 // linha pequena embaixo do nome da opção ("procuro um pet")
 .opcao-apoio { font-size: 13.5px; opacity: .75; margin-top: -8px; }
+
+// desenhos mais largos que altos (os sapatos da pergunta da criança)
+.opcoes-bichos .desenho-largo { width: clamp(150px, 24vw, 230px); }
