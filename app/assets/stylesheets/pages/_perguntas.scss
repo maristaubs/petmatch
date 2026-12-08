@@ -132,3 +132,6 @@ a.opcao { color: $preto; text-decoration: none; }
   input { position: absolute; opacity: 0; pointer-events: none; }
   &:hover, &:has(input:checked) { border-bottom-width: 4px; }
 }
+
+// linha pequena embaixo do nome da opção ("procuro um pet")
+.opcao-apoio { font-size: 13.5px; opacity: .75; margin-top: -8px; }

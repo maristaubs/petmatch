@@ -9,16 +9,18 @@
     <section class="pergunta" data-perguntas-target="passo">
       <h1>O que te traz <strong>aqui</strong>?</h1>
       <p class="pergunta-sub">Depois dá para fazer o outro também.</p>
-      <div class="opcoes">
+      <div class="opcoes opcoes-bichos">
         <label class="opcao">
           <%= radio_button_tag :quem, "adotar", false, data: { action: "change->perguntas#escolher" } %>
-          <span class="opcao-desenho"><%= render "icones/coracao" %></span>
+          <span class="opcao-desenho"><%= render "icones/quero_adotar" %></span>
           <span class="opcao-nome">Quero adotar</span>
+          <small class="opcao-apoio">procuro um pet</small>
         </label>
         <label class="opcao">
           <%= radio_button_tag :quem, "doar", false, data: { action: "change->perguntas#escolher" } %>
-          <span class="opcao-desenho"><%= render "icones/casa" %></span>
+          <span class="opcao-desenho"><%= render "icones/tenho_pet" %></span>
           <span class="opcao-nome">Tenho pet para doar</span>
+          <small class="opcao-apoio">procuro uma casa para ele</small>
         </label>
       </div>
       <p class="pergunta-rodape">Já tem conta? <%= link_to "Entrar", new_user_session_path %></p>
