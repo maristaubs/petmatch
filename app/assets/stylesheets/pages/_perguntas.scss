@@ -1,0 +1,104 @@
+// Tela cheia amarela com uma pergunta por vez (conta, endereço e preferências)
+.tela-perguntas { background: $amarelo; }
+
+.perguntas {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px 24px 64px;
+}
+
+.perguntas-topo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+.progresso {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba($preto, .12);
+  overflow: hidden;
+  span { display: block; height: 100%; width: 0; background: $preto; border-radius: 99px; transition: width .5s $ease; }
+}
+.perguntas-voltar { font-weight: 600; font-size: 14px; color: $preto; }
+
+// só a pergunta da vez aparece, entrando de baixo
+.pergunta { display: none; text-align: center; }
+.pergunta.ativa { display: block; animation: entra .55s $ease; }
+@keyframes entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.pergunta h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); margin: 0 auto 12px; max-width: 16ch; }
+.pergunta-sub { font-size: 1.05rem; margin: 0 auto 36px; max-width: 46ch; }
+.pergunta-rodape { margin-top: 24px; font-size: 14px; a { font-weight: 600; color: $preto; } }
+.pergunta .botao { margin-top: 28px; }
+
+// campo de texto sem cara de formulário: só a linha embaixo
+.campo-grande.form-control {
+  max-width: 560px;
+  margin: 0 auto;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid $preto;
+  border-radius: 0;
+  padding: 8px 4px;
+  text-align: center;
+  font: 900 clamp(1.6rem, 4.5vw, 2.4rem) $headers-font;
+  font-variation-settings: "SOFT" 100;
+  &::placeholder { color: rgba($preto, .28); }
+  &:focus { background: transparent; box-shadow: none; border-color: $preto; }
+}
+.pergunta .invalid-feedback { font-weight: 600; color: $recusado; margin-top: 10px; }
+
+// opções: desenhos clicáveis, o radio fica escondido
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+.opcao {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 140px;
+  padding: 18px 18px 14px;
+  border-radius: 24px;
+  background: rgba($branco, .55);
+  cursor: pointer;
+  transition: transform .35s $ease, background .35s $ease, box-shadow .35s $ease;
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  &:hover { transform: translateY(-4px) scale(1.04); background: $branco; }
+  &:has(input:checked) { background: $branco; box-shadow: 0 0 0 3px $preto; transform: scale(1.06); }
+  &:has(input:focus-visible) { box-shadow: 0 0 0 3px $preto; }
+}
+.opcao-desenho {
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  font: 900 2.2rem $headers-font;
+  font-variation-settings: "SOFT" 100;
+  .pic, .ico { width: 64px; height: 64px; }
+  .ico { color: $preto; }
+}
+.opcao-nome { font-weight: 600; font-size: 15px; &:empty { display: none; } }
+
+// a primeira pergunta tem o cachorro e o gato grandes
+.opcoes-bichos .opcao { background: transparent; padding: 0 0 14px; }
+.opcoes-bichos .opcao:hover, .opcoes-bichos .opcao:has(input:checked) { background: transparent; box-shadow: none; }
+.opcoes-bichos .opcao:has(input:checked) .opcao-nome { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.opcoes-bichos .cao-rabisco { width: clamp(130px, 22vw, 220px); height: auto; display: block; }
+.opcoes-bichos .opcao-desenho { min-height: 0; align-items: end; }
+
+@media (max-width: 520px) {
+  .perguntas { padding: 14px 16px 48px; }
+  .perguntas-topo { gap: 14px; margin-bottom: 36px; }
+  .opcoes { gap: 10px; }
+  .opcao { min-width: 0; flex: 1 1 40%; }
+  .opcoes-bichos .opcao { flex: 1 1 28%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pergunta.ativa { animation: none; }
+}

@@ -1,0 +1,13 @@
+<%# uma opção clicável: o radio fica escondido e o desenho (ou o texto grande) é o que a pessoa vê
+    render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "pequeno", nome: "Pequeno", icone: "pata" %>
+<label class="opcao">
+  <%= f.radio_button campo, valor, data: { action: "change->perguntas#escolher" } %>
+  <span class="opcao-desenho">
+    <% if local_assigns[:icone] %>
+      <%= render "icones/#{icone}" %>
+    <% else %>
+      <%= local_assigns[:texto] %>
+    <% end %>
+  </span>
+  <span class="opcao-nome"><%= nome %></span>
+</label>

@@ -1,4 +1,90 @@
-<div class="container my-4">
-  <h1>Como é a sua casa</h1>
-  <%= render "form", adoption: @adoption %>
-</div>
+<%= simple_form_for(@adoption, html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
+  <%= render "shared/topo_perguntas" %>
+
+  <% if current_user.addresses.size == 1 %>
+    <%= f.hidden_field :address_id, value: current_user.addresses.first.id %>
+  <% else %>
+    <section class="pergunta" data-perguntas-target="passo">
+      <h1>Para qual <strong>casa</strong>?</h1>
+      <div class="opcoes">
+        <% current_user.addresses.each do |address| %>
+          <%= render "adoptions/opcao", f: f, campo: :address_id, valor: address.id, nome: address.completo, icone: "casa" %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Você é de <strong>cachorro</strong> ou de <strong>gato</strong>?</h1>
+    <p class="pergunta-sub">(Pode ser os dois. A gente não julga.)</p>
+    <div class="opcoes opcoes-bichos">
+      <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "cachorro", nome: "Cachorro", icone: "cao_pincel" %>
+      <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "gato", nome: "Gato", icone: "gato_pincel" %>
+      <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "tanto faz", nome: "Os dois", icone: "pata" %>
+    </div>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Como é a sua <strong>casa</strong>?</h1>
+    <div class="opcoes">
+      <% [["apartamento", "Apartamento"], ["casa", "Casa"], ["casa com quintal", "Casa com quintal"]].each do |valor, nome| %>
+        <%= render "adoptions/opcao", f: f, campo: :tipo_moradia, valor: valor, nome: nome, icone: "casa" %>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Tem <strong>criança</strong> em casa?</h1>
+    <p class="pergunta-sub">Alguns pets ficam nervosos com criança pequena.</p>
+    <div class="opcoes">
+      <%= render "adoptions/opcao", f: f, campo: :tem_criancas, valor: true, nome: "", texto: "Sim" %>
+      <%= render "adoptions/opcao", f: f, campo: :tem_criancas, valor: false, nome: "", texto: "Não" %>
+    </div>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Já tem <strong>bicho</strong> em casa?</h1>
+    <p class="pergunta-sub">Marque os que tiver. Se não tiver nenhum, é só continuar.</p>
+    <div class="opcoes">
+      <label class="opcao">
+        <%= f.check_box :tem_cachorros %>
+        <span class="opcao-desenho"><%= render "icones/cachorro" %></span>
+        <span class="opcao-nome">Cachorro</span>
+      </label>
+      <label class="opcao">
+        <%= f.check_box :tem_gatos %>
+        <span class="opcao-desenho"><%= render "icones/gato" %></span>
+        <span class="opcao-nome">Gato</span>
+      </label>
+    </div>
+    <%= render "shared/continuar", texto: "Continuar" %>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Que <strong>tamanho</strong> cabe na sua rotina?</h1>
+    <div class="opcoes">
+      <% [["pequeno", "Pequeno"], ["médio", "Médio"], ["grande", "Grande"]].each do |valor, nome| %>
+        <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: valor, nome: nome, icone: "pata" %>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Filhote, adulto ou <strong>idoso</strong>?</h1>
+    <p class="pergunta-sub">Filhote dá mais trabalho. Idoso costuma ser mais calmo e é o que mais espera.</p>
+    <div class="opcoes">
+      <% [["filhote", "Filhote"], ["adulto", "Adulto"], ["idoso", "Idoso"]].each do |valor, nome| %>
+        <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: valor, nome: "", texto: nome %>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Até que <strong>distância</strong> você vai buscar?</h1>
+    <div class="opcoes">
+      <% [5, 10, 20, 50].each do |km| %>
+        <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: km, nome: "", texto: "#{km} km" %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

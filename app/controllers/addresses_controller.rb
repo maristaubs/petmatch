@@ -1,4 +1,6 @@
 class AddressesController < ApplicationController
+  layout "perguntas"
+
   def new
     @address = Address.new
   end

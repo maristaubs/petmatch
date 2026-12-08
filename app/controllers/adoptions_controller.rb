@@ -1,4 +1,7 @@
 class AdoptionsController < ApplicationController
+  # as preferências do pedido novo são tela cheia, uma pergunta por vez
+  layout "perguntas", only: [:new, :create]
+
   def index
     @adoptions = current_user.adoptions
   end

@@ -1,27 +1,27 @@
-<%= render "shared/topo", titulo: "Criar <strong>conta</strong>".html_safe,
-           texto: "Para pedir uma adoção ou cadastrar os pets que você cuida." %>
+<%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name),
+                    html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
+  <%= render "shared/topo_perguntas" %>
 
-<div class="container">
-  <div class="cartao-form">
-    <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-      <%= f.error_notification %>
-      <%= f.input :nome, required: true %>
-      <%= f.input :email,
-                  label: "Email",
-                  required: true,
-                  input_html: { autocomplete: "email" } %>
-      <%= f.input :password,
-                  label: "Senha",
-                  required: true,
-                  hint: ("Pelo menos #{@minimum_password_length} caracteres" if @minimum_password_length),
-                  input_html: { autocomplete: "new-password" } %>
-      <%= f.input :password_confirmation,
-                  label: "Repita a senha",
-                  required: true,
-                  input_html: { autocomplete: "new-password" } %>
-      <%= f.button :submit, "Criar conta", class: "btn btn-primary" %>
-    <% end %>
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Como você <strong>se chama</strong>?</h1>
+    <p class="pergunta-sub">É assim que a ONG vai te chamar quando der match.</p>
+    <%= f.input :nome, label: false, required: true, input_html: { class: "campo-grande", placeholder: "Seu nome", autocomplete: "name" } %>
+    <%= render "shared/continuar", texto: "Continuar" %>
+  </section>
 
-    <%= render "devise/shared/links" %>
-  </div>
-</div>
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Qual o seu <strong>email</strong>?</h1>
+    <p class="pergunta-sub">Para avisar quando alguém responder.</p>
+    <%= f.input :email, label: false, required: true, input_html: { class: "campo-grande", placeholder: "voce@email.com", autocomplete: "email" } %>
+    <%= render "shared/continuar", texto: "Continuar" %>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Cria uma <strong>senha</strong></h1>
+    <p class="pergunta-sub">Pelo menos <%= @minimum_password_length || 6 %> caracteres.</p>
+    <%= f.input :password, label: false, required: true,
+                input_html: { class: "campo-grande", minlength: @minimum_password_length, autocomplete: "new-password" } %>
+    <%= render "shared/continuar", texto: "Criar conta" %>
+    <p class="pergunta-rodape">Já tem conta? <%= link_to "Entrar", new_user_session_path %></p>
+  </section>
+<% end %>
