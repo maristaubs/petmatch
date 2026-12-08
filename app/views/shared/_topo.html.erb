@@ -1,9 +1,16 @@
-<%# faixa amarela com o título da página: render "shared/topo", titulo: "...", texto: "..." %>
+<%# faixa amarela com o título da página: render "shared/topo", titulo: "...", texto: "..." (ou pills: [...]) %>
 <div class="topo-pagina">
   <div class="container">
     <h1><%= titulo %></h1>
     <% if local_assigns[:texto] %>
       <p><%= texto %></p>
+    <% end %>
+    <% if local_assigns[:pills] %>
+      <div class="pills topo-pills">
+        <% pills.each do |pill| %>
+          <span class="pill"><%= pill %></span>
+        <% end %>
+      </div>
     <% end %>
   </div>
 </div>

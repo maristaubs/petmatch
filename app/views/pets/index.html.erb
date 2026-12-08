@@ -1,6 +1,6 @@
 <% if @adoption %>
   <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe,
-             texto: @adoption.resumo %>
+             pills: @adoption.preferencias %>
 <% else %>
   <%= render "shared/topo", titulo: "Pets para <strong>adoção</strong>".html_safe,
              texto: "Cachorros e gatos resgatados por ONGs e protetores, esperando uma casa." %>
@@ -12,7 +12,7 @@
   <% end %>
 
   <% if @pets.empty? %>
-    <p class="texto-apoio mb-5">Nenhum pet combina com o seu pedido agora.</p>
+    <%= render "pets/sem_pets", adoption: @adoption, sugestoes: @sugestoes %>
   <% end %>
 
   <div class="cps">

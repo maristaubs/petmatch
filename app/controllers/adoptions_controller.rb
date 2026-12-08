@@ -35,7 +35,12 @@ class AdoptionsController < ApplicationController
   def update
     @adoption = current_user.adoptions.find(params[:id])
     if @adoption.update(adoption_params)
-      redirect_to adoptions_path
+      # veio de uma sugestão da lista vazia: volta para a lista, já com os pets
+      if params[:voltar_para_pets]
+        redirect_to pets_path(adoption_id: @adoption.id)
+      else
+        redirect_to adoptions_path
+      end
     else
       render :edit, status: :unprocessable_entity
     end

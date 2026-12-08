@@ -16,3 +16,7 @@
   margin-bottom: 24px;
   pointer-events: none;
 }
+
+// preferências do pedido, em pílulas, embaixo do título da lista
+.topo-pills { margin-top: 14px; }
+.topo-pills .pill { background: $branco; color: $preto; font-weight: 600; }
