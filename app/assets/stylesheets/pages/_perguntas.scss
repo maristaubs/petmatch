@@ -1,0 +1,195 @@
+// Tela cheia amarela com uma pergunta por vez (conta, endereço e preferências)
+.tela-perguntas { background: $amarelo; }
+
+// a pergunta fica no meio da tela; se for mais alta que a janela, a página só cresce
+.perguntas {
+  max-width: 920px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.perguntas-topo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.progresso {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba($preto, .12);
+  overflow: hidden;
+  span { display: block; height: 100%; width: 0; background: $preto; border-radius: 99px; transition: width .5s $ease; }
+}
+.perguntas-voltar { font-weight: 600; font-size: 14px; color: $preto; }
+
+// só a pergunta da vez aparece, entrando de baixo
+.pergunta { display: none; text-align: center; }
+.pergunta.ativa { display: block; margin: auto 0; padding-bottom: 6vh; animation: entra .55s $ease; }
+@keyframes entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.pergunta h1 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); margin: 0 auto 10px; max-width: 16ch; }
+.pergunta-sub { font-size: 1rem; margin: 0 auto 32px; max-width: 46ch; }
+.pergunta-rodape { margin-top: 24px; font-size: 14px; a { font-weight: 600; color: $preto; } }
+.pergunta .botao { margin-top: 28px; }
+
+// campo de texto sem cara de formulário: só a linha embaixo
+.campo-grande.form-control {
+  max-width: 560px;
+  margin: 0 auto;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid $preto;
+  border-radius: 0;
+  padding: 8px 4px;
+  text-align: center;
+  font: 900 clamp(1.6rem, 4.5vw, 2.4rem) $headers-font;
+  font-variation-settings: "SOFT" 100;
+  &::placeholder { color: rgba($preto, .28); }
+  &:focus { background: transparent; box-shadow: none; border-color: $preto; }
+}
+.pergunta .invalid-feedback { font-weight: 600; color: $recusado; margin-top: 10px; }
+
+// opções: desenhos clicáveis, o radio fica escondido
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+.opcao {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 140px;
+  padding: 18px 18px 14px;
+  border-radius: 24px;
+  background: rgba($branco, .55);
+  cursor: pointer;
+  transition: transform .35s $ease, background .35s $ease, box-shadow .35s $ease;
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  &:hover { transform: translateY(-4px) scale(1.04); background: $branco; }
+  &:has(input:checked) { background: $branco; box-shadow: 0 0 0 3px $preto; transform: scale(1.06); }
+  &:has(input:focus-visible) { box-shadow: 0 0 0 3px $preto; }
+}
+.opcao-desenho {
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  font: 900 2.2rem $headers-font;
+  font-variation-settings: "SOFT" 100;
+  .pic, .ico { width: 64px; height: 64px; }
+  .ico { color: $preto; }
+}
+.opcao-nome { font-weight: 600; font-size: 15px; &:empty { display: none; } }
+
+// a primeira pergunta tem o cachorro e o gato grandes
+.opcoes-bichos .opcao { background: transparent; padding: 0 0 14px; }
+.opcoes-bichos .opcao:hover, .opcoes-bichos .opcao:has(input:checked) { background: transparent; box-shadow: none; }
+.opcoes-bichos .opcao:has(input:checked) .opcao-nome { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.opcoes-bichos .cao-rabisco { width: clamp(120px, 18vw, 190px); height: auto; display: block; }
+.opcoes-bichos .opcao-desenho { min-height: 0; align-items: end; }
+
+@media (max-width: 520px) {
+  .perguntas { padding: 14px 16px 48px; }
+  .perguntas-topo { gap: 14px; margin-bottom: 36px; }
+  .opcoes { gap: 10px; }
+  .opcao { min-width: 0; flex: 1 1 40%; }
+  .opcoes-bichos .opcao { flex: 1 1 28%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pergunta.ativa { animation: none; }
+}
+
+// "Sim"/"Não" que são botão ou link, não radio
+button.opcao { border: 0; font: inherit; color: $preto; }
+a.opcao { color: $preto; text-decoration: none; }
+
+// texto mais longo (sobre a ONG): letra de leitura
+.campo-texto.form-control {
+  font: 400 1.2rem/1.5 $body-font;
+  text-align: left;
+  border: 3px solid $preto;
+  border-radius: 18px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+// quando não tem subtítulo, as opções não podem grudar no título
+.pergunta h1 + .opcoes,
+.pergunta h1 + div { margin-top: 40px; }
+
+// "Tanto faz": link de texto embaixo dos desenhos, sempre no mesmo lugar
+.opcao-tanto-faz {
+  display: inline-block;
+  margin-top: 28px;
+  font-weight: 600;
+  border-bottom: 2px solid $preto;
+  padding-bottom: 2px;
+  cursor: pointer;
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  &:hover, &:has(input:checked) { border-bottom-width: 4px; }
+}
+
+// linha pequena embaixo do nome da opção ("procuro um pet")
+.opcao-apoio { font-size: 13.5px; opacity: .75; margin-top: -8px; }
+
+// desenhos mais largos que altos (os sapatos da pergunta da criança)
+.opcoes-bichos .desenho-largo { width: clamp(150px, 24vw, 230px); }
+
+// objetos pequenos como opção (osso, novelo)
+.opcoes-bichos .objeto { width: clamp(96px, 16vw, 130px); height: auto; display: block; }
+button.opcao-tanto-faz { background: none; border: 0; border-bottom: 2px solid $preto; padding: 0 0 2px; font: inherit; font-weight: 600; color: $preto; }
+
+// marcar vários: um selo preto com o ✓ aparece no canto do desenho marcado
+.opcoes-marcar .opcao-desenho { position: relative; }
+.opcoes-marcar .opcao-desenho::after {
+  content: "✓";
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: $preto;
+  color: $amarelo;
+  font-weight: 700;
+  font-size: 15px;
+  transform: scale(0);
+  transition: transform .3s $ease;
+}
+.opcoes-marcar .opcao:has(input:checked) .opcao-desenho::after { transform: scale(1); }
+// marcou algum bicho: o "Não tenho" sai de cena
+.pergunta:has(.opcoes-marcar input:checked) button.opcao-tanto-faz { visibility: hidden; }
+
+// porte: o osso cresce com o tamanho, todos apoiados na mesma linha
+.opcoes-porte { align-items: flex-end; }
+.opcoes-bichos .osso-pequeno { width: clamp(50px, 8vw, 70px); }
+.opcoes-bichos .osso-medio { width: clamp(76px, 12vw, 104px); }
+.opcoes-bichos .osso-grande { width: clamp(104px, 17vw, 146px); }
+// quem mora em apartamento não vê a opção de cachorro grande
+.perguntas:has(#adoption_tipo_moradia_apartamento:checked) .opcao:has(input[value="grande"]) { display: none; }
+.opcoes-porte .opcao-desenho { height: clamp(70px, 11vw, 100px); display: flex; align-items: flex-end; justify-content: center; }
+.sub-apartamento { display: none; }
+.perguntas:has(#adoption_tipo_moradia_apartamento:checked) {
+  .sub-casa { display: none; }
+  .sub-apartamento { display: inline; }
+}
+
+// idade: a patinha cresce do filhote para o adulto; o idoso tem o tamanho do adulto, em cinza
+.opcoes-bichos .pata-filhote { width: clamp(40px, 7vw, 56px); }
+.opcoes-bichos .pata-adulto, .opcoes-bichos .pata-idoso { width: clamp(70px, 12vw, 96px); }
+.opcoes-porte .opcao-apoio { margin-top: 2px; }
+
+// distância: quatro meios de transporte; 2×2 em tela estreita, uma linha em tela larga
+.opcoes-distancia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 10px; max-width: 360px; margin-inline: auto; align-items: end; }
+.opcoes-distancia .objeto { width: clamp(84px, 14vw, 110px); height: auto; display: block; }
+@media (min-width: 760px) { .opcoes-distancia { grid-template-columns: repeat(4, 1fr); max-width: 680px; } }

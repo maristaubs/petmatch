@@ -10,4 +10,12 @@ class Pet < ApplicationRecord
   def endereco
     user.addresses.first
   end
+
+  # frase do topo da página do pet, pulando o que estiver vazio
+  # ex.: "Cachorro, macho, adulto, porte pequeno."
+  def descricao
+    partes = [especie.capitalize, sexo, idade]
+    partes << "porte #{porte}" if porte.present?
+    "#{partes.compact_blank.join(", ")}."
+  end
 end

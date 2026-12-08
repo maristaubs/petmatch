@@ -1,0 +1,8 @@
+<%# focinho, barra de progresso e voltar, em cima de cada pergunta %>
+<div class="perguntas-topo">
+  <%= link_to root_path, class: "nb-logo", aria: { label: "PetMatch, página inicial" } do %>
+    <%= render "shared/logo", completo: false %>
+  <% end %>
+  <div class="progresso"><span data-perguntas-target="progresso"></span></div>
+  <a href="#" class="perguntas-voltar" data-perguntas-target="voltar" data-action="perguntas#voltar">Voltar</a>
+</div>

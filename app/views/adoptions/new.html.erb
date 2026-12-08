@@ -1,4 +1,103 @@
-<div class="container my-4">
-  <h1>Como é a sua casa</h1>
-  <%= render "form", adoption: @adoption %>
-</div>
+<%= simple_form_for(@adoption, html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
+  <%= render "shared/topo_perguntas" %>
+
+  <% if current_user.addresses.size == 1 %>
+    <%= f.hidden_field :address_id, value: current_user.addresses.first.id %>
+  <% else %>
+    <section class="pergunta" data-perguntas-target="passo">
+      <h1>Para qual <strong>casa</strong>?</h1>
+      <div class="opcoes">
+        <% current_user.addresses.each do |address| %>
+          <%= render "adoptions/opcao", f: f, campo: :address_id, valor: address.id, nome: address.completo, icone: "casa" %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Cachorro ou <strong>gato</strong>?</h1>
+    <p class="pergunta-sub">Qual você quer levar para casa?</p>
+    <div class="opcoes opcoes-bichos">
+      <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "cachorro", nome: "Cachorro", icone: "cao_pincel" %>
+      <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "gato", nome: "Gato", icone: "gato_pincel" %>
+    </div>
+    <%= render "adoptions/tanto_faz", f: f, campo: :especie_procurada, valor: "tanto faz", texto: "Gosto dos dois" %>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Você mora em <strong>casa</strong> ou <strong>apartamento</strong>?</h1>
+    <div class="opcoes opcoes-bichos">
+      <%= render "adoptions/opcao", f: f, campo: :tipo_moradia, valor: "casa", nome: "Casa", icone: "moradia_casa" %>
+      <%= render "adoptions/opcao", f: f, campo: :tipo_moradia, valor: "apartamento", nome: "Apartamento", icone: "moradia_apartamento" %>
+    </div>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Tem <strong>criança</strong> em casa?</h1>
+    <p class="pergunta-sub">Alguns pets ficam nervosos com criança pequena.</p>
+    <div class="opcoes opcoes-bichos">
+      <%= render "adoptions/opcao", f: f, campo: :tem_criancas, valor: true, nome: "Tem, sim", icone: "crianca_sim" %>
+      <%= render "adoptions/opcao", f: f, campo: :tem_criancas, valor: false, nome: "Só adultos", icone: "crianca_nao" %>
+    </div>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Já tem <strong>bicho</strong> em casa?</h1>
+    <p class="pergunta-sub">Marque os que tiver.</p>
+    <div class="opcoes opcoes-bichos opcoes-marcar">
+      <label class="opcao">
+        <%= f.check_box :tem_cachorros %>
+        <span class="opcao-desenho"><%= render "icones/osso" %></span>
+        <span class="opcao-nome">Cachorro</span>
+      </label>
+      <label class="opcao">
+        <%= f.check_box :tem_gatos %>
+        <span class="opcao-desenho"><%= render "icones/novelo" %></span>
+        <span class="opcao-nome">Gato</span>
+      </label>
+    </div>
+    <%# "Não tenho" desmarca os dois e já passa para a próxima, como o "tanto faz" %>
+    <button type="button" class="opcao-tanto-faz" data-action="perguntas#nenhum">Não tenho</button>
+    <div><%= render "shared/continuar", texto: "Continuar" %></div>
+  </section>
+
+  <%# porte só vale para cachorro: quem escolheu gato pula esta pergunta (fica "tanto faz") %>
+  <section class="pergunta" data-perguntas-target="passo" data-pular-se="adoption_especie_procurada_gato">
+    <h1>Cachorro de que <strong>tamanho</strong>?</h1>
+    <%# o subtítulo muda para quem mora em apartamento, que não vê a opção Grande %>
+    <p class="pergunta-sub">
+      <span class="sub-casa">Cachorro grande precisa de mais espaço e passeio.</span>
+      <span class="sub-apartamento">Para apartamento, pequeno e médio combinam melhor.</span>
+    </p>
+    <div class="opcoes opcoes-bichos opcoes-porte">
+      <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "pequeno", nome: "Pequeno", icone: "osso_pequeno" %>
+      <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "médio", nome: "Médio", icone: "osso_medio" %>
+      <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "grande", nome: "Grande", icone: "osso_grande" %>
+    </div>
+    <%= render "adoptions/tanto_faz", f: f, campo: :porte_procurado, valor: "tanto faz", texto: "Tanto faz" %>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Filhote, adulto ou <strong>idoso</strong>?</h1>
+    <p class="pergunta-sub">Filhote dá mais trabalho. Idoso costuma ser mais calmo e é o que mais espera.</p>
+    <div class="opcoes opcoes-bichos opcoes-porte">
+      <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: "filhote", nome: "Filhote", apoio: "até 1 ano", icone: "pata_filhote" %>
+      <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: "adulto", nome: "Adulto", apoio: "de 1 a 8 anos", icone: "pata_adulto" %>
+      <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: "idoso", nome: "Idoso", apoio: "mais de 8 anos", icone: "pata_idoso" %>
+    </div>
+    <%= render "adoptions/tanto_faz", f: f, campo: :idade_procurada, valor: "tanto faz", texto: "Tanto faz" %>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Até que <strong>distância</strong> você vai buscar?</h1>
+    <p class="pergunta-sub">Contando da sua casa até onde o pet está.</p>
+    <div class="opcoes opcoes-bichos opcoes-distancia">
+      <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: 5, nome: "5 km", apoio: "no seu bairro", icone: "tenis" %>
+      <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: 10, nome: "10 km", apoio: "na sua região", icone: "bicicleta" %>
+      <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: 20, nome: "20 km", apoio: "na cidade toda", icone: "onibus" %>
+      <%= render "adoptions/opcao", f: f, campo: :distancia_maxima, valor: 50, nome: "50 km", apoio: "até a cidade vizinha", icone: "carro" %>
+    </div>
+    <%# "tanto faz a distância" guarda 100 km %>
+    <%= render "adoptions/tanto_faz", f: f, campo: :distancia_maxima, valor: 100, texto: "Tanto faz a distância" %>
+  </section>
+<% end %>

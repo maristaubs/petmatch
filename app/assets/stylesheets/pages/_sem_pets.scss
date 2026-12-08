@@ -1,0 +1,36 @@
+// lista vazia: desenho, frase e botões que mudam uma preferência só
+.sem-pets {
+  max-width: 620px;
+  margin: 8px auto 72px;
+  text-align: center;
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 18px auto 8px; max-width: 18ch; }
+  p { margin: 0 0 22px; }
+}
+.sem-pets-desenho .desenho-vazio { width: clamp(160px, 30vw, 220px); height: auto; display: block; margin: 0 auto; }
+
+// uma linha por sugestão: o que muda à esquerda, quantos pets aparecem à direita
+.sugestoes { display: grid; gap: 10px; max-width: 440px; margin: 0 auto; }
+.sugestoes form { display: contents; }
+.sugestao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 14px 14px 22px;
+  border: 2px solid $preto;
+  border-radius: 18px;
+  background: $branco;
+  font: 600 16px $body-font;
+  color: $preto;
+  text-align: left;
+  cursor: pointer;
+  transition: background .35s $ease, transform .35s $ease;
+  &:hover { background: $amarelo; transform: translateY(-2px); }
+}
+.sugestao-total {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  background: $preto; color: $amarelo; border-radius: 99px; padding: 6px 12px; font-size: 13px;
+  svg { width: 14px; height: 14px; }
+}
+.sem-pets-todos { display: inline-block; margin-top: 26px; font-weight: 600; color: $preto; border-bottom: 2px solid $preto; text-decoration: none; }

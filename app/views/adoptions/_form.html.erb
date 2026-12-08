@@ -3,9 +3,9 @@
                               label: "Casa onde o pet vai morar", include_blank: false %>
   <p><%= link_to "Cadastrar outro endereço", new_address_path %></p>
   <%= f.input :especie_procurada, label: "Espécie", collection: ["cachorro", "gato", "tanto faz"] %>
-  <%= f.input :porte_procurado, label: "Porte", collection: ["pequeno", "médio", "grande"] %>
-  <%= f.input :idade_procurada, label: "Idade", collection: ["filhote", "adulto", "idoso"] %>
-  <%= f.input :tipo_moradia, label: "Tipo de moradia", collection: ["apartamento", "casa", "casa com quintal"] %>
+  <%= f.input :porte_procurado, label: "Porte", collection: ["pequeno", "médio", "grande", "tanto faz"] %>
+  <%= f.input :idade_procurada, label: "Idade", collection: ["filhote", "adulto", "idoso", "tanto faz"] %>
+  <%= f.input :tipo_moradia, label: "Tipo de moradia", collection: ["apartamento", "casa"] %>
   <%= f.input :tem_criancas, label: "Tenho crianças em casa" %>
   <%= f.input :tem_cachorros, label: "Tenho cachorro" %>
   <%= f.input :tem_gatos, label: "Tenho gato" %>

@@ -1,4 +1,6 @@
 class OrganizationsController < ApplicationController
+  layout "perguntas"
+
   def new
     @organization = Organization.new
   end

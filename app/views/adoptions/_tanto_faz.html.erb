@@ -1,0 +1,6 @@
+<%# resposta "tanto faz" como link de texto embaixo dos desenhos: escolher já avança
+    render "adoptions/tanto_faz", f: f, campo: :porte_procurado, valor: "tanto faz", texto: "Tanto faz" %>
+<label class="opcao-tanto-faz">
+  <%= f.radio_button campo, valor, data: { action: "change->perguntas#escolher" } %>
+  <%= texto %>
+</label>

@@ -1,0 +1,29 @@
+<%# nenhum pet combina: um desenho, e botões que mudam uma preferência só e voltam para a lista %>
+<section class="sem-pets">
+  <%# a guia pendurada no gancho, esperando um pet %>
+  <div class="sem-pets-desenho"><%= render "icones/guia_pendurada" %></div>
+
+  <% if adoption && sugestoes.any? %>
+    <h2>Ainda não tem um pet assim <strong>perto de você</strong></h2>
+    <p>Mudando uma resposta, já aparecem pets:</p>
+    <div class="sugestoes">
+      <% sugestoes.each do |texto, mudanca, total| %>
+        <%= button_to adoption_path(adoption), method: :patch, class: "sugestao",
+                      params: { adoption: mudanca, voltar_para_pets: true } do %>
+          <span class="sugestao-texto"><%= texto %></span>
+          <span class="sugestao-total">ver <%= total %> <%= total == 1 ? "pet" : "pets" %> <%= render "icones/seta" %></span>
+        <% end %>
+      <% end %>
+    </div>
+  <% elsif adoption %>
+    <h2>Ainda não tem um pet assim <strong>perto de você</strong></h2>
+    <p>Chegam pets novos toda semana. Volte daqui a uns dias.</p>
+  <% else %>
+    <h2>Nenhum pet para <strong>adoção</strong> agora</h2>
+    <p>Chegam pets novos toda semana. Volte daqui a uns dias.</p>
+  <% end %>
+
+  <% if adoption %>
+    <%= link_to "Ver todos os pets", pets_path(todos: true), class: "sem-pets-todos" %>
+  <% end %>
+</section>

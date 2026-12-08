@@ -1,6 +1,6 @@
 <% if @adoption %>
   <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe,
-             texto: "#{@adoption.especie_procurada.capitalize}, porte #{@adoption.porte_procurado}, #{@adoption.idade_procurada}, até #{@adoption.distancia_maxima || 10} km de #{@adoption.address.completo}." %>
+             pills: @adoption.preferencias %>
 <% else %>
   <%= render "shared/topo", titulo: "Pets para <strong>adoção</strong>".html_safe,
              texto: "Cachorros e gatos resgatados por ONGs e protetores, esperando uma casa." %>
@@ -12,7 +12,7 @@
   <% end %>
 
   <% if @pets.empty? %>
-    <p class="texto-apoio mb-5">Nenhum pet combina com o seu pedido agora.</p>
+    <%= render "pets/sem_pets", adoption: @adoption, sugestoes: @sugestoes %>
   <% end %>
 
   <div class="cps">
@@ -26,7 +26,7 @@
             <h2><%= pet.nome %></h2>
             <span><%= pet.sexo.capitalize %></span>
           </div>
-          <p class="cp-linha"><%= render "icones/pata" %><%= pet.especie.capitalize %> · <%= pet.idade %></p>
+          <p class="cp-linha"><%= render "icones/pata" %><%= [pet.especie.capitalize, pet.idade].compact_blank.join(" · ") %></p>
           <p class="cp-linha">
             <%= render "icones/local" %>
             <%= pet.endereco&.cidade %>

@@ -1,15 +1,29 @@
-<%= render "shared/topo", titulo: "Onde fica a <strong>casa</strong>".html_safe,
-           texto: "Usamos o endereço para calcular a distância até os pets." %>
+<%= simple_form_for(@address, html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
+  <%= render "shared/topo_perguntas" %>
+  <%= hidden_field_tag :para, params[:para] %>
 
-<div class="container">
-  <div class="cartao-form">
-    <%= simple_form_for @address do |f| %>
-      <%= hidden_field_tag :para, params[:para] %>
-      <%= f.input :cep, label: "CEP" %>
-      <%= f.input :rua %>
-      <%= f.input :numero, label: "Número" %>
-      <%= f.input :cidade %>
-      <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
-    <% end %>
-  </div>
-</div>
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Qual o seu <strong>CEP</strong>?</h1>
+    <p class="pergunta-sub">Da casa onde o pet vai morar. Serve para calcular a distância até ele.</p>
+    <%= f.input :cep, label: false, input_html: { class: "campo-grande", placeholder: "00000-000", inputmode: "numeric", autocomplete: "postal-code" } %>
+    <%= render "shared/continuar", texto: "Continuar" %>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>E a <strong>rua</strong>?</h1>
+    <%= f.input :rua, label: false, required: true, input_html: { class: "campo-grande", placeholder: "Rua, avenida…", autocomplete: "address-line1" } %>
+    <%= render "shared/continuar", texto: "Continuar" %>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Qual o <strong>número</strong>?</h1>
+    <%= f.input :numero, label: false, required: true, input_html: { class: "campo-grande", placeholder: "123" } %>
+    <%= render "shared/continuar", texto: "Continuar" %>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Em que <strong>cidade</strong>?</h1>
+    <%= f.input :cidade, label: false, required: true, input_html: { class: "campo-grande", placeholder: "São Paulo", autocomplete: "address-level2" } %>
+    <%= render "shared/continuar", texto: "Continuar" %>
+  </section>
+<% end %>

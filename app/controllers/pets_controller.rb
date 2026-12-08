@@ -5,20 +5,14 @@ class PetsController < ApplicationController
     @pets = Pet.where(status: "disponível")
 
     # se a pessoa já tem um pedido de adoção, mostra só os pets que combinam
-    if user_signed_in?
+    # (?todos=true mostra todos, sem filtro)
+    if user_signed_in? && params[:todos].blank?
       @adoption = params[:adoption_id] ? current_user.adoptions.find(params[:adoption_id]) : current_user.adoptions.last
     end
     if @adoption
-      @pets = @pets.where(especie: @adoption.especie_procurada) unless @adoption.especie_procurada == "tanto faz"
-      @pets = @pets.where(porte: @adoption.porte_procurado)
-      @pets = @pets.where(idade: @adoption.idade_procurada)
-
-      # só os pets de quem mora dentro da distância que a pessoa escolheu
-      casa = @adoption.address
-      if casa.geocoded?
-        perto = Address.near([casa.latitude, casa.longitude], @adoption.distancia_maxima || 10)
-        @pets = @pets.where(user_id: perto.map(&:user_id))
-      end
+      @pets = @adoption.pets_que_combinam
+      # nenhum pet combina: sugere mudar uma preferência só
+      @sugestoes = @adoption.sugestoes if @pets.empty?
     end
 
     # 12 pets por página
