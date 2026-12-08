@@ -6,7 +6,7 @@
     <%= simple_form_for @pet do |f| %>
       <%= f.input :nome %>
       <%= f.input :especie, label: "Espécie", collection: ["cachorro", "gato"] %>
-      <%= f.input :porte, collection: ["pequeno", "médio", "grande"] %>
+      <%= f.input :porte, collection: ["pequeno", "médio", "grande"], required: false, hint: "Só para cachorro." %>
       <%= f.input :idade, collection: ["filhote", "adulto", "idoso"] %>
       <%= f.input :sexo, collection: ["macho", "fêmea"] %>
       <%= f.input :personalidade, label: "Como ele é", hint: "O que ele gosta de fazer, como reage a gente nova." %>

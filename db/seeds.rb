@@ -175,7 +175,8 @@ personalidades = [
 ]
 
 nomes.each do |dados|
-  porte = ["pequeno", "médio", "grande"].sample
+  # porte é só de cachorro
+  porte = dados[:especie] == "cachorro" ? ["pequeno", "médio", "grande"].sample : nil
   pet = Pet.create!(
     user: cuidadores.sample,
     nome: dados[:nome],
