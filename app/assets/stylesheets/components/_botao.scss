@@ -64,8 +64,6 @@
 
 // no fundo amarelo, a bolinha cresce em branco
 .topo-pagina .botao::before, .topo-pagina .botao .botao-bola,
-.tela-perguntas .botao::before, .tela-perguntas .botao .botao-bola,
-.rodape-r2 .botao::before, .rodape-r2 .botao .botao-bola { background: $branco; }
+.tela-perguntas .botao::before, .tela-perguntas .botao .botao-bola { background: $branco; }
 .topo-pagina .botao:hover, .topo-pagina .botao:focus-visible,
-.tela-perguntas .botao:hover, .tela-perguntas .botao:focus-visible,
-.rodape-r2 .botao:hover, .rodape-r2 .botao:focus-visible { background: $branco; }
+.tela-perguntas .botao:hover, .tela-perguntas .botao:focus-visible { background: $branco; }

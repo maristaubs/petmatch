@@ -27,13 +27,6 @@
     <%= render "shared/navbar" %>
     <%= render "shared/flashes" %>
     <%= yield %>
-    <% rodape = session[:rodape] || "r1" %>
-    <%= render "shared/rodape_#{rodape}" %>
-    <div class="teste-rodape">
-      Rodapé:
-      <% %w[r1 r2 r3].each do |r| %>
-        <%= link_to r.upcase, url_for(request.query_parameters.merge(rodape: r)), class: ("ativo" if r == rodape) %>
-      <% end %>
-    </div>
+    <%= render "shared/rodape" %>
   </body>
 </html>
