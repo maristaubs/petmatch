@@ -37,7 +37,7 @@ class AdoptionsController < ApplicationController
     if @adoption.update(adoption_params)
       # veio de uma sugestão da lista vazia: volta para a lista, já com os pets
       if params[:voltar_para_pets]
-        redirect_to pets_path(adoption_id: @adoption.id)
+        redirect_to pets_path(adoption_id: @adoption.id, jeito: params[:jeito])
       else
         redirect_to adoptions_path
       end

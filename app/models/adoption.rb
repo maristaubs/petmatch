@@ -51,7 +51,34 @@ class Adoption < ApplicationRecord
     sugestoes.select { |_texto, _mudanca, total| total.positive? }
   end
 
+  # as 4 respostas que dá para mudar direto na lista de pets
+  # cada uma tem: campo, título, valor atual, texto da pílula e as opções [texto, valor, quantos pets]
+  def respostas
+    lista = []
+    lista << resposta(:especie_procurada, "Bicho",
+                      [["Cachorro", "cachorro"], ["Gato", "gato"], ["Cachorro e gato", "tanto faz"]])
+    unless especie_procurada == "gato"
+      portes = [["Porte pequeno", "pequeno"], ["Porte médio", "médio"], ["Porte grande", "grande"], ["Qualquer porte", "tanto faz"]]
+      # apartamento não vê cachorro grande
+      portes.delete(["Porte grande", "grande"]) if tipo_moradia == "apartamento"
+      lista << resposta(:porte_procurado, "Porte", portes)
+    end
+    lista << resposta(:idade_procurada, "Idade",
+                      [["Filhote", "filhote"], ["Adulto", "adulto"], ["Idoso", "idoso"], ["Qualquer idade", "tanto faz"]])
+    lista << resposta(:distancia_maxima, "Distância",
+                      [["Até 5 km", 5], ["Até 10 km", 10], ["Até 20 km", 20], ["Até 50 km", 50], ["Qualquer distância", 100]])
+    lista
+  end
+
   private
+
+  def resposta(campo, titulo, opcoes)
+    atual = send(campo)
+    atual = 10 if campo == :distancia_maxima && atual.nil?
+    opcoes = opcoes.map { |texto, valor| [texto, valor, com(campo => valor).pets_que_combinam.count] }
+    escolhida = opcoes.find { |_texto, valor, _total| valor == atual }
+    { campo: campo, titulo: titulo, atual: atual, texto: escolhida ? escolhida[0] : atual.to_s, opcoes: opcoes }
+  end
 
   # uma cópia deste pedido, sem salvar, com uma preferência trocada
   def com(mudanca)

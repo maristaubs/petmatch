@@ -1,0 +1,23 @@
+<%# cada pílula abre um menu com as outras respostas; um clique salva e recarrega a lista %>
+<div class="pills topo-pills respostas">
+  <% adoption.respostas.each do |resposta| %>
+    <div class="dropdown">
+      <button type="button" class="pill pill-resposta" data-bs-toggle="dropdown" aria-expanded="false">
+        <%= resposta[:texto] %>
+      </button>
+      <div class="dropdown-menu menu-resposta">
+        <% resposta[:opcoes].each do |texto, valor, total| %>
+          <% if valor == resposta[:atual] %>
+            <span class="menu-resposta-item escolhida"><span><%= texto %></span><small>✓</small></span>
+          <% else %>
+            <%= button_to adoption_path(adoption), method: :patch, class: "menu-resposta-item",
+                          params: { adoption: { resposta[:campo] => valor }, voltar_para_pets: true, jeito: jeito } do %>
+              <span><%= texto %></span>
+              <small><%= total.zero? ? "nenhum pet" : "#{total} #{total == 1 ? "pet" : "pets"}" %></small>
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

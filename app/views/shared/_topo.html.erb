@@ -5,6 +5,9 @@
     <% if local_assigns[:texto] %>
       <p><%= texto %></p>
     <% end %>
+    <% if local_assigns[:conteudo] %>
+      <%= conteudo %>
+    <% end %>
     <% if local_assigns[:pills] %>
       <div class="pills topo-pills">
         <% pills.each do |pill| %>
