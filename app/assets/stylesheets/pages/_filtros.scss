@@ -172,5 +172,9 @@ a.menu-endereco-item:hover, .menu-endereco-novo:hover { background: #F6F2E8; }
 @media (max-width: 600px) {
   .botao-endereco { max-width: 170px; }
   .perto-de { display: none; }
+  // as pílulas dos filtros vão para uma segunda linha, que desliza para o lado
+  .barra-filtros-dentro { flex-wrap: wrap; row-gap: 10px; }
+  .filtros-ativos { order: 3; flex-basis: 100%; }
+  .barra-filtros-total { margin-left: auto; }
   .botao-endereco-txt { font-size: 13px; }
 }
