@@ -80,10 +80,10 @@
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Filhote, adulto ou <strong>idoso</strong>?</h1>
     <p class="pergunta-sub">Filhote dá mais trabalho. Idoso costuma ser mais calmo e é o que mais espera.</p>
-    <div class="opcoes">
-      <% [["filhote", "Filhote"], ["adulto", "Adulto"], ["idoso", "Idoso"]].each do |valor, nome| %>
-        <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: valor, nome: "", texto: nome %>
-      <% end %>
+    <div class="opcoes opcoes-bichos opcoes-porte">
+      <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: "filhote", nome: "Filhote", apoio: "até 1 ano", icone: "pata_filhote" %>
+      <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: "adulto", nome: "Adulto", apoio: "de 1 a 8 anos", icone: "pata_adulto" %>
+      <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: "idoso", nome: "Idoso", apoio: "mais de 8 anos", icone: "pata_idoso" %>
     </div>
     <%= render "adoptions/tanto_faz", f: f, campo: :idade_procurada, valor: "tanto faz", texto: "Tanto faz" %>
   </section>

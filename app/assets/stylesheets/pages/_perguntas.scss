@@ -183,3 +183,8 @@ button.opcao-tanto-faz { background: none; border: 0; border-bottom: 2px solid $
   .sub-casa { display: none; }
   .sub-apartamento { display: inline; }
 }
+
+// idade: a patinha cresce do filhote para o adulto; o idoso tem o tamanho do adulto, em cinza
+.opcoes-bichos .pata-filhote { width: clamp(40px, 7vw, 56px); }
+.opcoes-bichos .pata-adulto, .opcoes-bichos .pata-idoso { width: clamp(70px, 12vw, 96px); }
+.opcoes-porte .opcao-apoio { margin-top: 2px; }

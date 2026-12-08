@@ -10,4 +10,7 @@
     <% end %>
   </span>
   <span class="opcao-nome"><%= nome %></span>
+  <% if local_assigns[:apoio] %>
+    <small class="opcao-apoio"><%= apoio %></small>
+  <% end %>
 </label>
