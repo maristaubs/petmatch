@@ -30,7 +30,7 @@ export default class extends Controller {
   pular(passo) {
     const id = passo.dataset.pularSe
     if (!id || !document.getElementById(id)?.checked) return false
-    const tantoFaz = passo.querySelector('input[value="tanto faz"]')
+    const tantoFaz = passo.querySelector('.opcao-tanto-faz input')
     if (tantoFaz) tantoFaz.checked = true
     return true
   }

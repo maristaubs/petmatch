@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations" }
   root to: "pages#home"
 
+  get "pets/contagem", to: "pets#contagem", as: :contagem_pets
   resources :pets, only: [:index, :show, :new, :create] do
     # "quero adotar": cria o match com status pendente
     resources :matches, only: [:new, :create]

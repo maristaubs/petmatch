@@ -1,0 +1,56 @@
+<%# botão "Filtros" + as preferências em pílulas; o botão abre o painel ao lado %>
+<div class="pills topo-pills filtros-linha">
+  <button type="button" class="botao-filtros" data-bs-toggle="offcanvas" data-bs-target="#painel-filtros">
+    <%= render "icones/filtros" %> Filtros
+    <span class="filtros-total"><%= adoption.preferencias.size %></span>
+  </button>
+  <% adoption.preferencias.each do |preferencia| %>
+    <span class="pill"><%= preferencia %></span>
+  <% end %>
+</div>
+
+<div class="offcanvas offcanvas-end painel-filtros" tabindex="-1" id="painel-filtros" aria-labelledby="painel-filtros-titulo">
+  <div class="offcanvas-header">
+    <h2 id="painel-filtros-titulo">Filtros</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+  </div>
+
+  <%= form_with model: adoption, method: :patch, class: "painel-form",
+                data: { controller: "filtros", action: "change->filtros#contar",
+                        filtros_url_value: contagem_pets_path(adoption_id: adoption.id) } do |f| %>
+    <%= hidden_field_tag :voltar_para_pets, true %>
+    <div class="offcanvas-body">
+      <p class="painel-dica">Marque quantos quiser. Sem nada marcado, vale qualquer um.</p>
+
+      <%= render "pets/filtro_lista", titulo: "Bicho", campo: :especies, marcados: adoption.especies,
+                                      opcoes: [["Cachorro", "cachorro"], ["Gato", "gato"]] %>
+
+      <% portes = [["Pequeno", "pequeno"], ["Médio", "médio"], ["Grande", "grande"]] %>
+      <% portes.pop if adoption.tipo_moradia == "apartamento" %>
+      <%= render "pets/filtro_lista", titulo: "Porte do cachorro", campo: :portes, marcados: adoption.portes,
+                                      opcoes: portes %>
+
+      <%= render "pets/filtro_lista", titulo: "Idade", campo: :idades, marcados: adoption.idades,
+                                      opcoes: [["Filhote", "filhote"], ["Adulto", "adulto"], ["Idoso", "idoso"]] %>
+
+      <fieldset class="painel-linha">
+        <legend>Distância</legend>
+        <div class="painel-chips">
+          <% [["Até 5 km", 5], ["Até 10 km", 10], ["Até 20 km", 20], ["Até 50 km", 50], ["Qualquer distância", 100]].each do |texto, km| %>
+            <label class="painel-chip">
+              <%= radio_button_tag "adoption[distancia_maxima]", km, (adoption.distancia_maxima || 10) == km, id: "filtro_distancia_#{km}" %>
+              <span><%= texto %></span>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="painel-rodape">
+      <button type="button" class="painel-limpar" data-action="filtros#limpar">Limpar</button>
+      <button type="submit" class="painel-ver" data-filtros-target="total">
+        Mostrar <%= pluralize(@pets.count, "pet") %>
+      </button>
+    </div>
+  <% end %>
+</div>

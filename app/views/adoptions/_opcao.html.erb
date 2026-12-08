@@ -1,7 +1,14 @@
 <%# uma opção clicável: o radio fica escondido e o desenho (ou o texto grande) é o que a pessoa vê
-    render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "pequeno", nome: "Pequeno", icone: "pata" %>
+    render "adoptions/opcao", f: f, campo: :portes, valor: "pequeno", nome: "Pequeno", icone: "pata" %>
 <label class="opcao">
-  <%= f.radio_button campo, valor, data: { action: "change->perguntas#escolher" } %>
+  <% if f.object.send(campo).is_a?(Array) %>
+    <%# preferência em lista (espécie, porte, idade): aqui só uma resposta, mas o nome termina em [] %>
+    <%= f.radio_button campo, valor, name: "adoption[#{campo}][]", id: "adoption_#{campo}_#{valor}",
+                                     checked: f.object.send(campo) == [valor],
+                                     data: { action: "change->perguntas#escolher" } %>
+  <% else %>
+    <%= f.radio_button campo, valor, data: { action: "change->perguntas#escolher" } %>
+  <% end %>
   <span class="opcao-desenho">
     <% if local_assigns[:icone] %>
       <%= render "icones/#{icone}" %>

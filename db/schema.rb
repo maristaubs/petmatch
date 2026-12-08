@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_180431) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_182207) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -58,9 +58,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_180431) do
   create_table "adoptions", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "address_id", null: false
-    t.string "especie_procurada"
-    t.string "porte_procurado"
-    t.string "idade_procurada"
     t.string "tipo_moradia"
     t.boolean "tem_criancas"
     t.boolean "tem_cachorros"
@@ -68,6 +65,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_180431) do
     t.integer "distancia_maxima"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "especies", default: [], null: false, array: true
+    t.string "portes", default: [], null: false, array: true
+    t.string "idades", default: [], null: false, array: true
     t.index ["address_id"], name: "index_adoptions_on_address_id"
     t.index ["user_id"], name: "index_adoptions_on_user_id"
   end

@@ -18,10 +18,10 @@
     <h1>Cachorro ou <strong>gato</strong>?</h1>
     <p class="pergunta-sub">Qual você quer levar para casa?</p>
     <div class="opcoes opcoes-bichos">
-      <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "cachorro", nome: "Cachorro", icone: "cao_pincel" %>
-      <%= render "adoptions/opcao", f: f, campo: :especie_procurada, valor: "gato", nome: "Gato", icone: "gato_pincel" %>
+      <%= render "adoptions/opcao", f: f, campo: :especies, valor: "cachorro", nome: "Cachorro", icone: "cao_pincel" %>
+      <%= render "adoptions/opcao", f: f, campo: :especies, valor: "gato", nome: "Gato", icone: "gato_pincel" %>
     </div>
-    <%= render "adoptions/tanto_faz", f: f, campo: :especie_procurada, valor: "tanto faz", texto: "Gosto dos dois" %>
+    <%= render "adoptions/tanto_faz", f: f, campo: :especies, valor: "tanto faz", texto: "Gosto dos dois" %>
   </section>
 
   <section class="pergunta" data-perguntas-target="passo">
@@ -62,7 +62,7 @@
   </section>
 
   <%# porte só vale para cachorro: quem escolheu gato pula esta pergunta (fica "tanto faz") %>
-  <section class="pergunta" data-perguntas-target="passo" data-pular-se="adoption_especie_procurada_gato">
+  <section class="pergunta" data-perguntas-target="passo" data-pular-se="adoption_especies_gato">
     <h1>Cachorro de que <strong>tamanho</strong>?</h1>
     <%# o subtítulo muda para quem mora em apartamento, que não vê a opção Grande %>
     <p class="pergunta-sub">
@@ -70,22 +70,22 @@
       <span class="sub-apartamento">Para apartamento, pequeno e médio combinam melhor.</span>
     </p>
     <div class="opcoes opcoes-bichos opcoes-porte">
-      <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "pequeno", nome: "Pequeno", icone: "osso_pequeno" %>
-      <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "médio", nome: "Médio", icone: "osso_medio" %>
-      <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "grande", nome: "Grande", icone: "osso_grande" %>
+      <%= render "adoptions/opcao", f: f, campo: :portes, valor: "pequeno", nome: "Pequeno", icone: "osso_pequeno" %>
+      <%= render "adoptions/opcao", f: f, campo: :portes, valor: "médio", nome: "Médio", icone: "osso_medio" %>
+      <%= render "adoptions/opcao", f: f, campo: :portes, valor: "grande", nome: "Grande", icone: "osso_grande" %>
     </div>
-    <%= render "adoptions/tanto_faz", f: f, campo: :porte_procurado, valor: "tanto faz", texto: "Tanto faz" %>
+    <%= render "adoptions/tanto_faz", f: f, campo: :portes, valor: "tanto faz", texto: "Tanto faz" %>
   </section>
 
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Filhote, adulto ou <strong>idoso</strong>?</h1>
     <p class="pergunta-sub">Filhote dá mais trabalho. Idoso costuma ser mais calmo e é o que mais espera.</p>
     <div class="opcoes opcoes-bichos opcoes-porte">
-      <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: "filhote", nome: "Filhote", apoio: "até 1 ano", icone: "pata_filhote" %>
-      <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: "adulto", nome: "Adulto", apoio: "de 1 a 8 anos", icone: "pata_adulto" %>
-      <%= render "adoptions/opcao", f: f, campo: :idade_procurada, valor: "idoso", nome: "Idoso", apoio: "mais de 8 anos", icone: "pata_idoso" %>
+      <%= render "adoptions/opcao", f: f, campo: :idades, valor: "filhote", nome: "Filhote", apoio: "até 1 ano", icone: "pata_filhote" %>
+      <%= render "adoptions/opcao", f: f, campo: :idades, valor: "adulto", nome: "Adulto", apoio: "de 1 a 8 anos", icone: "pata_adulto" %>
+      <%= render "adoptions/opcao", f: f, campo: :idades, valor: "idoso", nome: "Idoso", apoio: "mais de 8 anos", icone: "pata_idoso" %>
     </div>
-    <%= render "adoptions/tanto_faz", f: f, campo: :idade_procurada, valor: "tanto faz", texto: "Tanto faz" %>
+    <%= render "adoptions/tanto_faz", f: f, campo: :idades, valor: "tanto faz", texto: "Tanto faz" %>
   </section>
 
   <section class="pergunta" data-perguntas-target="passo">

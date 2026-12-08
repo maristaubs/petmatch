@@ -60,7 +60,7 @@ casa_ana = Address.create!(user: ana, rua: "Rua Cardeal Arcoverde", numero: "800
                            latitude: -23.5597, longitude: -46.6851)
 Adoption.create!(
   user: ana, address: casa_ana,
-  especie_procurada: "tanto faz", porte_procurado: "médio", idade_procurada: "adulto",
+  especies: [], portes: ["médio"], idades: ["adulto"],
   tipo_moradia: "apartamento", tem_criancas: true, tem_cachorros: false, tem_gatos: false, distancia_maxima: 10
 )
 
@@ -72,12 +72,12 @@ sitio_bruno = Address.create!(user: bruno, rua: "Estrada do Embu", numero: "300"
 # o Bruno tem dois pedidos: um gato para o apartamento e um cachorro grande para o sítio
 Adoption.create!(
   user: bruno, address: casa_bruno,
-  especie_procurada: "gato", porte_procurado: "pequeno", idade_procurada: "filhote",
+  especies: ["gato"], portes: [], idades: ["filhote"],
   tipo_moradia: "apartamento", tem_criancas: false, tem_cachorros: false, tem_gatos: false, distancia_maxima: 10
 )
 Adoption.create!(
   user: bruno, address: sitio_bruno,
-  especie_procurada: "cachorro", porte_procurado: "grande", idade_procurada: "adulto",
+  especies: ["cachorro"], portes: ["grande"], idades: ["adulto"],
   tipo_moradia: "casa", tem_criancas: false, tem_cachorros: true, tem_gatos: false, distancia_maxima: 30
 )
 
@@ -86,9 +86,9 @@ Adoption.create!(
   casa = endereco_aleatorio(user, ruas)
   Adoption.create!(
     user: user, address: casa,
-    especie_procurada: ["cachorro", "gato", "tanto faz"].sample,
-    porte_procurado: ["pequeno", "médio", "grande"].sample,
-    idade_procurada: ["filhote", "adulto", "idoso"].sample,
+    especies: [["cachorro"], ["gato"], []].sample,
+    portes: [["pequeno"], ["médio"], ["grande"], ["pequeno", "médio"], []].sample,
+    idades: [["filhote"], ["adulto"], ["idoso"], ["filhote", "adulto"], []].sample,
     tipo_moradia: ["apartamento", "casa"].sample,
     tem_criancas: [true, false].sample, tem_cachorros: [true, false].sample, tem_gatos: [true, false].sample,
     distancia_maxima: [5, 10, 20, 30].sample

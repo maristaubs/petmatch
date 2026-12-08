@@ -1,16 +1,9 @@
 <% if @adoption %>
-  <%# TESTE: dois jeitos de mudar as respostas na lista (?jeito=f1 ou ?jeito=f2) %>
-  <% jeito = params[:jeito] == "f2" ? "f2" : "f1" %>
-  <% respostas = capture do %>
-    <%= render "pets/respostas_#{jeito}", adoption: @adoption, jeito: jeito %>
+  <% filtros = capture do %>
+    <%= render "pets/filtros", adoption: @adoption %>
   <% end %>
   <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe,
-             conteudo: respostas %>
-  <div class="teste-jeito">
-    Testando:
-    <%= link_to "F1 menu", pets_path(adoption_id: @adoption.id, jeito: "f1"), class: ("ativo" if jeito == "f1") %>
-    <%= link_to "F2 painel", pets_path(adoption_id: @adoption.id, jeito: "f2"), class: ("ativo" if jeito == "f2") %>
-  </div>
+             conteudo: filtros %>
 <% else %>
   <%= render "shared/topo", titulo: "Pets para <strong>adoção</strong>".html_safe,
              texto: "Cachorros e gatos esperando uma casa." %>

@@ -23,6 +23,14 @@ class PetsController < ApplicationController
     @pets = @pets.order(:id).limit(12).offset((@pagina - 1) * 12)
   end
 
+  # painel de filtros: quantos pets aparecem com as opções marcadas (sem salvar nada)
+  def contagem
+    adoption = current_user.adoptions.find(params[:adoption_id]).dup
+    adoption.assign_attributes(params.require(:adoption).permit(:distancia_maxima, especies: [], portes: [], idades: []))
+    adoption.limpar_listas
+    render plain: adoption.pets_que_combinam.count
+  end
+
   def show
     @pet = Pet.find(params[:id])
     @match = Match.new
