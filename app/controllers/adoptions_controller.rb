@@ -18,6 +18,9 @@ class AdoptionsController < ApplicationController
   def create
     @adoption = Adoption.new(adoption_params)
     @adoption.user = current_user
+    # porte só vale para cachorro, e em apartamento não tem cachorro grande
+    @adoption.porte_procurado = "tanto faz" if @adoption.especie_procurada == "gato"
+    @adoption.porte_procurado = "tanto faz" if @adoption.tipo_moradia == "apartamento" && @adoption.porte_procurado == "grande"
     if @adoption.save
       redirect_to pets_path
     else

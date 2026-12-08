@@ -169,3 +169,12 @@ button.opcao-tanto-faz { background: none; border: 0; border-bottom: 2px solid $
 .opcoes-marcar .opcao:has(input:checked) .opcao-desenho::after { transform: scale(1); }
 // marcou algum bicho: o "Não tenho" sai de cena
 .pergunta:has(.opcoes-marcar input:checked) button.opcao-tanto-faz { visibility: hidden; }
+
+// porte: o osso cresce com o tamanho, todos apoiados na mesma linha
+.opcoes-porte { align-items: flex-end; }
+.opcoes-bichos .osso-pequeno { width: clamp(50px, 8vw, 70px); }
+.opcoes-bichos .osso-medio { width: clamp(76px, 12vw, 104px); }
+.opcoes-bichos .osso-grande { width: clamp(104px, 17vw, 146px); }
+// quem mora em apartamento não vê a opção de cachorro grande
+.perguntas:has(#adoption_tipo_moradia_apartamento:checked) .opcao:has(input[value="grande"]) { display: none; }
+.opcoes-porte .opcao-desenho { height: clamp(70px, 11vw, 100px); display: flex; align-items: flex-end; justify-content: center; }

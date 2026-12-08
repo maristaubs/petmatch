@@ -15,20 +15,33 @@ export default class extends Controller {
     const campo = this.campoDeTexto(this.passoTargets[this.atual])
     if (campo && !campo.reportValidity()) return
 
-    if (this.atual === this.passoTargets.length - 1) {
+    let proximo = this.atual + 1
+    while (proximo < this.passoTargets.length && this.pular(this.passoTargets[proximo])) proximo++
+
+    if (proximo === this.passoTargets.length) {
       this.element.requestSubmit()
     } else {
-      this.mostrar(this.atual + 1)
+      this.mostrar(proximo)
     }
   }
 
-  // opção clicada: espera um pouquinho para a pessoa ver o que escolheu
+  // pergunta que não vale para o que a pessoa já respondeu (ex.: porte para quem quer gato):
+  // marca o "tanto faz" dela e diz que é para pular
+  pular(passo) {
+    const id = passo.dataset.pularSe
+    if (!id || !document.getElementById(id)?.checked) return false
+    const tantoFaz = passo.querySelector('input[value="tanto faz"]')
+    if (tantoFaz) tantoFaz.checked = true
+    return true
+  }
+
   // "Não tenho": desmarca as caixas da pergunta e avança
   nenhum() {
     this.passoTargets[this.atual].querySelectorAll("input[type=checkbox]").forEach((caixa) => { caixa.checked = false })
     this.avancar()
   }
 
+  // opção clicada: espera um pouquinho para a pessoa ver o que escolheu
   escolher() {
     setTimeout(() => this.avancar(), 350)
   }
@@ -41,7 +54,9 @@ export default class extends Controller {
 
   voltar(event) {
     event.preventDefault()
-    if (this.atual > 0) this.mostrar(this.atual - 1)
+    let anterior = this.atual - 1
+    while (anterior > 0 && this.pular(this.passoTargets[anterior])) anterior--
+    if (anterior >= 0) this.mostrar(anterior)
   }
 
   mostrar(indice) {

@@ -61,12 +61,14 @@
     <div><%= render "shared/continuar", texto: "Continuar" %></div>
   </section>
 
-  <section class="pergunta" data-perguntas-target="passo">
-    <h1>Que <strong>tamanho</strong> cabe na sua rotina?</h1>
-    <div class="opcoes">
-      <% [["pequeno", "Pequeno"], ["médio", "Médio"], ["grande", "Grande"]].each do |valor, nome| %>
-        <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: valor, nome: nome, icone: "pata" %>
-      <% end %>
+  <%# porte só vale para cachorro: quem escolheu gato pula esta pergunta (fica "tanto faz") %>
+  <section class="pergunta" data-perguntas-target="passo" data-pular-se="adoption_especie_procurada_gato">
+    <h1>Cachorro de que <strong>tamanho</strong>?</h1>
+    <p class="pergunta-sub">Cachorro grande precisa de mais espaço e passeio.</p>
+    <div class="opcoes opcoes-bichos opcoes-porte">
+      <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "pequeno", nome: "Pequeno", icone: "osso_pequeno" %>
+      <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "médio", nome: "Médio", icone: "osso_medio" %>
+      <%= render "adoptions/opcao", f: f, campo: :porte_procurado, valor: "grande", nome: "Grande", icone: "osso_grande" %>
     </div>
     <%= render "adoptions/tanto_faz", f: f, campo: :porte_procurado, valor: "tanto faz", texto: "Tanto faz" %>
   </section>

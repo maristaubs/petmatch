@@ -10,7 +10,10 @@ class PetsController < ApplicationController
     end
     if @adoption
       @pets = @pets.where(especie: @adoption.especie_procurada) unless @adoption.especie_procurada == "tanto faz"
-      @pets = @pets.where(porte: @adoption.porte_procurado) unless @adoption.porte_procurado == "tanto faz"
+      # porte só vale para cachorro: os gatos aparecem de todos os tamanhos
+      unless @adoption.porte_procurado == "tanto faz"
+        @pets = @pets.where(porte: @adoption.porte_procurado).or(@pets.where(especie: "gato"))
+      end
       @pets = @pets.where(idade: @adoption.idade_procurada) unless @adoption.idade_procurada == "tanto faz"
 
       # cachorro grande não aparece para quem mora em apartamento
