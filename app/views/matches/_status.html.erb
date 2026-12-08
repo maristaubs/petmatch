@@ -1,0 +1,8 @@
+<span class="pill pill-<%= match.status %>">
+  <i class="ponto"></i>
+  <% if match.status == "pendente" %>
+    Esperando resposta
+  <% else %>
+    <%= match.status.capitalize %>
+  <% end %>
+</span>

@@ -2,5 +2,13 @@
   position: fixed;
   bottom: 16px;
   right: 16px;
+  left: 16px;
+  max-width: 420px;
+  margin-left: auto;
   z-index: 1000;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba($preto, .16);
 }
+.alert-info { background: $preto; color: $branco; .btn-close { filter: invert(1); } }
+.alert-warning { background: $branco; color: $recusado; }

@@ -1,12 +1,106 @@
-.navbar-lewagon {
-  justify-content: space-between;
-  background: white;
+// Navbar estilo Vol Dog: links à esquerda, logo no centro, coração + pílula + menu à direita
+.nb {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 28px;
+  min-height: 78px;
+  background: $amarelo;
 }
 
-.navbar-lewagon .navbar-collapse {
-  flex-grow: 0;
+.nb-links {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font: 600 12.5px $body-font;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  a { color: $preto; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 
-.navbar-lewagon .navbar-brand img {
-  width: 40px;
+.nb-logo { color: $preto; text-decoration: none; justify-self: center; }
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .22em;
+  font-size: 26px;
+  .focinho { height: 1.55em; width: auto; display: block; }
+  b {
+    font: 900 1em/1 $headers-font;
+    font-variation-settings: "SOFT" 100, "opsz" 120;
+    letter-spacing: -.035em;
+    margin-top: -.12em;
+  }
+}
+
+.nb-dir {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.nb-ic {
+  color: $preto;
+  .ico { width: 24px; height: 24px; }
+  &:hover { color: $lingua; }
+}
+
+.pilula-nav {
+  background: $preto;
+  color: $amarelo;
+  font: 600 12.5px $body-font;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 22px;
+  border-radius: 99px;
+  white-space: nowrap;
+  text-decoration: none;
+  &:hover { color: $branco; }
+}
+
+.redondo {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: $preto;
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform .3s $ease;
+  i { display: block; width: 18px; height: 2px; background: $amarelo; border-radius: 2px; }
+  &:hover, &[aria-expanded="true"] { transform: rotate(90deg); }
+}
+
+.nb .dropdown-menu {
+  border: 0;
+  border-radius: 18px;
+  padding: 10px;
+  margin-top: 10px !important;
+  box-shadow: 0 18px 40px rgba($preto, .14);
+  .dropdown-item { border-radius: 10px; padding: 10px 14px; font-weight: 500; }
+  .dropdown-item:hover { background: $creme; }
+}
+
+// celular: os links vão para dentro do menu redondo
+@media (max-width: 900px) {
+  .nb-links { visibility: hidden; }
+}
+
+@media (max-width: 520px) {
+  .nb { grid-template-columns: auto 1fr; padding: 12px 16px; gap: 12px; }
+  .nb-links { display: none; }
+  .nb-logo { justify-self: start; }
+  .logo { font-size: 21px; }
+  .pilula-nav { display: none; }
 }

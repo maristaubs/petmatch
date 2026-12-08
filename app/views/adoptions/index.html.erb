@@ -1,14 +1,25 @@
-<div class="container my-4">
-  <h1>Meus pedidos de adoção</h1>
+<%= render "shared/topo", titulo: "Meus pedidos de <strong>adoção</strong>".html_safe,
+           texto: "Cada pedido é uma casa e o tipo de pet que você procura." %>
 
-  <% @adoptions.each do |adoption| %>
-    <div class="border rounded p-3 mb-3">
-      <p><%= adoption.address.completo %></p>
-      <p><%= adoption.especie_procurada %>, porte <%= adoption.porte_procurado %>, <%= adoption.idade_procurada %></p>
-      <%= link_to "Ver pets para este pedido", pets_path(adoption_id: adoption.id) %> |
-      <%= link_to "Editar", edit_adoption_path(adoption) %>
-    </div>
-  <% end %>
+<div class="container">
+  <div class="cms mb-4">
+    <% @adoptions.each do |adoption| %>
+      <div class="cm">
+        <div class="cm-txt">
+          <p class="cp-linha"><%= render "icones/casa" %><%= adoption.address.completo %></p>
+          <div class="pills mb-2">
+            <span class="pill"><%= adoption.especie_procurada.capitalize %></span>
+            <span class="pill">Porte <%= adoption.porte_procurado %></span>
+            <span class="pill"><%= adoption.idade_procurada.capitalize %></span>
+          </div>
+          <%= link_to "Ver pets para este pedido", pets_path(adoption_id: adoption.id), class: "fw-semibold" %>
+          · <%= link_to "Editar", edit_adoption_path(adoption) %>
+        </div>
+      </div>
+    <% end %>
+  </div>
 
-  <%= link_to "Novo pedido de adoção", new_adoption_path, class: "btn btn-primary" %>
+  <div class="mb-5">
+    <%= render "shared/botao", texto: "Novo pedido de adoção", caminho: new_adoption_path %>
+  </div>
 </div>

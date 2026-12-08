@@ -1,0 +1,30 @@
+// curva usada nas animações do manual
+$ease: cubic-bezier(.785, .135, .15, .86);
+
+h1, h2, h3, h4 {
+  font-variation-settings: "SOFT" 100;
+  letter-spacing: -.02em;
+}
+
+// título grande: letra fina com uma palavra em negrito
+h1 {
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  letter-spacing: -.04em;
+  line-height: 1;
+  strong { font-weight: 900; }
+}
+
+.texto-apoio {
+  color: $cinza-texto;
+}
+
+.secao {
+  margin-bottom: 48px;
+  h2 { font-size: 1.75rem; margin-bottom: 20px; }
+}
+
+// ícones e pictogramas do manual
+.ico { width: 1.4em; height: 1.4em; display: block; flex: none; }
+.pic { width: 20px; height: 20px; display: block; flex: none; }
+.seta { width: 18px; height: 18px; }

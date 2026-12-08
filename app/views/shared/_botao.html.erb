@@ -1,0 +1,8 @@
+<%# botão principal da tela, com a bolinha que cresce: render "shared/botao", texto: "...", caminho: ... %>
+<%= link_to caminho, class: "botao" do %>
+  <span class="botao-txt"><%= texto %></span>
+  <span class="botao-bola">
+    <span class="botao-seta s1"><%= render "icones/seta" %></span>
+    <span class="botao-seta s2"><%= render "icones/seta" %></span>
+  </span>
+<% end %>

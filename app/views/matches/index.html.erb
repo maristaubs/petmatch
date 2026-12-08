@@ -1,19 +1,27 @@
-<div class="container my-4">
-  <h1>Matches</h1>
+<%= render "shared/topo", titulo: "Meus <strong>matches</strong>".html_safe %>
 
-  <h2>Pedidos que eu fiz</h2>
-  <% if @meus_pedidos.empty? %>
-    <p>Você ainda não pediu para adotar nenhum pet. <%= link_to "Ver pets", pets_path %></p>
-  <% end %>
-  <% @meus_pedidos.each do |match| %>
-    <p><%= link_to match.pet.nome, match_path(match) %>: <%= match.status %></p>
-  <% end %>
+<div class="container">
+  <div class="secao">
+    <h2>Pedidos que eu fiz</h2>
+    <% if @meus_pedidos.empty? %>
+      <p class="texto-apoio">Você ainda não pediu para adotar nenhum pet. <%= link_to "Ver pets", pets_path %></p>
+    <% end %>
+    <div class="cms">
+      <% @meus_pedidos.each do |match| %>
+        <%= render "matches/match", match: match, titulo: match.pet.nome %>
+      <% end %>
+    </div>
+  </div>
 
-  <h2>Pedidos para os meus pets</h2>
-  <% if @pedidos_recebidos.empty? %>
-    <p>Nenhum pedido por enquanto.</p>
-  <% end %>
-  <% @pedidos_recebidos.each do |match| %>
-    <p><%= link_to "#{match.adoption.user.nome} quer adotar #{match.pet.nome}", match_path(match) %>: <%= match.status %></p>
-  <% end %>
+  <div class="secao">
+    <h2>Pedidos para os meus pets</h2>
+    <% if @pedidos_recebidos.empty? %>
+      <p class="texto-apoio">Nenhum pedido por enquanto.</p>
+    <% end %>
+    <div class="cms">
+      <% @pedidos_recebidos.each do |match| %>
+        <%= render "matches/match", match: match, titulo: "#{match.adoption.user.nome} quer adotar #{match.pet.nome}" %>
+      <% end %>
+    </div>
+  </div>
 </div>

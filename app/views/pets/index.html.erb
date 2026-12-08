@@ -1,27 +1,54 @@
-<div class="container my-4">
-  <h1>Pets para adoção</h1>
+<% if @adoption %>
+  <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe,
+             texto: "#{@adoption.especie_procurada.capitalize}, porte #{@adoption.porte_procurado}, #{@adoption.idade_procurada}, até #{@adoption.distancia_maxima || 10} km de #{@adoption.address.completo}." %>
+<% else %>
+  <%= render "shared/topo", titulo: "Pets para <strong>adoção</strong>".html_safe,
+             texto: "Cachorros e gatos resgatados por ONGs e protetores, esperando uma casa." %>
+<% end %>
 
-  <% if @adoption %>
-    <p>Mostrando os pets que combinam com o seu pedido: <%= @adoption.especie_procurada %>, porte <%= @adoption.porte_procurado %>,
-       até <%= @adoption.distancia_maxima || 10 %> km de <%= @adoption.address.completo %>.</p>
-  <% elsif user_signed_in? %>
-    <p><%= link_to "Conte como é a sua casa", new_adoption_path %> para ver os pets que combinam com você.</p>
+<div class="container">
+  <% if user_signed_in? && @adoption.nil? %>
+    <p class="mb-4"><%= link_to "Conte como é a sua casa", new_adoption_path %> para ver os pets que combinam com você.</p>
   <% end %>
 
   <% if @pets.empty? %>
-    <p>Nenhum pet combina com o seu pedido agora.</p>
+    <p class="texto-apoio mb-5">Nenhum pet combina com o seu pedido agora.</p>
   <% end %>
 
-  <% @pets.each do |pet| %>
-    <div class="border rounded p-3 mb-3">
-      <% if pet.photos.attached? %>
-        <%= cl_image_tag pet.photos.first.key, width: 400, height: 300, crop: :fill, class: "rounded mb-2" %>
+  <div class="cps">
+    <% @pets.each do |pet| %>
+      <%= link_to pet_path(pet), class: "cp" do %>
+        <div class="cp-foto">
+          <%= render "shared/foto_pet", pet: pet, largura: 600, altura: 500 %>
+        </div>
+        <div class="cp-corpo">
+          <div class="cp-topo">
+            <h2><%= pet.nome %></h2>
+            <span><%= pet.sexo.capitalize %></span>
+          </div>
+          <p class="cp-linha"><%= render "icones/pata" %><%= pet.especie.capitalize %> · <%= pet.idade %></p>
+          <p class="cp-linha">
+            <%= render "icones/local" %>
+            <%= pet.endereco&.cidade %>
+            <% if @adoption && pet.endereco&.geocoded? && @adoption.address.geocoded? %>
+              · <%= @adoption.address.distance_to(pet.endereco).round(1) %> km
+            <% end %>
+          </p>
+          <div class="pills">
+            <span class="pill">Porte <%= pet.porte %></span>
+            <% if pet.castrado %>
+              <span class="pill"><%= pet.sexo == "fêmea" ? "Castrada" : "Castrado" %></span>
+            <% end %>
+            <% if pet.vacinado %>
+              <span class="pill"><%= pet.sexo == "fêmea" ? "Vacinada" : "Vacinado" %></span>
+            <% end %>
+          </div>
+          <div class="cp-rodape">
+            <span class="cp-ong"><i><%= pet.user.nome_publico.first %></i><%= pet.user.nome_publico %></span>
+            <span class="cp-ir"><%= render "icones/seta" %></span>
+          </div>
+        </div>
       <% end %>
-      <h2><%= link_to pet.nome, pet_path(pet) %></h2>
-      <p><%= pet.especie %>, porte <%= pet.porte %>, <%= pet.idade %>, <%= pet.sexo %></p>
-      <% if @adoption && pet.endereco&.geocoded? && @adoption.address.geocoded? %>
-        <p><%= @adoption.address.distance_to(pet.endereco).round(1) %> km de você</p>
-      <% end %>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 </div>
