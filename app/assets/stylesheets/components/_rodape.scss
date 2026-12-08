@@ -11,23 +11,33 @@
 .rodape-fim { font-size: 13px; margin: 0; }
 
 // R1
-.rodape-r1 { background: $preto; color: $branco; padding: 30px 0 34px; }
+.rodape-r1 { background: $preto; color: $branco; padding: 34px 0 30px; }
 .rodape-r1 a { color: $branco; }
 .rodape-r1 h3 { color: $amarelo; }
-.rodape-r1 .rodape-topo { display: flex; align-items: center; gap: 22px; margin-bottom: 44px; }
+.rodape-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+  gap: 48px;
+  align-items: start;
+}
+.rodape-marca { display: flex; flex-direction: column; gap: 16px; }
+.rodape-marca p { margin: 0; max-width: 26ch; color: rgba(255, 255, 255, .75); font-size: 15px; line-height: 1.5; }
 .plaquinha {
-  width: 84px;
-  height: 84px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background: $amarelo;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
-  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .12);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .12);
 }
-.plaquinha .focinho { width: 52px; height: auto; }
-.rodape-frase { font: 400 clamp(1.4rem, 2.6vw, 2rem)/1.15 $headers-font; font-variation-settings: "SOFT" 100; margin: 0; max-width: 22ch; }
-.rodape-r1 .rodape-fim { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .15); color: rgba(255, 255, 255, .6); }
+.plaquinha .focinho { width: 40px; height: auto; }
+.rodape-r1 .rodape-colunas a { color: rgba(255, 255, 255, .9); font-size: 15px; }
+.rodape-r1 .rodape-fim { margin-top: 40px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .15); color: rgba(255, 255, 255, .55); }
+@media (max-width: 760px) {
+  .rodape-grade { grid-template-columns: 1fr; gap: 32px; }
+  .rodape-marca { flex-direction: row; align-items: center; }
+}
 
 // R2
 .rodape-r2 { background: $amarelo; padding: 30px 0 30px; }

@@ -1,14 +1,16 @@
-<%# R1: preto, com o pelo preto subindo e o logo numa plaquinha de coleira amarela %>
+<%# R1: preto, com o pelo preto subindo; marca à esquerda e os links em colunas na mesma linha %>
 <%= render "icones/pelo", cor: "#141414", classe: "pelo-rodape" %>
 <footer class="rodape rodape-r1">
   <div class="container">
-    <div class="rodape-topo">
-      <%= link_to root_path, class: "plaquinha", aria: { label: "PetMatch, página inicial" } do %>
-        <%= render "icones/focinho" %>
-      <% end %>
-      <p class="rodape-frase">Cachorros e gatos de ONGs e protetores, perto de você.</p>
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <%= link_to root_path, class: "plaquinha", aria: { label: "PetMatch, página inicial" } do %>
+          <%= render "icones/focinho" %>
+        <% end %>
+        <p>Cachorros e gatos de ONGs e protetores, perto de você.</p>
+      </div>
+      <%= render "shared/rodape_links" %>
     </div>
-    <%= render "shared/rodape_links" %>
     <p class="rodape-fim">PetMatch · projeto final do Le Wagon · 2026</p>
   </div>
 </footer>
