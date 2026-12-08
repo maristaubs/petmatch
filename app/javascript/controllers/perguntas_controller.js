@@ -23,6 +23,12 @@ export default class extends Controller {
   }
 
   // opção clicada: espera um pouquinho para a pessoa ver o que escolheu
+  // "Não tenho": desmarca as caixas da pergunta e avança
+  nenhum() {
+    this.passoTargets[this.atual].querySelectorAll("input[type=checkbox]").forEach((caixa) => { caixa.checked = false })
+    this.avancar()
+  }
+
   escolher() {
     setTimeout(() => this.avancar(), 350)
   }

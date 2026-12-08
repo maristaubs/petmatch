@@ -142,3 +142,30 @@ a.opcao { color: $preto; text-decoration: none; }
 
 // desenhos mais largos que altos (os sapatos da pergunta da criança)
 .opcoes-bichos .desenho-largo { width: clamp(150px, 24vw, 230px); }
+
+// objetos pequenos como opção (osso, novelo)
+.opcoes-bichos .objeto { width: clamp(96px, 16vw, 130px); height: auto; display: block; }
+button.opcao-tanto-faz { background: none; border: 0; border-bottom: 2px solid $preto; padding: 0 0 2px; font: inherit; font-weight: 600; color: $preto; }
+
+// marcar vários: um selo preto com o ✓ aparece no canto do desenho marcado
+.opcoes-marcar .opcao-desenho { position: relative; }
+.opcoes-marcar .opcao-desenho::after {
+  content: "✓";
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: $preto;
+  color: $amarelo;
+  font-weight: 700;
+  font-size: 15px;
+  transform: scale(0);
+  transition: transform .3s $ease;
+}
+.opcoes-marcar .opcao:has(input:checked) .opcao-desenho::after { transform: scale(1); }
+// marcou algum bicho: o "Não tenho" sai de cena
+.pergunta:has(.opcoes-marcar input:checked) button.opcao-tanto-faz { visibility: hidden; }

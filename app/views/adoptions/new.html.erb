@@ -43,20 +43,22 @@
 
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Já tem <strong>bicho</strong> em casa?</h1>
-    <p class="pergunta-sub">Marque os que tiver. Se não tiver nenhum, é só continuar.</p>
-    <div class="opcoes">
+    <p class="pergunta-sub">Marque os que tiver.</p>
+    <div class="opcoes opcoes-bichos opcoes-marcar">
       <label class="opcao">
         <%= f.check_box :tem_cachorros %>
-        <span class="opcao-desenho"><%= render "icones/cachorro" %></span>
+        <span class="opcao-desenho"><%= render "icones/osso" %></span>
         <span class="opcao-nome">Cachorro</span>
       </label>
       <label class="opcao">
         <%= f.check_box :tem_gatos %>
-        <span class="opcao-desenho"><%= render "icones/gato" %></span>
+        <span class="opcao-desenho"><%= render "icones/novelo" %></span>
         <span class="opcao-nome">Gato</span>
       </label>
     </div>
-    <%= render "shared/continuar", texto: "Continuar" %>
+    <%# "Não tenho" desmarca os dois e já passa para a próxima, como o "tanto faz" %>
+    <button type="button" class="opcao-tanto-faz" data-action="perguntas#nenhum">Não tenho</button>
+    <div><%= render "shared/continuar", texto: "Continuar" %></div>
   </section>
 
   <section class="pergunta" data-perguntas-target="passo">
