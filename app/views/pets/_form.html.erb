@@ -29,7 +29,7 @@
           <%= f.error :especie %>
         </div>
 
-        <%= f.input :nome, required: false, input_html: { required: true, data: { etapas_target: "nome" } } %>
+        <%= f.input :nome, required: true, input_html: { required: true, data: { etapas_target: "nome" } } %>
 
         <div class="campo-dois">
           <div class="campo">
@@ -70,7 +70,7 @@
         <h2>Fotos</h2>
         <div class="fotos-form" data-controller="fotos">
           <label class="fotos-solta">
-            <%= f.file_field :photos, multiple: true, accept: "image/*", data: { action: "fotos#escolher", fotos_target: "campo" } %>
+            <%= f.file_field :photos, multiple: true, accept: "image/*", required: true, data: { action: "fotos#escolher", fotos_target: "campo" } %>
             <%= render "icones/pata" %>
             <b>Escolha ou solte as fotos aqui</b>
             <span>A primeira vira a capa na lista de pets.</span>
@@ -108,7 +108,7 @@
           </div>
           <p class="dica">Marque só o que você já viu acontecer. Se não sabe, deixe desmarcado.</p>
         </div>
-        <%= f.input :personalidade, label: "Como ele é", hint: "O que gosta de fazer, como reage a gente nova.", input_html: { rows: 3 } %>
+        <%= f.input :personalidade, label: "Como ele é", hint: "O que gosta de fazer, como reage a gente nova.", required: true, input_html: { rows: 3 } %>
       </section>
 
       <%# 4. revisar: o card como vai aparecer na lista %>
