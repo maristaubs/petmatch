@@ -1,0 +1,116 @@
+// Cadastro de pet em partes (pets/_form): barra das partes, cartão com o bicho à esquerda e os campos à direita
+
+.etapas-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 900px;
+  margin: 0 auto 22px;
+  padding-bottom: 14px;
+  button { background: none; border: 0; padding: 0; text-align: left; font-weight: 600; font-size: 14px; color: #8d877c; }
+  button.atual, button.feita { color: $preto; }
+  button.feita::before { content: "✓ "; color: $aprovado; }
+}
+.etapas-barra {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+  background: $linha; border-radius: 6px; overflow: hidden;
+  i { display: block; height: 100%; background: $preto; border-radius: 6px; transition: width .3s; }
+}
+
+.etapas-cartao {
+  max-width: 900px;
+  margin: 0 auto 64px;
+  background: $branco;
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  overflow: hidden;
+  box-shadow: 0 1px 0 $linha, 0 10px 30px rgba($preto, .06);
+}
+
+// o bicho de pincel da home; troca para o gato quando a espécie é gato
+.etapas-ilu { background: $amarelo; position: relative; min-height: 440px; display: flex; justify-content: center; }
+.etapas-bicho {
+  position: absolute; bottom: 0; width: 260px;
+  transition: transform .35s ease, opacity .25s ease;
+  svg { display: block; width: 100%; height: auto; }
+}
+.etapas-gato { opacity: 0; transform: translateY(40px); }
+.gato-escolhido .etapas-cao { opacity: 0; transform: translateY(40px); }
+.gato-escolhido .etapas-gato { opacity: 1; transform: none; }
+
+.etapas-campos { padding: 30px 34px; display: flex; flex-direction: column; }
+.etapas-passo h2 { font-family: $headers-font; font-weight: 800; font-size: 26px; margin: 0 0 20px; }
+.etapas-campos .form-control { border-radius: 14px; }
+.etapas-rodape { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; }
+.etapas-voltar { background: none; border: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+button.botao { border: 0; }
+
+.campo { margin-bottom: 20px; }
+.rotulo { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+.campo-dois { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; }
+.dica { font-size: 13px; color: $cinza-texto; margin: 6px 0 0; }
+
+// escolhas que funcionam como radio: pílulas, a marcada fica preta
+.esc { display: flex; flex-wrap: wrap; gap: 8px; }
+.esc-op { position: relative; margin: 0; }
+.esc-op input { position: absolute; opacity: 0; width: 1px; height: 1px; left: 50%; bottom: 0; }
+.esc-op span {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+  border: 1.5px solid $linha; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 500; background: $branco;
+  transition: background .15s, border-color .15s;
+  .ico { width: 22px; height: 22px; }
+}
+.esc-op span:hover { border-color: $preto; }
+.esc-op input:checked + span { background: $preto; border-color: $preto; color: $branco; }
+.esc-op input:focus-visible + span { outline: 2px solid $preto; outline-offset: 2px; }
+.esc-porte .objeto { width: 30px; height: 22px; }
+.esc-porte .objeto rect, .esc-porte .objeto circle { fill: $amarelo; }
+
+// sim/não de saúde e convivência
+.ligas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.liga {
+  position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0;
+  border: 1.5px solid $linha; border-radius: 14px; padding: 10px 12px; font-size: 14px; background: $branco;
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; left: 0; top: 0; }
+  &:has(input:checked) { border-color: $preto; }
+}
+.liga-caixa {
+  display: block; width: 34px; height: 20px; border-radius: 20px; background: $linha; position: relative; flex: none; transition: background .15s;
+  &::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: $branco; transition: transform .15s; }
+}
+.liga input:checked + .liga-caixa { background: $preto; }
+.liga input:checked + .liga-caixa::after { transform: translateX(14px); background: $amarelo; }
+.liga input:focus-visible + .liga-caixa { outline: 2px solid $preto; outline-offset: 2px; }
+
+// fotos: área para escolher ou soltar
+.fotos-solta {
+  position: relative; display: grid; justify-items: center; gap: 4px; text-align: center; cursor: pointer;
+  border: 2px dashed #d8d2c4; border-radius: 20px; padding: 26px; background: #FFFDF6; margin-bottom: 14px;
+  input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .pic { width: 40px; height: 40px; }
+  b { font-size: 16px; }
+  span { font-size: 14px; color: $cinza-texto; }
+  &:hover { border-color: $preto; }
+}
+
+// revisar: o card como na lista
+.etapas-revisa {
+  display: grid; grid-template-columns: 260px 1fr; gap: 22px; align-items: start;
+  p { color: $cinza-texto; }
+}
+.cp-previa { pointer-events: none; }
+.cp-previa .cp-foto:empty { background: $cinza-card; }
+
+@media (max-width: 860px) {
+  .etapas-cartao, .etapas-revisa, .campo-dois, .ligas { grid-template-columns: minmax(0, 1fr); }
+  .etapas-ilu { min-height: 180px; }
+  .etapas-bicho { width: 180px; }
+  .etapas-nav button { font-size: 12px; }
+  .etapas-campos { padding: 24px 20px; }
+}
+
+// o botão tem display próprio: escondido tem que sumir mesmo
+.etapas-form [hidden] { display: none !important; }
+.etapas-voltar-lista { text-align: center; margin: -40px 0 56px; font-weight: 600; }

@@ -1,33 +1,149 @@
-<%# formulário do pet: cadastrar e editar %>
-<%= simple_form_for pet do |f| %>
-  <%= f.input :nome %>
-  <%= f.input :especie, label: "Espécie", collection: ["cachorro", "gato"] %>
-  <%= f.input :porte, collection: ["pequeno", "médio", "grande"], required: false, hint: "Só para cachorro." %>
-  <%= f.input :idade, collection: ["filhote", "adulto", "idoso"] %>
-  <%= f.input :sexo, collection: ["macho", "fêmea"] %>
-  <%= f.input :personalidade, label: "Como ele é", hint: "O que ele gosta de fazer, como reage a gente nova." %>
-  <%# fotos: cada uma aparece numa moldura para arrastar e dar zoom %>
-  <div class="fotos-form" data-controller="fotos">
-    <%= f.input :photos, as: :file, label: "Fotos", input_html: { multiple: true, accept: "image/*", data: { action: "fotos#escolher" } } %>
-    <p class="fotos-dica">Arraste a foto e use o zoom para deixar o pet bem enquadrado. Assim ela vai aparecer no site.</p>
-    <div class="molduras" data-fotos-target="lista">
-      <% pet.photos.each do |photo| %>
-        <%= render "pets/moldura", url: cl_image_path(photo.key, width: 1200, crop: :limit), nome: "recortes[#{photo.key}]", recorte: pet.recortes[photo.key] %>
-      <% end %>
+<%# formulário do pet (cadastrar e editar) em quatro partes: Fotos, Quem é, Saúde e convivência, Revisar.
+    Uma parte por vez; o bicho do lado muda conforme a espécie. %>
+<%= simple_form_for pet, html: { class: "etapas-form", data: { controller: "etapas", action: "keydown.enter->etapas#enter input->etapas#atualizar change->etapas#atualizar" } } do |f| %>
+  <nav class="etapas-nav" aria-label="Partes do cadastro">
+    <% ["Fotos", "Quem é", "Saúde e convivência", "Revisar"].each_with_index do |nome, i| %>
+      <button type="button" data-etapas-target="etapa" data-action="etapas#ir" data-etapas-indice-param="<%= i %>"><%= nome %></button>
+    <% end %>
+    <span class="etapas-barra"><i data-etapas-target="barra"></i></span>
+  </nav>
+
+  <div class="etapas-cartao">
+    <div class="etapas-ilu" aria-hidden="true">
+      <div class="etapas-bicho etapas-cao"><%= render "icones/cao_pincel" %></div>
+      <div class="etapas-bicho etapas-gato"><%= render "icones/gato_pincel" %></div>
     </div>
-    <template data-fotos-target="modelo">
-      <%= render "pets/moldura", url: "", nome: "recortes_novos[]", recorte: nil %>
-    </template>
+
+    <div class="etapas-campos">
+      <%# 1. fotos: cada uma aparece numa moldura para arrastar e dar zoom %>
+      <section class="etapas-passo" data-etapas-target="passo">
+        <h2>Fotos</h2>
+        <div class="fotos-form" data-controller="fotos">
+          <label class="fotos-solta">
+            <%= f.file_field :photos, multiple: true, accept: "image/*", data: { action: "fotos#escolher" } %>
+            <%= render "icones/pata" %>
+            <b>Escolha ou solte as fotos aqui</b>
+            <span>A primeira vira a capa na lista de pets.</span>
+          </label>
+          <p class="fotos-dica">Arraste cada foto e use o zoom para deixar o pet bem enquadrado. Assim ela vai aparecer no site.</p>
+          <div class="molduras" data-fotos-target="lista">
+            <% pet.photos.each do |photo| %>
+              <%= render "pets/moldura", url: cl_image_path(photo.key, width: 1200, crop: :limit), nome: "recortes[#{photo.key}]", recorte: pet.recortes[photo.key] %>
+            <% end %>
+          </div>
+          <template data-fotos-target="modelo">
+            <%= render "pets/moldura", url: "", nome: "recortes_novos[]", recorte: nil %>
+          </template>
+        </div>
+      </section>
+
+      <%# 2. quem é %>
+      <section class="etapas-passo" data-etapas-target="passo">
+        <h2>Quem é</h2>
+        <%= f.input :nome, input_html: { data: { etapas_target: "nome" } } %>
+
+        <div class="campo">
+          <span class="rotulo">Espécie</span>
+          <div class="esc">
+            <%= f.collection_radio_buttons :especie, [["cachorro", "Cachorro"], ["gato", "Gato"]], :first, :last do |b| %>
+              <%= b.label(class: "esc-op") { b.radio_button(required: true) + content_tag(:span, render("icones/#{b.value}") + b.text) } %>
+            <% end %>
+          </div>
+          <%= f.error :especie %>
+        </div>
+
+        <div class="campo-dois">
+          <div class="campo">
+            <span class="rotulo">Sexo</span>
+            <div class="esc">
+              <%= f.collection_radio_buttons :sexo, [["macho", "Macho"], ["fêmea", "Fêmea"]], :first, :last do |b| %>
+                <%= b.label(class: "esc-op") { b.radio_button(required: true) + content_tag(:span, b.text) } %>
+              <% end %>
+            </div>
+          </div>
+          <div class="campo">
+            <span class="rotulo">Idade</span>
+            <div class="esc">
+              <%= f.collection_radio_buttons :idade, [["filhote", "Filhote"], ["adulto", "Adulto"], ["idoso", "Idoso"]], :first, :last do |b| %>
+                <%= b.label(class: "esc-op") { b.radio_button(required: true) + content_tag(:span, b.text) } %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <%# porte só para cachorro: some quando a espécie é gato %>
+        <div class="campo" data-etapas-target="porte">
+          <span class="rotulo">Porte</span>
+          <div class="esc esc-porte">
+            <% { "pequeno" => "osso_pequeno", "médio" => "osso_medio", "grande" => "osso_grande" }.each do |porte, icone| %>
+              <label class="esc-op">
+                <%= f.radio_button :porte, porte, required: true %>
+                <span><%= render "icones/#{icone}" %><%= porte.capitalize %></span>
+              </label>
+            <% end %>
+          </div>
+          <%= f.error :porte %>
+        </div>
+      </section>
+
+      <%# 3. saúde e convivência %>
+      <section class="etapas-passo" data-etapas-target="passo">
+        <h2>Saúde e convivência</h2>
+        <div class="campo">
+          <span class="rotulo">Saúde</span>
+          <div class="ligas">
+            <% { vacinado: "Vacinado", castrado: "Castrado", vermifugado: "Vermifugado" }.each do |campo, texto| %>
+              <label class="liga"><%= f.check_box campo %><span class="liga-caixa"></span><span><%= texto %></span></label>
+            <% end %>
+          </div>
+        </div>
+        <div class="campo">
+          <span class="rotulo">Convivência</span>
+          <div class="ligas">
+            <% { se_adapta_a_ape: "Se adapta a apartamento", convive_com_criancas: "Convive com crianças",
+                 convive_com_cachorros: "Convive com cachorros", convive_com_gatos: "Convive com gatos" }.each do |campo, texto| %>
+              <label class="liga"><%= f.check_box campo %><span class="liga-caixa"></span><span><%= texto %></span></label>
+            <% end %>
+          </div>
+          <p class="dica">Marque só o que você já viu acontecer. Se não sabe, deixe desmarcado.</p>
+        </div>
+        <%= f.input :personalidade, label: "Como ele é", hint: "O que gosta de fazer, como reage a gente nova.", input_html: { rows: 3 } %>
+      </section>
+
+      <%# 4. revisar: o card como vai aparecer na lista %>
+      <section class="etapas-passo" data-etapas-target="passo">
+        <h2>Tudo certo?</h2>
+        <div class="etapas-revisa">
+          <div class="cp cp-previa">
+            <div class="cp-foto" data-etapas-target="previaFoto">
+              <% if pet.photos.attached? %>
+                <%= foto_do_pet pet, pet.photos.first, 600, 500, alt: "" %>
+              <% end %>
+            </div>
+            <div class="cp-corpo">
+              <div class="cp-topo">
+                <h2 data-etapas-target="previaNome"><%= pet.nome %></h2>
+                <span data-etapas-target="previaSexo"></span>
+              </div>
+              <p class="cp-linha"><%= render "icones/pata" %><span data-etapas-target="previaLinha"></span></p>
+              <div class="pills" data-etapas-target="previaPills"></div>
+            </div>
+          </div>
+          <p>É assim que ele aparece na lista de pets. Se algo estiver errado, clique na parte lá em cima para mudar.</p>
+        </div>
+      </section>
+
+      <div class="etapas-rodape">
+        <button type="button" class="etapas-voltar" data-etapas-target="voltar" data-action="etapas#voltar">Voltar</button>
+        <button type="button" class="botao" data-etapas-target="continuar" data-action="etapas#continuar">
+          <span class="botao-txt">Continuar</span>
+          <span class="botao-bola"><span class="botao-seta s1"><%= render "icones/seta" %></span><span class="botao-seta s2"><%= render "icones/seta" %></span></span>
+        </button>
+        <button type="submit" class="botao" data-etapas-target="enviar">
+          <span class="botao-txt"><%= botao %></span>
+          <span class="botao-bola"><span class="botao-seta s1"><%= render "icones/seta" %></span><span class="botao-seta s2"><%= render "icones/seta" %></span></span>
+        </button>
+      </div>
+    </div>
   </div>
-  <div class="grupo-checks">
-    <p class="legenda">Marque o que vale para ele</p>
-    <%= f.input :vacinado %>
-    <%= f.input :castrado %>
-    <%= f.input :vermifugado %>
-    <%= f.input :se_adapta_a_ape, label: "Se adapta a apartamento" %>
-    <%= f.input :convive_com_criancas, label: "Convive com crianças" %>
-    <%= f.input :convive_com_cachorros %>
-    <%= f.input :convive_com_gatos %>
-  </div>
-  <%= f.button :submit, botao, class: "btn btn-primary" %>
 <% end %>
