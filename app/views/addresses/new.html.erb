@@ -4,7 +4,14 @@
 
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Qual o seu <strong>CEP</strong>?</h1>
-    <p class="pergunta-sub">Da casa onde o pet vai morar. Serve para calcular a distância até ele.</p>
+    <%# quem adota: a casa nova do pet; ONG ou protetor: onde os pets estão hoje %>
+    <% if params[:para] == "pet" && current_user.organization %>
+      <p class="pergunta-sub">Do abrigo ou de onde os pets ficam. Quem quer adotar vê a distância até eles.</p>
+    <% elsif params[:para] == "pet" %>
+      <p class="pergunta-sub">De onde o pet está hoje. Quem quer adotar vê a distância até ele.</p>
+    <% else %>
+      <p class="pergunta-sub">Da casa onde o pet vai morar. Serve para calcular a distância até ele.</p>
+    <% end %>
     <%= f.input :cep, label: false, input_html: { class: "campo-grande", placeholder: "00000-000", inputmode: "numeric", autocomplete: "postal-code", maxlength: 9, pattern: "[0-9]{5}-[0-9]{3}", title: "O CEP tem 8 números", data: { controller: "cep", action: "input->cep#formatar" } } %>
     <%= render "shared/continuar", texto: "Continuar" %>
   </section>
