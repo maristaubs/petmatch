@@ -44,8 +44,10 @@
         <%= render "shared/avatar", user: current_user, tamanho: 46 %>
       <% end %>
     <% else %>
+      <%# o mesmo "Entrar" para os dois perfis; "Doar um pet" é para quem ainda não tem conta %>
       <%= link_to "Entrar", new_user_session_path, class: "nb-entrar" %>
-      <%= link_to "Quero adotar", new_user_registration_path, class: "pilula-nav" %>
+      <%= link_to "Doar um pet", new_user_registration_path(quem: "doar"), class: "nb-entrar" %>
+      <%= link_to "Quero adotar", new_user_registration_path(quem: "adotar"), class: "pilula-nav" %>
     <% end %>
   </div>
 </nav>
