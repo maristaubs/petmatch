@@ -22,8 +22,12 @@ class MatchesController < ApplicationController
 
   def new
     @pet = Pet.find(params[:pet_id])
+    # já pediu este pet: mostra o pedido em vez de pedir de novo
+    pedido = current_user.matches.find_by(pet: @pet)
+    if pedido
+      redirect_to match_path(pedido)
     # para pedir, a pessoa precisa ter respondido as preferências (casa, criança, bichos)
-    if current_user.adoptions.empty?
+    elsif current_user.adoptions.empty?
       redirect_to new_adoption_path
     else
       @match = Match.new(adoption: adoption_escolhida)
