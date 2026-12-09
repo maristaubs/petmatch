@@ -2,6 +2,12 @@
 
 <div class="container">
   <div class="cartao-form">
+    <%# o erro de login aparece aqui, em cima dos campos, e não no aviso flutuante %>
+    <% erro = flash[:alert] %>
+    <% flash[:alert] = nil %>
+    <% if erro %>
+      <p class="erro-login"><%= erro %></p>
+    <% end %>
     <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
       <%= f.input :email,
                   label: "Email",
