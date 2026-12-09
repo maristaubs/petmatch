@@ -8,7 +8,6 @@
   <% else %>
     <section class="pergunta" data-perguntas-target="passo">
       <h1>O que te traz <strong>aqui</strong>?</h1>
-      <p class="pergunta-sub">Depois dá para fazer o outro também.</p>
       <div class="opcoes opcoes-bichos">
         <label class="opcao">
           <%= radio_button_tag :quem, "adotar", false, data: { action: "change->perguntas#escolher" } %>
@@ -32,6 +31,10 @@
     <p class="pergunta-sub">É assim que vão te chamar no app.</p>
     <%= f.input :nome, label: false, required: true, input_html: { class: "campo-grande", placeholder: "Seu nome", autocomplete: "name" } %>
     <%= render "shared/continuar", texto: "Continuar" %>
+    <%# quem veio direto do "Doar um pet" ou "Quero adotar" e já tem conta %>
+    <% if params[:quem].present? %>
+      <p class="pergunta-rodape">Já tem conta? <%= link_to "Entrar", new_user_session_path %></p>
+    <% end %>
   </section>
 
   <section class="pergunta" data-perguntas-target="passo">

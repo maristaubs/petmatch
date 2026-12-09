@@ -7,7 +7,7 @@
 <% end %>
 
 <div class="container">
-  <% if user_signed_in? && @adoption.nil? %>
+  <% if user_signed_in? && current_user.adota? && @adoption.nil? %>
     <p class="mb-4"><%= link_to "Conte como é a sua casa", new_adoption_path %> para ver os pets que combinam com você.</p>
   <% end %>
 

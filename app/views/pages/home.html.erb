@@ -12,7 +12,9 @@
   <div class="hero-base">
     <div class="hero-cta">
       <p>Conte da sua rotina e a gente mostra os pets que combinam com você.</p>
-      <% if user_signed_in? %>
+      <% if user_signed_in? && current_user.cuida_de_pets? %>
+        <%= render "shared/botao", texto: "Cadastrar pet", caminho: new_pet_path %>
+      <% elsif user_signed_in? %>
         <%= render "shared/botao", texto: "Achar meu pet", caminho: new_adoption_path %>
       <% else %>
         <%= render "shared/botao", texto: "Achar meu pet", caminho: new_user_registration_path(quem: "adotar") %>

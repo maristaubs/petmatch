@@ -1,5 +1,7 @@
 class OrganizationsController < ApplicationController
   layout "perguntas"
+  # ONG é só de quem cuida de pets
+  before_action :so_quem_cuida
 
   def new
     @organization = Organization.new

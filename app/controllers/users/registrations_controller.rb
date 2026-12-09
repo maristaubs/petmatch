@@ -2,6 +2,13 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # criar conta é tela cheia, uma pergunta por vez
   layout "perguntas", only: [:new, :create]
 
+  # quem escolheu "tenho pet para doar" fica com o perfil de quem cuida
+  def create
+    super do |user|
+      user.update(perfil: "cuidar") if user.persisted? && params[:quem] == "doar"
+    end
+  end
+
   protected
 
   # depois de mudar e-mail ou senha, volta para as configurações

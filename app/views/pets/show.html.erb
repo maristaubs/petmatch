@@ -58,6 +58,8 @@
           <%= render "shared/botao", texto: "Entre para adotar", caminho: new_user_session_path %>
         <% elsif @pet.user == current_user %>
           <%= render "shared/botao", texto: "Ver adoções em andamento", caminho: pedidos_recebidos_path %>
+        <% elsif current_user.cuida_de_pets? %>
+          <%# quem cuida de pets não pede para adotar: só vê o pet %>
         <% elsif current_user.adoptions.empty? %>
           <%= render "shared/botao", texto: "Quero adotar", caminho: new_adoption_path %>
         <% elsif current_user.matches.exists?(pet: @pet) %>
@@ -71,7 +73,7 @@
         <% end %>
 
         <%# coração: salva o pet nos favoritos (ou tira, se já estiver lá) %>
-        <% if user_signed_in? && @pet.user != current_user %>
+        <% if user_signed_in? && current_user.adota? %>
           <% favorito = current_user.favorites.find_by(pet: @pet) %>
           <% if favorito %>
             <%= button_to favorite_path(favorito), method: :delete, class: "favoritar favoritado", aria: { label: "Tirar dos favoritos" } do %>

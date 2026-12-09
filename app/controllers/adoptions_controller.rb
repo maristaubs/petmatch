@@ -1,6 +1,8 @@
 class AdoptionsController < ApplicationController
   # as preferências do pedido novo são tela cheia, uma pergunta por vez
   layout "perguntas", only: [:new, :create]
+  # contar a casa e pedir para adotar é só de quem adota
+  before_action :so_quem_adota, only: [:new, :create]
 
   # "O que eu procuro" não existe mais: a casa fica nas configurações
   def index
