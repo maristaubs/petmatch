@@ -2,9 +2,9 @@
                     html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
   <%= render "shared/topo_perguntas" %>
 
-  <%# quem veio do "Achar meu pet" da home já disse que quer adotar %>
+  <%# quem veio do "Quero adotar" ou do "Doar um pet" já disse o que quer: a escolha vai marcada e escondida %>
   <% if params[:quem].present? %>
-    <%= hidden_field_tag :quem, params[:quem] %>
+    <div hidden><%= radio_button_tag :quem, params[:quem], true %></div>
   <% else %>
     <section class="pergunta" data-perguntas-target="passo">
       <h1>O que te traz <strong>aqui</strong>?</h1>
@@ -26,15 +26,44 @@
     </section>
   <% end %>
 
-  <section class="pergunta" data-perguntas-target="passo">
+  <%# só para quem tem pet para doar: ONG ou por conta própria %>
+  <section class="pergunta" data-perguntas-target="passo" data-mostrar-se="quem_doar">
+    <h1>Você é de uma <strong>ONG</strong>?</h1>
+    <p class="pergunta-sub">Ou cuida dos bichos por conta própria.</p>
+    <div class="opcoes opcoes-bichos">
+      <label class="opcao">
+        <%= radio_button_tag :ong, "sim", params[:ong] == "sim", data: { action: "change->perguntas#escolher" } %>
+        <span class="opcao-desenho"><%= render "icones/abrigo" %></span>
+        <span class="opcao-nome">Sou de uma ONG</span>
+        <small class="opcao-apoio">temos abrigo ou lar temporário</small>
+      </label>
+      <label class="opcao">
+        <%= radio_button_tag :ong, "nao", params[:ong] == "nao", data: { action: "change->perguntas#escolher" } %>
+        <span class="opcao-desenho"><%= render "icones/casa_gato" %></span>
+        <span class="opcao-nome">Cuido por conta própria</span>
+        <small class="opcao-apoio">o pet está comigo em casa</small>
+      </label>
+    </div>
+    <p class="pergunta-rodape">Já tem conta? <%= link_to "Entrar", new_user_session_path %></p>
+  </section>
+
+  <%# pessoa: o nome dela; ONG: o nome da ONG (só um dos dois vai junto) %>
+  <section class="pergunta" data-perguntas-target="passo" data-pular-se="ong_sim">
     <h1>Qual o seu <strong>nome</strong>?</h1>
     <p class="pergunta-sub">É assim que vão te chamar no app.</p>
     <%= f.input :nome, label: false, required: true, input_html: { class: "campo-grande", placeholder: "Seu nome", autocomplete: "name" } %>
     <%= render "shared/continuar", texto: "Continuar" %>
-    <%# quem veio direto do "Doar um pet" ou "Quero adotar" e já tem conta %>
-    <% if params[:quem].present? %>
+    <%# quem veio direto do "Quero adotar" e já tem conta %>
+    <% if params[:quem] == "adotar" %>
       <p class="pergunta-rodape">Já tem conta? <%= link_to "Entrar", new_user_session_path %></p>
     <% end %>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo" data-mostrar-se="ong_sim">
+    <h1>Qual o nome da <strong>ONG</strong>?</h1>
+    <p class="pergunta-sub">Vai aparecer em todos os pets que vocês cadastrarem.</p>
+    <%= f.input :nome, label: false, required: true, input_html: { id: "user_nome_ong", class: "campo-grande", placeholder: "Nome da ONG", autocomplete: "organization" } %>
+    <%= render "shared/continuar", texto: "Continuar" %>
   </section>
 
   <section class="pergunta" data-perguntas-target="passo">

@@ -7,8 +7,10 @@ class OrganizationsController < ApplicationController
     @organization = Organization.new
   end
 
+  # o nome da ONG é o nome da conta, que ela já deu ao criar a conta
   def create
     @organization = Organization.new(organization_params)
+    @organization.nome = current_user.nome
     @organization.user = current_user
     if @organization.save
       redirect_to new_pet_path
@@ -20,6 +22,6 @@ class OrganizationsController < ApplicationController
   private
 
   def organization_params
-    params.require(:organization).permit(:nome, :sobre)
+    params.require(:organization).permit(:sobre)
   end
 end
