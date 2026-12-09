@@ -6,7 +6,19 @@
   <%= f.input :idade, collection: ["filhote", "adulto", "idoso"] %>
   <%= f.input :sexo, collection: ["macho", "fêmea"] %>
   <%= f.input :personalidade, label: "Como ele é", hint: "O que ele gosta de fazer, como reage a gente nova." %>
-  <%= f.input :photos, as: :file, label: "Fotos", input_html: { multiple: true } %>
+  <%# fotos: cada uma aparece numa moldura para arrastar e dar zoom %>
+  <div class="fotos-form" data-controller="fotos">
+    <%= f.input :photos, as: :file, label: "Fotos", input_html: { multiple: true, accept: "image/*", data: { action: "fotos#escolher" } } %>
+    <p class="fotos-dica">Arraste a foto e use o zoom para deixar o pet bem enquadrado. Assim ela vai aparecer no site.</p>
+    <div class="molduras" data-fotos-target="lista">
+      <% pet.photos.each do |photo| %>
+        <%= render "pets/moldura", url: cl_image_path(photo.key, width: 1200, crop: :limit), nome: "recortes[#{photo.key}]", recorte: pet.recortes[photo.key] %>
+      <% end %>
+    </div>
+    <template data-fotos-target="modelo">
+      <%= render "pets/moldura", url: "", nome: "recortes_novos[]", recorte: nil %>
+    </template>
+  </div>
   <div class="grupo-checks">
     <p class="legenda">Marque o que vale para ele</p>
     <%= f.input :vacinado %>

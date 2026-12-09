@@ -6,15 +6,15 @@
     <div class="pet-fotos" data-controller="galeria">
       <% if @pet.photos.attached? %>
         <%# foto grande; clicar numa miniatura troca a foto grande %>
-        <%= cl_image_tag @pet.photos.first.key, width: 900, height: 700, crop: :fill, gravity: :auto, alt: @pet.nome, class: "pet-foto-grande", data: { galeria_target: "grande" } %>
+        <%= foto_do_pet @pet, @pet.photos.first, 900, 700, alt: @pet.nome, class: "pet-foto-grande", data: { galeria_target: "grande" } %>
         <% if @pet.photos.size > 1 %>
           <div class="pet-miniaturas">
             <% @pet.photos.each_with_index do |photo, i| %>
               <button type="button" class="pet-miniatura <%= "ativa" if i == 0 %>" aria-label="Ver foto <%= i + 1 %>"
                       data-galeria-target="miniatura"
-                      data-galeria-foto-param="<%= cl_image_path photo.key, width: 900, height: 700, crop: :fill, gravity: :auto %>"
+                      data-galeria-foto-param="<%= cl_image_path photo.key, opcoes_da_foto(@pet, photo, 900, 700) %>"
                       data-action="galeria#mostrar">
-                <%= cl_image_tag photo.key, width: 300, height: 300, crop: :fill, gravity: :auto, alt: "" %>
+                <%= foto_do_pet @pet, photo, 300, 300, alt: "" %>
               </button>
             <% end %>
           </div>
