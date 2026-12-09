@@ -2,9 +2,9 @@ class Address < ApplicationRecord
   belongs_to :user
   has_many :adoptions, dependent: :destroy
 
-  validates :rua, :numero, :cidade, presence: true
+  validates :rua, :numero, :cidade, :cep, presence: true
   # CEP: 8 números, com ou sem o hífen
-  validates :cep, format: { with: /\A\d{5}-?\d{3}\z/, message: "precisa ter 8 números" }, allow_blank: true
+  validates :cep, format: { with: /\A\d{5}-?\d{3}\z/, message: "precisa ter 8 números" }
 
   # transforma o endereço em latitude e longitude (só no Brasil)
   # com o CEP junto, o mapa não confunde ruas de mesmo nome em outras cidades
