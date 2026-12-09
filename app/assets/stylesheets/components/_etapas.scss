@@ -114,3 +114,4 @@ button.botao { border: 0; }
 // o botão tem display próprio: escondido tem que sumir mesmo
 .etapas-form [hidden] { display: none !important; }
 .etapas-voltar-lista { text-align: center; margin: -40px 0 56px; font-weight: 600; }
+.botao.enviando { opacity: .6; pointer-events: none; }

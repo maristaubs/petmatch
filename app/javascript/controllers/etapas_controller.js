@@ -30,6 +30,14 @@ export default class extends Controller {
     this.mostrar(destino)
   }
 
+  // envia uma vez só: o envio demora (sobe as fotos) e um segundo clique cadastrava o pet duas vezes
+  enviar(event) {
+    if (this.enviando) return event.preventDefault()
+    this.enviando = true
+    this.enviarTarget.classList.add("enviando")
+    this.enviarTarget.querySelector(".botao-txt").textContent = "Enviando…"
+  }
+
   // Enter num campo de texto passa para a próxima parte, em vez de enviar
   enter(event) {
     if (event.target.tagName === "TEXTAREA") return
