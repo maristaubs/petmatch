@@ -56,6 +56,7 @@ class PetsController < ApplicationController
     @pet = Pet.new(pet_params)
     @pet.user = current_user
     @pet.status = "disponível"
+    guardar_recortes(@pet.photos.to_a)
     if @pet.save
       redirect_to pet_path(@pet)
     else
@@ -73,7 +74,11 @@ class PetsController < ApplicationController
 
   def update
     @pet = current_user.pets.find(params[:id])
-    if @pet.update(pet_params)
+    # fotos novas entram junto com as que já tinha (sem apagar as antigas)
+    novas = params[:pet][:photos].to_a.compact_blank
+    @pet.photos.attach(novas) if novas.any?
+    guardar_recortes(novas.any? ? @pet.photos.order(:id).last(novas.size) : [])
+    if @pet.update(pet_params.except(:photos))
       redirect_to meus_pets_path
     else
       render :edit, status: :unprocessable_entity
@@ -81,6 +86,23 @@ class PetsController < ApplicationController
   end
 
   private
+
+  # enquadramento de cada foto (arrastar e zoom), guardado pela chave da foto no Cloudinary.
+  # fotos_novas vêm na mesma ordem dos recortes_novos do formulário
+  def guardar_recortes(fotos_novas)
+    params[:recortes_novos].to_a.each_with_index do |recorte, i|
+      foto = fotos_novas[i]
+      @pet.recortes[foto.key] = recorte if foto && recorte_valido?(recorte)
+    end
+    params[:recortes]&.each do |key, recorte|
+      @pet.recortes[key] = recorte if recorte_valido?(recorte)
+    end
+  end
+
+  # x, y, largura e altura em fração da foto: "0.12,0.3,0.5,0.4"
+  def recorte_valido?(recorte)
+    recorte.to_s.match?(/\A[\d.]+,[\d.]+,[\d.]+,[\d.]+\z/)
+  end
 
   def pet_params
     params.require(:pet).permit(:status, :nome, :especie, :porte, :idade, :sexo, :personalidade,
