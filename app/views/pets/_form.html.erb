@@ -1,6 +1,6 @@
 <%# formulário do pet (cadastrar e editar) em quatro partes: Quem é, Fotos, Saúde e convivência, Revisar.
     Uma parte por vez; o bicho do lado muda conforme a espécie. %>
-<%= simple_form_for pet, html: { class: "etapas-form", data: { controller: "etapas", action: "keydown.enter->etapas#enter input->etapas#atualizar change->etapas#atualizar" } } do |f| %>
+<%= simple_form_for pet, html: { class: "etapas-form", data: { controller: "etapas", action: "keydown.enter->etapas#enter input->etapas#atualizar change->etapas#atualizar submit->etapas#enviar" } } do |f| %>
   <nav class="etapas-nav" aria-label="Partes do cadastro">
     <% ["Quem é", "Fotos", "Saúde e convivência", "Revisar"].each_with_index do |nome, i| %>
       <button type="button" data-etapas-target="etapa" data-action="etapas#ir" data-etapas-indice-param="<%= i %>"><%= nome %></button>
