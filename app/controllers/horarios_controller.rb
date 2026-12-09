@@ -18,6 +18,7 @@ class HorariosController < ApplicationController
   private
 
   def horarios_params
-    params.require(:user).permit(:visita_das, :visita_ate, dias_visita: [])
+    # sem nenhum dia marcado o navegador não manda dias_visita: vira lista vazia, senão ficavam os dias antigos
+    params.require(:user).permit(:visita_das, :visita_ate, dias_visita: []).with_defaults(dias_visita: [])
   end
 end

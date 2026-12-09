@@ -1,8 +1,8 @@
-<%# formulário do pet (cadastrar e editar) em quatro partes: Fotos, Quem é, Saúde e convivência, Revisar.
+<%# formulário do pet (cadastrar e editar) em quatro partes: Quem é, Fotos, Saúde e convivência, Revisar.
     Uma parte por vez; o bicho do lado muda conforme a espécie. %>
 <%= simple_form_for pet, html: { class: "etapas-form", data: { controller: "etapas", action: "keydown.enter->etapas#enter input->etapas#atualizar change->etapas#atualizar" } } do |f| %>
   <nav class="etapas-nav" aria-label="Partes do cadastro">
-    <% ["Fotos", "Quem é", "Saúde e convivência", "Revisar"].each_with_index do |nome, i| %>
+    <% ["Quem é", "Fotos", "Saúde e convivência", "Revisar"].each_with_index do |nome, i| %>
       <button type="button" data-etapas-target="etapa" data-action="etapas#ir" data-etapas-indice-param="<%= i %>"><%= nome %></button>
     <% end %>
     <span class="etapas-barra"><i data-etapas-target="barra"></i></span>
@@ -15,32 +15,9 @@
     </div>
 
     <div class="etapas-campos">
-      <%# 1. fotos: cada uma aparece numa moldura para arrastar e dar zoom %>
-      <section class="etapas-passo" data-etapas-target="passo">
-        <h2>Fotos</h2>
-        <div class="fotos-form" data-controller="fotos">
-          <label class="fotos-solta">
-            <%= f.file_field :photos, multiple: true, accept: "image/*", data: { action: "fotos#escolher" } %>
-            <%= render "icones/pata" %>
-            <b>Escolha ou solte as fotos aqui</b>
-            <span>A primeira vira a capa na lista de pets.</span>
-          </label>
-          <p class="fotos-dica">Arraste cada foto e use o zoom para deixar o pet bem enquadrado. Assim ela vai aparecer no site.</p>
-          <div class="molduras" data-fotos-target="lista">
-            <% pet.photos.each do |photo| %>
-              <%= render "pets/moldura", url: cl_image_path(photo.key, width: 1200, crop: :limit), nome: "recortes[#{photo.key}]", recorte: pet.recortes[photo.key] %>
-            <% end %>
-          </div>
-          <template data-fotos-target="modelo">
-            <%= render "pets/moldura", url: "", nome: "recortes_novos[]", recorte: nil %>
-          </template>
-        </div>
-      </section>
-
-      <%# 2. quem é %>
+      <%# 1. quem é: começa pela espécie, que já troca o bicho do lado %>
       <section class="etapas-passo" data-etapas-target="passo">
         <h2>Quem é</h2>
-        <%= f.input :nome, input_html: { data: { etapas_target: "nome" } } %>
 
         <div class="campo">
           <span class="rotulo">Espécie</span>
@@ -51,6 +28,8 @@
           </div>
           <%= f.error :especie %>
         </div>
+
+        <%= f.input :nome, required: false, input_html: { required: true, data: { etapas_target: "nome" } } %>
 
         <div class="campo-dois">
           <div class="campo">
@@ -83,6 +62,28 @@
             <% end %>
           </div>
           <%= f.error :porte %>
+        </div>
+      </section>
+
+      <%# 2. fotos: cada uma aparece numa moldura para arrastar e dar zoom %>
+      <section class="etapas-passo" data-etapas-target="passo">
+        <h2>Fotos</h2>
+        <div class="fotos-form" data-controller="fotos">
+          <label class="fotos-solta">
+            <%= f.file_field :photos, multiple: true, accept: "image/*", data: { action: "fotos#escolher", fotos_target: "campo" } %>
+            <%= render "icones/pata" %>
+            <b>Escolha ou solte as fotos aqui</b>
+            <span>A primeira vira a capa na lista de pets.</span>
+          </label>
+          <p class="fotos-dica">Pode escolher mais de uma vez: as fotos vão se somando. Arraste cada uma e use o zoom para deixar o pet bem enquadrado.</p>
+          <div class="molduras" data-fotos-target="lista">
+            <% pet.photos.each do |photo| %>
+              <%= render "pets/moldura", url: cl_image_path(photo.key, width: 1200, crop: :limit), nome: "recortes[#{photo.key}]", recorte: pet.recortes[photo.key], foto_id: photo.id %>
+            <% end %>
+          </div>
+          <template data-fotos-target="modelo">
+            <%= render "pets/moldura", url: "", nome: "recortes_novos[]", recorte: nil %>
+          </template>
         </div>
       </section>
 

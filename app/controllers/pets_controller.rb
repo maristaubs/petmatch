@@ -80,6 +80,11 @@ class PetsController < ApplicationController
     # fotos novas entram junto com as que já tinha (sem apagar as antigas)
     novas = params[:pet][:photos].to_a.compact_blank
     @pet.photos.attach(novas) if novas.any?
+    # fotos que a pessoa tirou no formulário
+    @pet.photos.where(id: params[:remover_fotos]).each do |foto|
+      @pet.recortes.delete(foto.key)
+      foto.purge_later
+    end
     guardar_recortes(novas.any? ? @pet.photos.order(:id).last(novas.size) : [])
     if @pet.update(pet_params.except(:photos))
       redirect_to meus_pets_path

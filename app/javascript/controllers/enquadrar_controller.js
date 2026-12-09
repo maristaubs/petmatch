@@ -63,7 +63,7 @@ export default class extends Controller {
   }
 
   zoom() {
-    this.mexeu = true
+    this.mexeu = true; this.element.classList.add("mexida")
     if (this.proporcao) this.desenhar()
   }
 
@@ -81,7 +81,7 @@ export default class extends Controller {
     const mover = (e) => {
       this.centroX = inicio.cx - (e.clientX - inicio.x) / this.fotoTarget.offsetWidth
       this.centroY = inicio.cy - (e.clientY - inicio.y) / this.fotoTarget.offsetHeight
-      this.mexeu = true
+      this.mexeu = true; this.element.classList.add("mexida")
       this.desenhar()
     }
     const soltar = () => {

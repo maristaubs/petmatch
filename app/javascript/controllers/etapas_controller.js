@@ -10,7 +10,7 @@ export default class extends Controller {
     // se o Rails voltou com erro, começa na parte que deu erro
     const comErro = this.passoTargets.findIndex((p) => p.querySelector(".is-invalid, .invalid-feedback, .error"))
     this.atualizar()
-    this.mostrar(comErro >= 0 ? comErro : 0)
+    this.mostrar(comErro >= 0 ? comErro : 0, false)
   }
 
   continuar() {
@@ -37,7 +37,7 @@ export default class extends Controller {
     if (this.atual < this.passoTargets.length - 1) this.continuar()
   }
 
-  mostrar(indice) {
+  mostrar(indice, focar = true) {
     this.atual = Math.max(0, Math.min(this.passoTargets.length - 1, indice))
     const ultima = this.atual === this.passoTargets.length - 1
     this.passoTargets.forEach((p, i) => (p.hidden = i !== this.atual))
@@ -52,7 +52,7 @@ export default class extends Controller {
     // as molduras das fotos precisam medir de novo quando a parte aparece
     window.dispatchEvent(new Event("etapa-mostrada"))
     const campo = this.passoTargets[this.atual].querySelector("input[type=text]")
-    if (campo && !campo.value) campo.focus()
+    if (focar && campo && !campo.value) campo.focus()
   }
 
   // a parte está preenchida? se não, o navegador mostra o que falta
@@ -92,8 +92,9 @@ export default class extends Controller {
     this.previaPillsTarget.innerHTML = pills.map((p) => `<span class="pill">${p}</span>`).join("")
 
     // foto da capa: a primeira moldura (foto nova escolhida agora, ou a que já estava salva)
-    const capa = this.element.querySelector(".moldura img")
-    if (capa?.src.startsWith("blob:")) {
+    const capa = this.element.querySelector(".molduras .moldura:not([hidden]) img")
+    if (!capa) this.previaFotoTarget.innerHTML = ""
+    if (capa?.src) {
       let img = this.previaFotoTarget.querySelector("img")
       if (!img) { img = document.createElement("img"); this.previaFotoTarget.appendChild(img) }
       if (img.dataset.de !== capa.src) { img.src = capa.src; img.dataset.de = capa.src }
