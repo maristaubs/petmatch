@@ -1,0 +1,47 @@
+<%= render "shared/topo", titulo: "Meus <strong>pets</strong>".html_safe %>
+
+<div class="container">
+  <% if @pets.empty? %>
+    <p class="mb-4">Você ainda não cadastrou nenhum pet.</p>
+    <%= render "shared/botao", texto: "Cadastrar pet", caminho: new_pet_path %>
+  <% else %>
+    <div class="meus-pets">
+      <% @pets.each do |pet| %>
+        <% esperando = pet.matches.where(status: "pendente").count %>
+        <div class="meu-pet <%= "pausado" if pet.status == "pausado" %>">
+          <%= link_to pet_path(pet), class: "meu-pet-foto" do %>
+            <%= render "shared/foto_pet", pet: pet, largura: 600, altura: 440 %>
+          <% end %>
+          <div class="meu-pet-corpo">
+            <div class="meu-pet-topo">
+              <h2><%= pet.nome %></h2>
+              <% if pet.status == "pausado" %>
+                <span class="situacao situacao-pausado">Pausado</span>
+              <% else %>
+                <span class="situacao situacao-disponivel">Disponível</span>
+              <% end %>
+            </div>
+            <p class="texto-apoio">
+              <% if pet.status == "pausado" %>
+                Não aparece na lista de pets.
+              <% elsif esperando > 0 %>
+                <%= link_to "#{esperando} #{esperando == 1 ? "pedido esperando" : "pedidos esperando"} resposta", pedidos_recebidos_path %>
+              <% else %>
+                Nenhum pedido esperando resposta.
+              <% end %>
+            </p>
+            <div class="meu-pet-acoes">
+              <%= link_to "Editar", edit_pet_path(pet) %>
+              <%# pausar tira o pet da lista por um tempo (ficou doente, está em tratamento...) %>
+              <% if pet.status == "pausado" %>
+                <%= button_to "Voltar para a lista", pet_path(pet), method: :patch, params: { pet: { status: "disponível" } } %>
+              <% else %>
+                <%= button_to "Pausar", pet_path(pet), method: :patch, params: { pet: { status: "pausado" } } %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

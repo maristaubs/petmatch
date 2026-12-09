@@ -2,8 +2,9 @@ class AdoptionsController < ApplicationController
   # as preferências do pedido novo são tela cheia, uma pergunta por vez
   layout "perguntas", only: [:new, :create]
 
+  # "O que eu procuro" não existe mais: a casa fica nas configurações
   def index
-    @adoptions = current_user.adoptions
+    redirect_to configuracoes_path(anchor: "casa")
   end
 
   def new
@@ -40,7 +41,7 @@ class AdoptionsController < ApplicationController
       if params[:voltar_para_pets]
         redirect_to pets_path(adoption_id: @adoption.id)
       else
-        redirect_to adoptions_path
+        redirect_to configuracoes_path(anchor: "casa")
       end
     else
       render :edit, status: :unprocessable_entity

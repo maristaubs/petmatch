@@ -63,10 +63,27 @@ class PetsController < ApplicationController
     end
   end
 
+  def meus
+    @pets = current_user.pets.order(created_at: :desc)
+  end
+
+  def edit
+    @pet = current_user.pets.find(params[:id])
+  end
+
+  def update
+    @pet = current_user.pets.find(params[:id])
+    if @pet.update(pet_params)
+      redirect_to meus_pets_path
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def pet_params
-    params.require(:pet).permit(:nome, :especie, :porte, :idade, :sexo, :personalidade,
+    params.require(:pet).permit(:status, :nome, :especie, :porte, :idade, :sexo, :personalidade,
                                 :vacinado, :castrado, :vermifugado,
                                 :convive_com_criancas, :convive_com_cachorros, :convive_com_gatos, :se_adapta_a_ape, photos: [])
   end

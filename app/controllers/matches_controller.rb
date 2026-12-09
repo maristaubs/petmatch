@@ -4,13 +4,12 @@ class MatchesController < ApplicationController
 
   def index
     # pedidos que eu fiz para adotar
-    @meus_pedidos = current_user.matches
+    @meus_pedidos = current_user.matches.order(created_at: :desc)
+  end
+
+  def recebidos
     # pedidos que chegaram para os meus pets
-    @pedidos_recebidos = Match.joins(:pet).where(pets: { user_id: current_user.id })
-    # cada parte só aparece para quem faz sentido:
-    # quem cadastrou pet vê os pedidos recebidos; quem quer adotar (ou ainda não fez nada) vê os que fez
-    @tenho_pets = Pet.where(user: current_user).exists?
-    @quero_adotar = current_user.adoptions.any? || @meus_pedidos.any? || !@tenho_pets
+    @pedidos_recebidos = Match.joins(:pet).where(pets: { user_id: current_user.id }).order(created_at: :desc)
   end
 
   def show

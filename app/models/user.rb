@@ -12,6 +12,8 @@ class User < ApplicationRecord
   has_many :pets, dependent: :destroy
   has_many :notifications, dependent: :destroy
   has_many :favorites, dependent: :destroy
+  # foto de perfil (para ONG, o logo)
+  has_one_attached :photo
 
   DIAS_DA_SEMANA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"]
 
@@ -37,6 +39,16 @@ class User < ApplicationRecord
       end
     end
     horarios
+  end
+
+  # "Sábado e domingo, das 10h às 16h"
+  def horarios_resumo
+    return nil if dias_visita.empty?
+
+    # na ordem da semana: "sábado e domingo" vira "domingo e sábado"
+    dias = DIAS_DA_SEMANA & dias_visita
+    dias = dias.size > 1 ? "#{dias[0..-2].join(", ")} e #{dias.last}" : dias.first
+    "#{dias.capitalize}, das #{visita_das}h às #{visita_ate}h"
   end
 
   # nome que aparece para os outros: o da ONG, se tiver, ou o da pessoa

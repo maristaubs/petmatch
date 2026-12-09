@@ -35,7 +35,7 @@
       </ul>
 
       <div class="quem-cuida">
-        <i><%= @pet.user.nome_publico.first %></i>
+        <%= render "shared/avatar", user: @pet.user, tamanho: 40 %>
         <div>
           <span class="texto-apoio">Quem cuida</span>
           <b><%= @pet.user.nome_publico %></b>
@@ -46,7 +46,7 @@
         <% if !user_signed_in? %>
           <%= render "shared/botao", texto: "Entre para adotar", caminho: new_user_session_path %>
         <% elsif @pet.user == current_user %>
-          <%= render "shared/botao", texto: "Ver os pedidos", caminho: matches_path %>
+          <%= render "shared/botao", texto: "Ver os pedidos", caminho: pedidos_recebidos_path %>
         <% elsif current_user.adoptions.empty? %>
           <%= render "shared/botao", texto: "Quero adotar", caminho: new_adoption_path %>
         <% else %>

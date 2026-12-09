@@ -1,35 +1,18 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<%= render "shared/topo", titulo: "E-mail e <strong>senha</strong>".html_safe %>
 
-<%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= f.error_notification %>
-
-  <div class="form-inputs">
-    <%= f.input :email, label: "E-mail", required: true, autofocus: true %>
-
-    <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-      <p>Currently waiting confirmation for: <%= resource.unconfirmed_email %></p>
+<div class="container">
+  <div class="cartao-form">
+    <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+      <%= f.error_notification %>
+      <%= f.input :email, label: "E-mail", required: true %>
+      <%= f.input :password, label: "Senha nova", hint: "Deixe em branco para manter a mesma.",
+                             required: false, input_html: { autocomplete: "new-password" } %>
+      <%= f.input :password_confirmation, label: "Repita a senha nova",
+                                          required: false, input_html: { autocomplete: "new-password" } %>
+      <%= f.input :current_password, label: "Senha atual", hint: "Para confirmar que é você.",
+                                     required: true, input_html: { autocomplete: "current-password" } %>
+      <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
     <% end %>
-
-    <%= f.input :password,
-                hint: "leave it blank if you don't want to change it",
-                required: false,
-                input_html: { autocomplete: "new-password" } %>
-    <%= f.input :password_confirmation,
-                required: false,
-                input_html: { autocomplete: "new-password" } %>
-    <%= f.input :current_password,
-                hint: "we need your current password to confirm your changes",
-                required: true,
-                input_html: { autocomplete: "current-password" } %>
+    <p class="mt-4 mb-0"><%= link_to "Voltar para configurações", configuracoes_path %></p>
   </div>
-
-  <div class="form-actions">
-    <%= f.button :submit, "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</div>

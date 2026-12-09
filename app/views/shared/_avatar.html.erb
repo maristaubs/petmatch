@@ -1,0 +1,6 @@
+<%# foto de perfil de quem cuida ou de quem adota; sem foto, a inicial no círculo. tamanho em px, para o Cloudinary %>
+<% if user.photo.attached? %>
+  <i class="avatar-foto"><%= cl_image_tag user.photo.key, width: tamanho * 2, height: tamanho * 2, crop: :fill, gravity: :face, alt: user.nome_publico %></i>
+<% else %>
+  <i><%= user.nome_publico.first.upcase %></i>
+<% end %>

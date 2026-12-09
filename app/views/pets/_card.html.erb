@@ -28,7 +28,7 @@
       <% end %>
     </div>
     <div class="cp-rodape">
-      <span class="cp-ong"><i><%= pet.user.nome_publico.first %></i><span><%= pet.user.nome_publico %></span></span>
+      <span class="cp-ong"><%= render "shared/avatar", user: pet.user, tamanho: 28 %><span><%= pet.user.nome_publico %></span></span>
       <span class="cp-ir"><%= render "icones/seta" %></span>
     </div>
   </div>
