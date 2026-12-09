@@ -8,7 +8,6 @@
   <% else %>
     <section class="pergunta" data-perguntas-target="passo">
       <h1>O que te traz <strong>aqui</strong>?</h1>
-      <p class="pergunta-sub">Depois dá para fazer o outro também.</p>
       <div class="opcoes opcoes-bichos">
         <label class="opcao">
           <%= radio_button_tag :quem, "adotar", false, data: { action: "change->perguntas#escolher" } %>
