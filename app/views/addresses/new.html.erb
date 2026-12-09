@@ -5,7 +5,7 @@
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Qual o seu <strong>CEP</strong>?</h1>
     <p class="pergunta-sub">Da casa onde o pet vai morar. Serve para calcular a distância até ele.</p>
-    <%= f.input :cep, label: false, input_html: { class: "campo-grande", placeholder: "00000-000", inputmode: "numeric", autocomplete: "postal-code" } %>
+    <%= f.input :cep, label: false, input_html: { class: "campo-grande", placeholder: "00000-000", inputmode: "numeric", autocomplete: "postal-code", maxlength: 9, pattern: "[0-9]{5}-[0-9]{3}", title: "O CEP tem 8 números", data: { controller: "cep", action: "input->cep#formatar" } } %>
     <%= render "shared/continuar", texto: "Continuar" %>
   </section>
 

@@ -3,10 +3,21 @@
 
 <div class="container">
   <div class="pet-perfil">
-    <div class="pet-fotos">
+    <div class="pet-fotos" data-controller="galeria">
       <% if @pet.photos.attached? %>
-        <% @pet.photos.each do |photo| %>
-          <%= cl_image_tag photo.key, width: 900, height: 700, crop: :fill, gravity: :auto, alt: @pet.nome %>
+        <%# foto grande; clicar numa miniatura troca a foto grande %>
+        <%= cl_image_tag @pet.photos.first.key, width: 900, height: 700, crop: :fill, gravity: :auto, alt: @pet.nome, class: "pet-foto-grande", data: { galeria_target: "grande" } %>
+        <% if @pet.photos.size > 1 %>
+          <div class="pet-miniaturas">
+            <% @pet.photos.each_with_index do |photo, i| %>
+              <button type="button" class="pet-miniatura <%= "ativa" if i == 0 %>" aria-label="Ver foto <%= i + 1 %>"
+                      data-galeria-target="miniatura"
+                      data-galeria-foto-param="<%= cl_image_path photo.key, width: 900, height: 700, crop: :fill, gravity: :auto %>"
+                      data-action="galeria#mostrar">
+                <%= cl_image_tag photo.key, width: 300, height: 300, crop: :fill, gravity: :auto, alt: "" %>
+              </button>
+            <% end %>
+          </div>
         <% end %>
       <% else %>
         <div class="pet-sem-foto" style="grid-column: 1 / -1;">
@@ -52,6 +63,9 @@
         <% elsif current_user.matches.exists?(pet: @pet) %>
           <%# já pediu: leva ao pedido, em vez de pedir de novo %>
           <%= render "shared/botao", texto: "Ver minha solicitação", caminho: match_path(current_user.matches.find_by(pet: @pet)) %>
+        <% elsif current_user.no_limite_de_solicitacoes? %>
+          <%# já tem 3 esperando resposta: explica em vez do botão %>
+          <p class="limite-solicitacoes">Você já tem 3 solicitações de adoção esperando resposta. Quando uma delas for respondida, pode enviar outra. <%= link_to "Ver minhas solicitações", matches_path %></p>
         <% else %>
           <%= render "shared/botao", texto: "Quero adotar", caminho: new_pet_match_path(@pet) %>
         <% end %>

@@ -29,6 +29,9 @@ class MatchesController < ApplicationController
     # para pedir, a pessoa precisa ter respondido as preferências (casa, criança, bichos)
     elsif current_user.adoptions.empty?
       redirect_to new_adoption_path
+    # já tem 3 esperando resposta: volta para o pet, que explica o limite
+    elsif current_user.no_limite_de_solicitacoes?
+      redirect_to pet_path(@pet)
     else
       @match = Match.new(adoption: adoption_escolhida)
     end

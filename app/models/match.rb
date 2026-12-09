@@ -5,5 +5,14 @@ class Match < ApplicationRecord
   belongs_to :pet
   has_many :notifications, dependent: :destroy
 
+  validate :limite_de_solicitacoes, on: :create
   validates :pet, uniqueness: { scope: :adoption, message: "Você já enviou uma solicitação de adoção para este pet." }
+
+  private
+
+  def limite_de_solicitacoes
+    return unless adoption&.user&.no_limite_de_solicitacoes?
+
+    errors.add(:base, "Você já tem 3 solicitações de adoção esperando resposta. Quando uma delas for respondida, pode enviar outra.")
+  end
 end
