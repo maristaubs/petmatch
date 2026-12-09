@@ -16,6 +16,10 @@
     </p>
 
     <%= simple_form_for [@pet, @match] do |f| %>
+      <%# se o pedido não salvar, a pessoa vê por quê %>
+      <% if @match.errors.any? %>
+        <p class="pedido-erro"><%= @match.errors.full_messages.to_sentence %></p>
+      <% end %>
       <% if current_user.adoptions.count > 1 %>
         <%= f.association :adoption, collection: current_user.adoptions,
                                      label_method: ->(adoption) { adoption.address.completo },
