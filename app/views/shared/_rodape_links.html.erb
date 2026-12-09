@@ -1,15 +1,19 @@
 <%# os links do rodapé: só páginas que existem %>
 <div class="rodape-colunas">
+  <%# logado, a pessoa vê só a coluna do perfil dela %>
+  <% unless user_signed_in? && current_user.cuida_de_pets? %>
   <div>
     <h3>Adotar</h3>
     <ul>
       <li><%= link_to "Ver os pets", pets_path(todos: true) %></li>
       <li><%= link_to "Achar meu pet", user_signed_in? ? new_adoption_path : new_user_registration_path(quem: "adotar") %></li>
-      <% if user_signed_in? && (!current_user.cuida_de_pets? || current_user.adoptions.any?) %>
+      <% if user_signed_in? %>
         <li><%= link_to "Minhas solicitações", matches_path %></li>
       <% end %>
     </ul>
   </div>
+  <% end %>
+  <% unless user_signed_in? && current_user.adota? %>
   <div>
     <h3>Quem cuida de pets</h3>
     <ul>
@@ -23,6 +27,7 @@
       <% end %>
     </ul>
   </div>
+  <% end %>
   <div>
     <h3>Sua conta</h3>
     <ul>

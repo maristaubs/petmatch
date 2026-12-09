@@ -1,4 +1,6 @@
 class FavoritesController < ApplicationController
+  # favoritos são de quem adota
+  before_action :so_quem_adota
   def index
     @favorites = current_user.favorites.includes(:pet).order(created_at: :desc)
     # para mostrar a distância nos cards, como na lista de pets

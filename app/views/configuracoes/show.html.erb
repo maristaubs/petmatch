@@ -6,13 +6,13 @@
     <nav class="conf-abas">
       <a href="#dados">Seus dados</a>
       <a href="#enderecos">Endereços</a>
-      <% if current_user.adoptions.any? %>
+      <% if current_user.adota? && current_user.adoptions.any? %>
         <a href="#casa">Sua casa</a>
       <% end %>
       <% if current_user.cuida_de_pets? %>
         <a href="#horarios">Horários de visita</a>
       <% end %>
-      <% if current_user.organization %>
+      <% if current_user.cuida_de_pets? && current_user.organization %>
         <a href="#ong">ONG</a>
       <% end %>
       <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "conf-sair" %>
@@ -47,7 +47,7 @@
         <%= link_to "Adicionar endereço", new_address_path, class: "conf-acao" %>
       </section>
 
-      <% if @user.adoptions.any? %>
+      <% if @user.adota? && @user.adoptions.any? %>
         <section class="conf-parte" id="casa">
           <h2>Sua casa</h2>
           <p class="texto-apoio">Vai junto quando você pede para adotar.</p>
@@ -78,7 +78,7 @@
         </section>
       <% end %>
 
-      <% if @user.organization %>
+      <% if @user.cuida_de_pets? && @user.organization %>
         <section class="conf-parte" id="ong">
           <h2>ONG</h2>
           <div class="conf-linha">

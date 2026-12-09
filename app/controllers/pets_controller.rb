@@ -40,6 +40,9 @@ class PetsController < ApplicationController
     @adoption = adoption_escolhida if user_signed_in?
   end
 
+  # cadastrar pet é só de quem cuida
+  before_action :so_quem_cuida, only: [:new, :create]
+
   def new
     # o pet fica no endereço de quem cuida: sem endereço, cadastra primeiro
     if current_user.addresses.empty?

@@ -21,9 +21,14 @@ class User < ApplicationRecord
   validates :dias_visita, presence: true, if: -> { visita_das.present? }
   validates :visita_ate, comparison: { greater_than: :visita_das }, if: -> { visita_das.present? }
 
-  # ONG ou pessoa que já cadastrou pet para adoção
+  # cada conta é de um jeito só, escolhido ao criar a conta:
+  # "adotar" (quer adotar) ou "cuidar" (ONG ou pessoa que doa pets)
   def cuida_de_pets?
-    organization.present? || pets.any?
+    perfil == "cuidar"
+  end
+
+  def adota?
+    perfil == "adotar"
   end
 
   # próximos horários livres para visita (14 dias), de hora em hora dentro da janela

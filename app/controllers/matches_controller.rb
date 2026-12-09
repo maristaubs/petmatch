@@ -20,6 +20,9 @@ class MatchesController < ApplicationController
     redirect_to matches_path unless @sou_quem_cuida || @sou_quem_adota
   end
 
+  # pedir para adotar é só de quem adota
+  before_action :so_quem_adota, only: [:new, :create]
+
   def new
     @pet = Pet.find(params[:pet_id])
     # já pediu este pet: mostra o pedido em vez de pedir de novo

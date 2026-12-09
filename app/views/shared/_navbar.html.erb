@@ -3,7 +3,7 @@
     <li><%= link_to "Pets", pets_path %></li>
     <% if user_signed_in? %>
       <%# quem adota acompanha os pedidos que fez; quem cuida, os pets e os pedidos que chegaram %>
-      <% if !current_user.cuida_de_pets? || current_user.adoptions.any? %>
+      <% if current_user.adota? %>
         <li><%= link_to "Minhas solicitações", matches_path %></li>
       <% end %>
       <% if current_user.cuida_de_pets? %>
@@ -27,8 +27,11 @@
           <span class="nb-contador"><%= avisos_novos %></span>
         <% end %>
       <% end %>
-      <%= link_to favorites_path, class: "nb-ic", aria: { label: "Favoritos" } do %>
-        <%= render "icones/coracao" %>
+      <%# favoritos: pets salvos antes de pedir, só para quem adota %>
+      <% if current_user.adota? %>
+        <%= link_to favorites_path, class: "nb-ic", aria: { label: "Favoritos" } do %>
+          <%= render "icones/coracao" %>
+        <% end %>
       <% end %>
       <%# uma ação só, conforme quem é a pessoa %>
       <% if current_user.cuida_de_pets? %>
