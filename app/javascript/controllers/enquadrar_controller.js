@@ -7,11 +7,19 @@ export default class extends Controller {
 
   connect() {
     if (this.fotoTarget.complete && this.fotoTarget.naturalWidth) this.carregou()
+    // dentro de uma parte escondida a moldura não tem tamanho: mede de novo quando ela aparece
+    this.medir = () => { if (this.fotoTarget.naturalWidth && this.janelaTarget.clientWidth) this.carregou() }
+    window.addEventListener("etapa-mostrada", this.medir)
+  }
+
+  disconnect() {
+    window.removeEventListener("etapa-mostrada", this.medir)
   }
 
   carregou() {
     const foto = this.fotoTarget
     const janela = this.janelaTarget
+    if (!janela.clientWidth) return
     // proporção da foto dividida pela da moldura
     this.proporcao = (foto.naturalWidth / foto.naturalHeight) / (janela.clientWidth / janela.clientHeight)
 
