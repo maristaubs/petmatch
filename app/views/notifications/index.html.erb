@@ -1,0 +1,21 @@
+<%= render "shared/topo", titulo: "Avisos" %>
+
+<div class="container">
+  <% if @notifications.empty? %>
+    <p>Nenhum aviso por enquanto. Quando chegar um pedido ou uma resposta, aparece aqui.</p>
+  <% else %>
+    <ul class="avisos">
+      <% @notifications.each do |notification| %>
+        <li>
+          <%# clicar marca como lido e leva para o pedido %>
+          <%= button_to notification_path(notification), method: :patch,
+                        class: notification.lida ? "aviso" : "aviso aviso-novo" do %>
+            <span class="aviso-foto"><%= render "shared/foto_pet", pet: notification.match.pet, largura: 120, altura: 120 %></span>
+            <span class="aviso-texto"><%= notification.texto %></span>
+            <small class="aviso-quando"><%= notification.created_at.strftime("%d/%m, %Hh%M") %></small>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>

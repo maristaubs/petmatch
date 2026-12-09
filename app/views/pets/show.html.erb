@@ -42,15 +42,31 @@
         </div>
       </div>
 
-      <% if !user_signed_in? %>
-        <%= render "shared/botao", texto: "Entre para adotar", caminho: new_user_session_path %>
-      <% elsif @pet.user == current_user %>
-        <%= render "shared/botao", texto: "Ver os pedidos", caminho: matches_path %>
-      <% elsif current_user.adoptions.empty? %>
-        <%= render "shared/botao", texto: "Quero adotar", caminho: new_adoption_path %>
-      <% else %>
-        <%= render "shared/botao", texto: "Quero adotar", caminho: new_pet_match_path(@pet) %>
-      <% end %>
+      <div class="pet-acoes">
+        <% if !user_signed_in? %>
+          <%= render "shared/botao", texto: "Entre para adotar", caminho: new_user_session_path %>
+        <% elsif @pet.user == current_user %>
+          <%= render "shared/botao", texto: "Ver os pedidos", caminho: matches_path %>
+        <% elsif current_user.adoptions.empty? %>
+          <%= render "shared/botao", texto: "Quero adotar", caminho: new_adoption_path %>
+        <% else %>
+          <%= render "shared/botao", texto: "Quero adotar", caminho: new_pet_match_path(@pet) %>
+        <% end %>
+
+        <%# coração: salva o pet nos favoritos (ou tira, se já estiver lá) %>
+        <% if user_signed_in? && @pet.user != current_user %>
+          <% favorito = current_user.favorites.find_by(pet: @pet) %>
+          <% if favorito %>
+            <%= button_to favorite_path(favorito), method: :delete, class: "favoritar favoritado", aria: { label: "Tirar dos favoritos" } do %>
+              <%= render "icones/coracao" %>
+            <% end %>
+          <% else %>
+            <%= button_to pet_favorites_path(@pet), class: "favoritar", aria: { label: "Salvar nos favoritos" } do %>
+              <%= render "icones/coracao" %>
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>

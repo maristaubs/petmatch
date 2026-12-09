@@ -17,40 +17,7 @@
 
   <div class="cps">
     <% @pets.each do |pet| %>
-      <%= link_to pet_path(pet), class: "cp" do %>
-        <div class="cp-foto">
-          <%= render "shared/foto_pet", pet: pet, largura: 600, altura: 500 %>
-        </div>
-        <div class="cp-corpo">
-          <div class="cp-topo">
-            <h2><%= pet.nome %></h2>
-            <span><%= pet.sexo.capitalize %></span>
-          </div>
-          <p class="cp-linha"><%= render "icones/pata" %><%= [pet.especie.capitalize, pet.idade].compact_blank.join(" · ") %></p>
-          <p class="cp-linha">
-            <%= render "icones/local" %>
-            <%= pet.endereco&.cidade %>
-            <% if @adoption && pet.endereco&.geocoded? && @adoption.address.geocoded? %>
-              · <%= @adoption.address.distance_to(pet.endereco).round(1) %> km
-            <% end %>
-          </p>
-          <div class="pills">
-            <% if pet.especie == "cachorro" && pet.porte.present? %>
-              <span class="pill">Porte <%= pet.porte %></span>
-            <% end %>
-            <% if pet.castrado %>
-              <span class="pill"><%= pet.sexo == "fêmea" ? "Castrada" : "Castrado" %></span>
-            <% end %>
-            <% if pet.vacinado %>
-              <span class="pill"><%= pet.sexo == "fêmea" ? "Vacinada" : "Vacinado" %></span>
-            <% end %>
-          </div>
-          <div class="cp-rodape">
-            <span class="cp-ong"><i><%= pet.user.nome_publico.first %></i><span><%= pet.user.nome_publico %></span></span>
-            <span class="cp-ir"><%= render "icones/seta" %></span>
-          </div>
-        </div>
-      <% end %>
+      <%= render "pets/card", pet: pet, adoption: @adoption %>
     <% end %>
   </div>
 

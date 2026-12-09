@@ -51,6 +51,22 @@
   &:hover { color: $lingua; }
 }
 
+// sininho com o número de avisos novos
+.nb-sino { position: relative; }
+.nb-contador {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: $preto;
+  color: $amarelo;
+  font: 700 11px/19px $body-font;
+  text-align: center;
+}
+
 .pilula-nav {
   background: $preto;
   color: $amarelo;
@@ -90,11 +106,13 @@
   box-shadow: 0 18px 40px rgba($preto, .14);
   .dropdown-item { border-radius: 10px; padding: 10px 14px; font-weight: 500; }
   .dropdown-item:hover { background: $creme; }
+  .so-celular, .so-pequeno { display: none; }
 }
 
 // celular: os links vão para dentro do menu redondo
 // sem espaço para os links: some com eles e o logo vai para a esquerda
 @media (max-width: 900px) {
+  .nb .dropdown-menu .so-celular { display: block; }
   .nb { grid-template-columns: auto 1fr; }
   .nb-links { display: none; }
   .nb-logo { justify-self: start; }
@@ -106,4 +124,5 @@
   .nb-logo { justify-self: start; }
   .logo { font-size: 21px; }
   .pilula-nav { display: none; }
+  .nb .dropdown-menu .so-pequeno { display: block; }
 }

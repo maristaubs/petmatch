@@ -2,6 +2,7 @@ class Pet < ApplicationRecord
   # user = quem cuida do pet (ONG ou pessoa)
   belongs_to :user
   has_many :matches, dependent: :destroy
+  has_many :favorites, dependent: :destroy
   has_many_attached :photos
 
   validates :nome, :especie, presence: true

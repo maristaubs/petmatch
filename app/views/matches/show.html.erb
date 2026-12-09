@@ -42,11 +42,19 @@
 
     <% elsif @match.status == "aceito" %>
       <% if @match.data_visita %>
-        <p class="cp-linha mb-3"><%= render "icones/visita" %>Visita marcada para <%= @match.data_visita.strftime("%d/%m às %H:%M") %>.</p>
+        <p class="cp-linha mb-3"><%= render "icones/visita" %>Visita marcada para <%= @match.data_visita.strftime("%d/%m às %Hh") %>.</p>
       <% end %>
       <% if @sou_quem_adota %>
         <%= simple_form_for @match do |f| %>
-          <%= f.input :data_visita, as: :datetime, html5: true, label: "Quando você quer visitar?" %>
+          <% horarios = @match.pet.user.horarios_livres %>
+          <% if horarios.any? %>
+            <%# só os dias e horários em que quem cuida recebe visita %>
+            <%= f.input :data_visita, label: "Quando você quer visitar?", collection: horarios,
+                        label_method: ->(h) { "#{User::DIAS_DA_SEMANA[h.wday].capitalize}, #{h.strftime("%d/%m às %Hh")}" },
+                        value_method: ->(h) { h }, include_blank: "Escolha um horário" %>
+          <% else %>
+            <%= f.input :data_visita, as: :datetime, html5: true, label: "Quando você quer visitar?" %>
+          <% end %>
           <%= f.button :submit, "Marcar visita", class: "btn btn-primary" %>
         <% end %>
       <% else %>

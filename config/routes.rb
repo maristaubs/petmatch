@@ -6,7 +6,15 @@ Rails.application.routes.draw do
   resources :pets, only: [:index, :show, :new, :create] do
     # "quero adotar": cria o match com status pendente
     resources :matches, only: [:new, :create]
+    # coração: salva o pet para ver depois
+    resources :favorites, only: [:create]
   end
+  resources :favorites, only: [:index, :destroy]
+  # sininho: avisos de pedido recebido, aceito, recusado e visita marcada
+  resources :notifications, only: [:index, :update]
+  # dias e horários em que quem cuida recebe visita
+  get "horarios", to: "horarios#edit", as: :horarios
+  patch "horarios", to: "horarios#update"
   resources :matches, only: [:index, :show, :update]
   resources :adoptions, only: [:index, :new, :create, :edit, :update]
   resources :addresses, only: [:new, :create]
