@@ -39,6 +39,8 @@ class MatchesController < ApplicationController
     @match.adoption = current_user.adoptions.find_by(id: params[:match][:adoption_id])
     @match.status = "pendente"
     if @match.save
+      # avisa quem cuida do pet
+      avisar(@pet.user, "#{current_user.nome} quer adotar #{@pet.artigo} #{@pet.nome}.")
       redirect_to match_path(@match)
     else
       render :new, status: :unprocessable_entity
@@ -47,13 +49,29 @@ class MatchesController < ApplicationController
 
   def update
     @match = Match.find(params[:id])
-    if @match.pet.user == current_user
-      # quem cuida aceita ou recusa
+    pet = @match.pet
+    if pet.user == current_user
+      # quem cuida aceita ou recusa, e quem pediu fica sabendo
       @match.update(status: params[:match][:status])
+      if @match.status == "aceito"
+        avisar(@match.adoption.user, "#{pet.user.nome_publico} aceitou seu pedido para #{pet.artigo} #{pet.nome}. Escolha o dia da visita.")
+      else
+        avisar(@match.adoption.user, "#{pet.user.nome_publico} não aceitou seu pedido para #{pet.artigo} #{pet.nome} desta vez.")
+      end
     elsif @match.adoption.user == current_user
-      # quem quer adotar escolhe o dia da visita
+      # quem quer adotar escolhe o dia da visita, e quem cuida fica sabendo
       @match.update(data_visita: params[:match][:data_visita])
+      avisar(pet.user, "#{current_user.nome} marcou a visita para #{pet.artigo} #{pet.nome}: #{@match.data_visita.strftime("%d/%m às %Hh")}.")
     end
     redirect_to match_path(@match)
+  end
+
+  private
+
+  def avisar(user, texto)
+    notification = Notification.new(texto: texto)
+    notification.user = user
+    notification.match = @match
+    notification.save
   end
 end

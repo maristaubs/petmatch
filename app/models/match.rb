@@ -3,6 +3,7 @@ class Match < ApplicationRecord
   # status: "pendente" (esperando quem cuida), "aceito" ou "recusado"
   belongs_to :adoption
   belongs_to :pet
+  has_many :notifications, dependent: :destroy
 
   validates :pet, uniqueness: { scope: :adoption, message: "já recebeu um pedido seu" }
 end

@@ -1,0 +1,114 @@
+// lista do sininho: cada aviso é um botão que abre o pedido
+.avisos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 48px;
+  max-width: 720px;
+  display: grid;
+  gap: 10px;
+  form { margin: 0; }
+}
+
+.aviso {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px 12px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: rgba($preto, .6);
+  text-align: left;
+  font: 400 15px/1.4 $body-font;
+  cursor: pointer;
+  &:hover { background: $creme; }
+}
+
+// ainda não aberto: fundo branco e texto forte
+.aviso-novo {
+  background: $branco;
+  color: $preto;
+  font-weight: 600;
+}
+
+.aviso-foto {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: $creme;
+  img { width: 100%; height: 100%; object-fit: cover; }
+  .ico { width: 30px; height: 30px; }
+}
+
+.aviso-quando { font-size: 12.5px; color: rgba($preto, .5); white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .aviso { grid-template-columns: 48px 1fr; }
+  .aviso-foto { width: 48px; height: 48px; }
+  .aviso-quando { grid-column: 2; }
+}
+
+// coração ao lado do "Quero adotar" na página do pet
+.pet-acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  form { margin: 0; }
+}
+
+.favoritar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid $preto;
+  background: transparent;
+  color: $preto;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  .ico { width: 26px; height: 26px; }
+  &:hover { background: $creme; }
+}
+
+// já salvo: coração preenchido na cor da língua do logo
+.favoritado {
+  border-color: $lingua;
+  color: $lingua;
+  .ico path { fill: $lingua; }
+}
+
+// horários de visita (provisório, até a Mari desenhar a pergunta)
+.dias-visita {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto 20px;
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 99px;
+    background: $branco;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  label:has(input:checked) { background: $preto; color: $amarelo; }
+  input { accent-color: $preto; }
+}
+
+.horas-visita {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  font-weight: 600;
+  select { margin-left: 6px; padding: 8px 12px; border-radius: 12px; border: 0; font-weight: 600; }
+}

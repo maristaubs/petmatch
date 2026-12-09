@@ -44,6 +44,9 @@ class PetsController < ApplicationController
     # o pet fica no endereço de quem cuida: sem endereço, cadastra primeiro
     if current_user.addresses.empty?
       redirect_to new_address_path(para: "pet")
+    # e precisa dizer quando recebe visita
+    elsif current_user.dias_visita.empty?
+      redirect_to horarios_path(para: "pet")
     else
       @pet = Pet.new
     end

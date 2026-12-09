@@ -1,0 +1,15 @@
+<%= render "shared/topo", titulo: "Meus <strong>favoritos</strong>".html_safe,
+           texto: "Os pets que você salvou para ver com calma antes de pedir." %>
+
+<div class="container">
+  <% if @favorites.empty? %>
+    <p>Você ainda não salvou nenhum pet. Na página de um pet, toque no coração para guardar aqui.</p>
+    <%= render "shared/botao", texto: "Ver os pets", caminho: pets_path %>
+  <% else %>
+    <div class="cps">
+      <% @favorites.each do |favorite| %>
+        <%= render "pets/card", pet: favorite.pet, adoption: @adoption %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

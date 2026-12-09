@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_190019) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_141725) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -72,6 +72,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_190019) do
     t.index ["user_id"], name: "index_adoptions_on_user_id"
   end
 
+  create_table "favorites", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "pet_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["pet_id"], name: "index_favorites_on_pet_id"
+    t.index ["user_id"], name: "index_favorites_on_user_id"
+  end
+
   create_table "matches", force: :cascade do |t|
     t.bigint "pet_id", null: false
     t.string "status"
@@ -82,6 +91,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_190019) do
     t.text "recado"
     t.index ["adoption_id"], name: "index_matches_on_adoption_id"
     t.index ["pet_id"], name: "index_matches_on_pet_id"
+  end
+
+  create_table "notifications", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "match_id", null: false
+    t.string "texto"
+    t.boolean "lida", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["match_id"], name: "index_notifications_on_match_id"
+    t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
   create_table "organizations", force: :cascade do |t|
@@ -123,6 +143,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_190019) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "nome"
+    t.string "dias_visita", default: [], null: false, array: true
+    t.integer "visita_das"
+    t.integer "visita_ate"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -132,8 +155,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_190019) do
   add_foreign_key "addresses", "users"
   add_foreign_key "adoptions", "addresses"
   add_foreign_key "adoptions", "users"
+  add_foreign_key "favorites", "pets"
+  add_foreign_key "favorites", "users"
   add_foreign_key "matches", "adoptions"
   add_foreign_key "matches", "pets"
+  add_foreign_key "notifications", "matches"
+  add_foreign_key "notifications", "users"
   add_foreign_key "organizations", "users"
   add_foreign_key "pets", "users"
 end

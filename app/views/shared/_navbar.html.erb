@@ -3,7 +3,6 @@
     <li><%= link_to "Pets", pets_path %></li>
     <% if user_signed_in? %>
       <li><%= link_to "Meus pedidos", matches_path %></li>
-      <li><%= link_to "Cadastrar pet", new_pet_path %></li>
     <% else %>
       <li><%= link_to "Entrar", new_user_session_path %></li>
     <% end %>
@@ -15,9 +14,18 @@
 
   <div class="nb-dir">
     <% if user_signed_in? %>
-      <%= link_to matches_path, class: "nb-ic", aria: { label: "Meus pedidos" } do %>
+      <%# sininho: o número é quantos avisos ainda não foram abertos %>
+      <% avisos_novos = current_user.notifications.where(lida: false).count %>
+      <%= link_to notifications_path, class: "nb-ic nb-sino", aria: { label: "Avisos" } do %>
+        <%= render "icones/sino" %>
+        <% if avisos_novos > 0 %>
+          <span class="nb-contador"><%= avisos_novos %></span>
+        <% end %>
+      <% end %>
+      <%= link_to favorites_path, class: "nb-ic", aria: { label: "Favoritos" } do %>
         <%= render "icones/coracao" %>
       <% end %>
+      <%# uma ação só, conforme quem é a pessoa %>
       <% if current_user.cuida_de_pets? %>
         <%= link_to "Cadastrar pet", new_pet_path, class: "pilula-nav" %>
       <% else %>
@@ -30,18 +38,23 @@
     <div class="dropdown">
       <button class="redondo" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
       <ul class="dropdown-menu dropdown-menu-end">
-        <li><%= link_to "Pets", pets_path, class: "dropdown-item" %></li>
+        <%# abaixo de 900px os links da esquerda somem e entram aqui; abaixo de 520px a pílula também %>
+        <li class="so-celular"><%= link_to "Pets", pets_path, class: "dropdown-item" %></li>
         <% if user_signed_in? %>
-          <li><%= link_to "Meus pedidos", matches_path, class: "dropdown-item" %></li>
+          <li class="so-celular"><%= link_to "Meus pedidos", matches_path, class: "dropdown-item" %></li>
+          <li class="so-celular"><hr class="dropdown-divider"></li>
+          <% if current_user.cuida_de_pets? %>
+            <li class="so-pequeno"><%= link_to "Cadastrar pet", new_pet_path, class: "dropdown-item" %></li>
+            <li><%= link_to "Horários de visita", horarios_path, class: "dropdown-item" %></li>
+          <% end %>
           <li><%= link_to "O que eu procuro", adoptions_path, class: "dropdown-item" %></li>
-          <li><%= link_to "Cadastrar pet", new_pet_path, class: "dropdown-item" %></li>
           <% unless current_user.organization %>
             <li><%= link_to "Sou uma ONG", new_organization_path, class: "dropdown-item" %></li>
           <% end %>
           <li><hr class="dropdown-divider"></li>
           <li><%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "dropdown-item" %></li>
         <% else %>
-          <li><%= link_to "Entrar", new_user_session_path, class: "dropdown-item" %></li>
+          <li class="so-celular"><%= link_to "Entrar", new_user_session_path, class: "dropdown-item" %></li>
           <li><%= link_to "Criar conta", new_user_registration_path, class: "dropdown-item" %></li>
         <% end %>
       </ul>

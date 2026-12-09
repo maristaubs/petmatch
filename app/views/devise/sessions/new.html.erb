@@ -2,9 +2,15 @@
 
 <div class="container">
   <div class="cartao-form">
+    <%# o erro de login aparece aqui, em cima dos campos, e não no aviso flutuante %>
+    <% erro = flash[:alert] %>
+    <% flash[:alert] = nil %>
+    <% if erro %>
+      <p class="erro-login"><%= erro %></p>
+    <% end %>
     <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
       <%= f.input :email,
-                  label: "Email",
+                  label: "E-mail",
                   required: false,
                   autofocus: true,
                   input_html: { autocomplete: "email" } %>
@@ -12,7 +18,7 @@
                   label: "Senha",
                   required: false,
                   input_html: { autocomplete: "current-password" } %>
-      <%= f.input :remember_me, label: "Lembrar de mim", as: :boolean if devise_mapping.rememberable? %>
+      <%= f.input :remember_me, label: "Manter conectado", as: :boolean if devise_mapping.rememberable? %>
       <%= f.button :submit, "Entrar", class: "btn btn-primary" %>
     <% end %>
 

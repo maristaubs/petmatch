@@ -1,0 +1,22 @@
+<%# layout provisório: a Mari ainda vai desenhar esta pergunta %>
+<%= simple_form_for(@user, url: horarios_path(para: params[:para]), method: :patch,
+                    html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
+  <%= render "shared/topo_perguntas" %>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Quando dá para <strong>visitar</strong>?</h1>
+    <p class="pergunta-sub">Quem quiser adotar escolhe um horário dentro destes dias.</p>
+    <div class="dias-visita">
+      <%= f.collection_check_boxes :dias_visita, User::DIAS_DA_SEMANA, :itself, :capitalize, include_hidden: false do |dia| %>
+        <%= dia.label { dia.check_box + dia.text } %>
+      <% end %>
+    </div>
+    <%= f.error :dias_visita, class: "text-danger" %>
+    <div class="horas-visita">
+      <label>Das <%= f.select :visita_das, (6..22).map { |h| ["#{h}h", h] }, selected: @user.visita_das || 10 %></label>
+      <label>até <%= f.select :visita_ate, (7..23).map { |h| ["#{h}h", h] }, selected: @user.visita_ate || 16 %></label>
+    </div>
+    <%= f.error :visita_ate, class: "text-danger" %>
+    <%= render "shared/continuar", texto: "Salvar" %>
+  </section>
+<% end %>
