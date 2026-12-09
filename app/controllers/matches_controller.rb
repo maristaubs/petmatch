@@ -57,9 +57,9 @@ class MatchesController < ApplicationController
       # quem cuida aceita ou recusa, e quem pediu fica sabendo
       @match.update(status: params[:match][:status])
       if @match.status == "aceito"
-        avisar(@match.adoption.user, "#{pet.user.nome_publico} aceitou seu pedido para #{pet.artigo} #{pet.nome}. Escolha o dia da visita.")
+        avisar(@match.adoption.user, "#{pet.user.nome_publico} aceitou sua solicitação de adoção d#{pet.artigo} #{pet.nome}. Escolha o dia da visita.")
       else
-        avisar(@match.adoption.user, "#{pet.user.nome_publico} não aceitou seu pedido para #{pet.artigo} #{pet.nome} desta vez.")
+        avisar(@match.adoption.user, "#{pet.user.nome_publico} não aceitou sua solicitação de adoção d#{pet.artigo} #{pet.nome} desta vez.")
       end
     elsif @match.adoption.user == current_user
       # quem quer adotar escolhe o dia da visita, e quem cuida fica sabendo

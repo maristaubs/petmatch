@@ -1,9 +1,9 @@
-<%= render "shared/topo", titulo: "Pedidos <strong>recebidos</strong>".html_safe %>
+<%= render "shared/topo", titulo: "Adoções em <strong>andamento</strong>".html_safe %>
 
 <div class="container">
   <div class="secao">
     <% if @pedidos_recebidos.empty? %>
-      <p class="texto-apoio">Nenhum pedido por enquanto. Quando alguém quiser adotar um dos seus pets, aparece aqui.</p>
+      <p class="texto-apoio">Nenhuma adoção em andamento. Quando alguém quiser adotar um dos seus pets, aparece aqui.</p>
     <% end %>
     <div class="cms">
       <% @pedidos_recebidos.each do |match| %>

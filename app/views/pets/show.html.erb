@@ -46,12 +46,12 @@
         <% if !user_signed_in? %>
           <%= render "shared/botao", texto: "Entre para adotar", caminho: new_user_session_path %>
         <% elsif @pet.user == current_user %>
-          <%= render "shared/botao", texto: "Ver os pedidos", caminho: pedidos_recebidos_path %>
+          <%= render "shared/botao", texto: "Ver adoções em andamento", caminho: pedidos_recebidos_path %>
         <% elsif current_user.adoptions.empty? %>
           <%= render "shared/botao", texto: "Quero adotar", caminho: new_adoption_path %>
         <% elsif current_user.matches.exists?(pet: @pet) %>
           <%# já pediu: leva ao pedido, em vez de pedir de novo %>
-          <%= render "shared/botao", texto: "Ver meu pedido", caminho: match_path(current_user.matches.find_by(pet: @pet)) %>
+          <%= render "shared/botao", texto: "Ver minha solicitação", caminho: match_path(current_user.matches.find_by(pet: @pet)) %>
         <% else %>
           <%= render "shared/botao", texto: "Quero adotar", caminho: new_pet_match_path(@pet) %>
         <% end %>

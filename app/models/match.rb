@@ -5,5 +5,5 @@ class Match < ApplicationRecord
   belongs_to :pet
   has_many :notifications, dependent: :destroy
 
-  validates :pet, uniqueness: { scope: :adoption, message: "já recebeu um pedido seu" }
+  validates :pet, uniqueness: { scope: :adoption, message: "Você já enviou uma solicitação de adoção para este pet." }
 end

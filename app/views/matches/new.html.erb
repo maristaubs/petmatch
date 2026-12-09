@@ -12,13 +12,13 @@
     <div class="pedido-foto"><%= render "shared/foto_pet", pet: @pet, largura: 400, altura: 400 %></div>
     <h1>Quer adotar <%= @pet.artigo %> <strong><%= @pet.nome %></strong>?</h1>
     <p class="pergunta-sub">
-      <%= @pet.user.nome_publico %> vai receber seu pedido com as respostas que você deu: casa, criança e bichos.
+      <%= @pet.user.nome_publico %> vai receber sua solicitação de adoção com as respostas que você deu: casa, criança e bichos.
     </p>
 
     <%= simple_form_for [@pet, @match] do |f| %>
       <%# se o pedido não salvar, a pessoa vê por quê %>
       <% if @match.errors.any? %>
-        <p class="pedido-erro"><%= @match.errors.full_messages.to_sentence %></p>
+        <p class="pedido-erro"><%= @match.errors.map(&:message).to_sentence %></p>
       <% end %>
       <% if current_user.adoptions.count > 1 %>
         <%= f.association :adoption, collection: current_user.adoptions,
@@ -36,7 +36,7 @@
 
       <div>
         <button type="submit" class="botao">
-          <span class="botao-txt">Enviar pedido</span>
+          <span class="botao-txt">Enviar solicitação</span>
           <span class="botao-bola">
             <span class="botao-seta s1"><%= render "icones/seta" %></span>
             <span class="botao-seta s2"><%= render "icones/seta" %></span>
