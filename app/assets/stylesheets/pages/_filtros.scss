@@ -178,3 +178,7 @@ a.menu-endereco-item:hover, .menu-endereco-novo:hover { background: #F6F2E8; }
   .barra-filtros-total { margin-left: auto; }
   .botao-endereco-txt { font-size: 13px; }
 }
+
+// opção que não vale para esta pessoa (ex.: porte grande em apartamento): aparece apagada
+.painel-chip input:disabled + span { color: #A8A296; border-style: dashed; background: transparent; cursor: not-allowed; }
+.painel-nota { font-size: 13px; color: #5F5A52; margin: 8px 0 0; }
