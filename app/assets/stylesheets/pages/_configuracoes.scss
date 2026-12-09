@@ -102,3 +102,9 @@
   form { margin: 0; }
   a, button { color: $preto; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; }
 }
+
+.conf-apagar {
+  margin-top: 8px;
+  button { background: none; border: 0; padding: 0; color: rgba($preto, .45); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+  button:hover { color: $recusado; }
+}
