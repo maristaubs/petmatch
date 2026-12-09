@@ -1,0 +1,110 @@
+// página de configurações: atalhos à esquerda, as partes à direita
+.conf {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 640px);
+  gap: 48px;
+  margin-bottom: 64px;
+}
+
+.conf-abas {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  a {
+    color: $preto;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 12px;
+    &:hover { background: $creme; }
+  }
+  .conf-sair { margin-top: 12px; color: rgba($preto, .55); }
+}
+
+.conf-parte {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1.5px dotted #CFC6B5;
+  scroll-margin-top: 24px;
+  h2 { font-size: 1.6rem; margin-bottom: 16px; }
+  &:last-child { border-bottom: 0; }
+}
+
+// uma linha de informação com a ação à direita
+.conf-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 14px 0;
+  margin: 0;
+  span { display: flex; flex-direction: column; gap: 2px; }
+  b { font-weight: 600; }
+  a { color: $preto; font-weight: 600; white-space: nowrap; text-underline-offset: 3px; }
+}
+
+.conf-acao { display: inline-block; margin-top: 8px; color: $preto; font-weight: 600; text-underline-offset: 3px; }
+
+.conf-foto {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 8px;
+  .mb-3 { margin-bottom: 0 !important; }
+}
+.conf-foto-grande i { width: 88px; height: 88px; font-size: 34px; }
+
+@media (max-width: 760px) {
+  .conf { grid-template-columns: 1fr; gap: 16px; }
+  .conf-abas { position: static; flex-direction: row; flex-wrap: wrap; }
+}
+
+// meus pets: os pets de quem cuida, com a situação e o que dá para fazer
+.meus-pets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+  margin-bottom: 64px;
+}
+.meu-pet {
+  background: $branco;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 $linha, 0 10px 30px rgba($preto, .06);
+}
+.meu-pet-foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: $creme;
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ico { width: 56px; height: 56px; }
+}
+.meu-pet.pausado .meu-pet-foto img { filter: grayscale(1); opacity: .6; }
+.meu-pet-corpo { padding: 16px 18px 18px; }
+.meu-pet-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  h2 { font-size: 1.4rem; margin: 0; }
+}
+.meu-pet-corpo .texto-apoio { margin: 6px 0 12px; font-size: 14px; a { color: inherit; } }
+.situacao { font-size: 12px; font-weight: 600; border-radius: 99px; padding: 4px 10px; }
+.situacao-disponivel { background: #E4F4EA; color: #1F7A44; }
+.situacao-pausado { background: #EEE; color: #666; }
+.meu-pet-acoes {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+  form { margin: 0; }
+  a, button { color: $preto; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; }
+}
+
+.conf-apagar {
+  margin-top: 8px;
+  button { background: none; border: 0; padding: 0; color: rgba($preto, .45); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+  button:hover { color: $recusado; }
+}

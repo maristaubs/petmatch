@@ -1,0 +1,97 @@
+<%= render "shared/topo", titulo: "<strong>Configurações</strong>".html_safe %>
+
+<div class="container">
+  <div class="conf">
+    <%# coluna da esquerda: atalhos para cada parte da página %>
+    <nav class="conf-abas">
+      <a href="#dados">Seus dados</a>
+      <a href="#enderecos">Endereços</a>
+      <% if current_user.adoptions.any? %>
+        <a href="#casa">Sua casa</a>
+      <% end %>
+      <% if current_user.cuida_de_pets? %>
+        <a href="#horarios">Horários de visita</a>
+      <% end %>
+      <% if current_user.organization %>
+        <a href="#ong">ONG</a>
+      <% end %>
+      <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "conf-sair" %>
+    </nav>
+
+    <div>
+      <section class="conf-parte" id="dados">
+        <h2>Seus dados</h2>
+        <%= simple_form_for @user, url: configuracoes_path, method: :patch do |f| %>
+          <div class="conf-foto">
+            <span class="nb-foto conf-foto-grande"><%= render "shared/avatar", user: @user, tamanho: 88 %></span>
+            <%= f.input :photo, as: :file, label: @user.photo.attached? ? "Trocar foto" : "Pôr uma foto",
+                                hint: current_user.organization ? "Pode ser o logo da ONG." : "Quem cuida do pet vai ver quando você pedir para adotar." %>
+          </div>
+          <%= f.input :nome, label: "Nome" %>
+          <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
+        <% end %>
+        <p class="conf-linha">
+          <span><b>E-mail</b><%= @user.email %></span>
+          <%= link_to "Mudar e-mail ou senha", edit_user_registration_path %>
+        </p>
+      </section>
+
+      <section class="conf-parte" id="enderecos">
+        <h2>Endereços</h2>
+        <% @user.addresses.each do |address| %>
+          <p class="conf-linha"><span><%= address.completo %></span></p>
+        <% end %>
+        <% if @user.addresses.empty? %>
+          <p class="texto-apoio">Nenhum endereço ainda.</p>
+        <% end %>
+        <%= link_to "Adicionar endereço", new_address_path, class: "conf-acao" %>
+      </section>
+
+      <% if @user.adoptions.any? %>
+        <section class="conf-parte" id="casa">
+          <h2>Sua casa</h2>
+          <p class="texto-apoio">Vai junto quando você pede para adotar.</p>
+          <% @user.adoptions.each do |adoption| %>
+            <div class="conf-linha">
+              <span>
+                <b><%= adoption.address.completo %></b>
+                <%= adoption.tipo_moradia.to_s.capitalize %> ·
+                <%= adoption.tem_criancas ? "tem criança" : "só adultos" %> ·
+                <% bichos = [] %>
+                <% bichos << "cachorro" if adoption.tem_cachorros %>
+                <% bichos << "gato" if adoption.tem_gatos %>
+                <%= bichos.any? ? "já tem #{bichos.join(" e ")}" : "sem outros bichos" %>
+              </span>
+              <%= link_to "Editar", edit_adoption_path(adoption) %>
+            </div>
+          <% end %>
+        </section>
+      <% end %>
+
+      <% if current_user.cuida_de_pets? %>
+        <section class="conf-parte" id="horarios">
+          <h2>Horários de visita</h2>
+          <div class="conf-linha">
+            <span><%= @user.horarios_resumo || "Ainda não escolhidos. Quem adotar vai poder sugerir qualquer dia." %></span>
+            <%= link_to "Mudar", horarios_path %>
+          </div>
+        </section>
+      <% end %>
+
+      <% if @user.organization %>
+        <section class="conf-parte" id="ong">
+          <h2>ONG</h2>
+          <div class="conf-linha">
+            <span><b><%= @user.organization.nome %></b><%= @user.organization.sobre %></span>
+          </div>
+        </section>
+      <% end %>
+
+      <%# no fim, discreto: apaga a conta e tudo o que é dela (pets, pedidos, endereços) %>
+      <div class="conf-apagar">
+        <%= button_to "Apagar minha conta", registration_path(:user), method: :delete,
+                      form: { data: { turbo_confirm: "Apagar sua conta? Seus pets, pedidos e endereços somem junto, e não dá para desfazer." } } %>
+      </div>
+    </div>
+  </div>
+</div>

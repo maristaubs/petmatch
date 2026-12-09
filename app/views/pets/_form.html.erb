@@ -1,0 +1,21 @@
+<%# formulário do pet: cadastrar e editar %>
+<%= simple_form_for pet do |f| %>
+  <%= f.input :nome %>
+  <%= f.input :especie, label: "Espécie", collection: ["cachorro", "gato"] %>
+  <%= f.input :porte, collection: ["pequeno", "médio", "grande"], required: false, hint: "Só para cachorro." %>
+  <%= f.input :idade, collection: ["filhote", "adulto", "idoso"] %>
+  <%= f.input :sexo, collection: ["macho", "fêmea"] %>
+  <%= f.input :personalidade, label: "Como ele é", hint: "O que ele gosta de fazer, como reage a gente nova." %>
+  <%= f.input :photos, as: :file, label: "Fotos", input_html: { multiple: true } %>
+  <div class="grupo-checks">
+    <p class="legenda">Marque o que vale para ele</p>
+    <%= f.input :vacinado %>
+    <%= f.input :castrado %>
+    <%= f.input :vermifugado %>
+    <%= f.input :se_adapta_a_ape, label: "Se adapta a apartamento" %>
+    <%= f.input :convive_com_criancas, label: "Convive com crianças" %>
+    <%= f.input :convive_com_cachorros %>
+    <%= f.input :convive_com_gatos %>
+  </div>
+  <%= f.button :submit, botao, class: "btn btn-primary" %>
+<% end %>

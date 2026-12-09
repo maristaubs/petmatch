@@ -3,7 +3,9 @@ Rails.application.routes.draw do
   root to: "pages#home"
 
   get "pets/contagem", to: "pets#contagem", as: :contagem_pets
-  resources :pets, only: [:index, :show, :new, :create] do
+  # pets de quem cuida: editar, pausar
+  get "meus_pets", to: "pets#meus", as: :meus_pets
+  resources :pets, only: [:index, :show, :new, :create, :edit, :update] do
     # "quero adotar": cria o match com status pendente
     resources :matches, only: [:new, :create]
     # coração: salva o pet para ver depois
@@ -16,6 +18,11 @@ Rails.application.routes.draw do
   get "horarios", to: "horarios#edit", as: :horarios
   patch "horarios", to: "horarios#update"
   resources :matches, only: [:index, :show, :update]
+  # pedidos que chegaram para os pets de quem cuida ("Meus pedidos" é só de quem adota)
+  get "pedidos_recebidos", to: "matches#recebidos", as: :pedidos_recebidos
+  # a foto no topo leva para cá: dados, endereços, casa, horários, ONG
+  get "configuracoes", to: "configuracoes#show", as: :configuracoes
+  patch "configuracoes", to: "configuracoes#update"
   resources :adoptions, only: [:index, :new, :create, :edit, :update]
   resources :addresses, only: [:new, :create]
   # "+ Outro endereço" na lista de pets: cria o endereço e copia os filtros do endereço atual

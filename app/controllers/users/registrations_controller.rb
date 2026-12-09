@@ -4,6 +4,11 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   protected
 
+  # depois de mudar e-mail ou senha, volta para as configurações
+  def after_update_path_for(resource)
+    configuracoes_path
+  end
+
   # depois de criar a conta: quem quer adotar conta como é a casa e a rotina,
   # quem tem pet para doar diz se é de uma ONG
   def after_sign_up_path_for(resource)
