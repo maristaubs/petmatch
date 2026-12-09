@@ -62,13 +62,13 @@
       <% end %>
 
     <% else %>
-      <p>O pedido para adotar <%= @match.pet.nome %> foi recusado.</p>
+      <p>A solicitação de adoção d<%= @match.pet.artigo %> <%= @match.pet.nome %> foi recusada.</p>
     <% end %>
 
     <% if @sou_quem_cuida %>
-      <p class="mt-4 mb-0"><%= link_to "Ver os pedidos recebidos", pedidos_recebidos_path %></p>
+      <p class="mt-4 mb-0"><%= link_to "Ver adoções em andamento", pedidos_recebidos_path %></p>
     <% else %>
-      <p class="mt-4 mb-0"><%= link_to "Ver meus pedidos", matches_path %></p>
+      <p class="mt-4 mb-0"><%= link_to "Ver minhas solicitações", matches_path %></p>
     <% end %>
   </div>
 </div>

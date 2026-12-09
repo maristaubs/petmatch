@@ -25,9 +25,9 @@
               <% if pet.status == "pausado" %>
                 Não aparece na lista de pets.
               <% elsif esperando > 0 %>
-                <%= link_to "#{esperando} #{esperando == 1 ? "pedido esperando" : "pedidos esperando"} resposta", pedidos_recebidos_path %>
+                <%= link_to "#{esperando} #{esperando == 1 ? "solicitação esperando" : "solicitações esperando"} resposta", pedidos_recebidos_path %>
               <% else %>
-                Nenhum pedido esperando resposta.
+                Nenhuma solicitação esperando resposta.
               <% end %>
             </p>
             <div class="meu-pet-acoes">

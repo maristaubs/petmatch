@@ -4,11 +4,11 @@
     <% if user_signed_in? %>
       <%# quem adota acompanha os pedidos que fez; quem cuida, os pets e os pedidos que chegaram %>
       <% if !current_user.cuida_de_pets? || current_user.adoptions.any? %>
-        <li><%= link_to "Meus pedidos", matches_path %></li>
+        <li><%= link_to "Minhas solicitações", matches_path %></li>
       <% end %>
       <% if current_user.cuida_de_pets? %>
         <li><%= link_to "Meus pets", meus_pets_path %></li>
-        <li><%= link_to "Pedidos recebidos", pedidos_recebidos_path %></li>
+        <li><%= link_to "Adoções em andamento", pedidos_recebidos_path %></li>
       <% end %>
     <% end %>
   </ul>

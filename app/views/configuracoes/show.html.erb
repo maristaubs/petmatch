@@ -90,7 +90,7 @@
       <%# no fim, discreto: apaga a conta e tudo o que é dela (pets, pedidos, endereços) %>
       <div class="conf-apagar">
         <%= button_to "Apagar minha conta", registration_path(:user), method: :delete,
-                      form: { data: { turbo_confirm: "Apagar sua conta? Seus pets, pedidos e endereços somem junto, e não dá para desfazer." } } %>
+                      form: { data: { turbo_confirm: "Apagar sua conta? Seus pets, solicitações e endereços somem junto, e não dá para desfazer." } } %>
       </div>
     </div>
   </div>

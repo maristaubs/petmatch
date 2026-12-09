@@ -6,7 +6,7 @@
       <li><%= link_to "Ver os pets", pets_path(todos: true) %></li>
       <li><%= link_to "Achar meu pet", user_signed_in? ? new_adoption_path : new_user_registration_path(quem: "adotar") %></li>
       <% if user_signed_in? && (!current_user.cuida_de_pets? || current_user.adoptions.any?) %>
-        <li><%= link_to "Meus pedidos", matches_path %></li>
+        <li><%= link_to "Minhas solicitações", matches_path %></li>
       <% end %>
     </ul>
   </div>
@@ -16,7 +16,7 @@
       <li><%= link_to "Cadastrar um pet", user_signed_in? ? new_pet_path : new_user_registration_path(quem: "doar") %></li>
       <% if user_signed_in? && current_user.cuida_de_pets? %>
         <li><%= link_to "Meus pets", meus_pets_path %></li>
-        <li><%= link_to "Pedidos recebidos", pedidos_recebidos_path %></li>
+        <li><%= link_to "Adoções em andamento", pedidos_recebidos_path %></li>
       <% end %>
       <% unless user_signed_in? && current_user.organization %>
         <li><%= link_to "Cadastrar uma ONG", user_signed_in? ? new_organization_path : new_user_registration_path(quem: "doar") %></li>
