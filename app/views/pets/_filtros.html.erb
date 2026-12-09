@@ -96,7 +96,7 @@
         <div class="modal-body">
           <p class="painel-dica">Seus filtros continuam os mesmos. Só a distância passa a contar deste endereço.</p>
           <div class="campos-endereco">
-            <label class="campo-cep">CEP <%= text_field_tag "address[cep]", nil, class: "form-control", inputmode: "numeric", placeholder: "00000-000", required: true %></label>
+            <label class="campo-cep">CEP <%= text_field_tag "address[cep]", nil, class: "form-control", inputmode: "numeric", placeholder: "00000-000", required: true, maxlength: 9, pattern: "[0-9]{5}-[0-9]{3}", title: "O CEP tem 8 números", data: { controller: "cep", action: "input->cep#formatar" } %></label>
             <label class="campo-rua">Rua ou avenida <%= text_field_tag "address[rua]", nil, class: "form-control", required: true, autocomplete: "address-line1" %></label>
             <label class="campo-numero">Número <%= text_field_tag "address[numero]", nil, class: "form-control", required: true %></label>
             <label class="campo-cidade">Cidade <%= text_field_tag "address[cidade]", nil, class: "form-control", required: true %></label>

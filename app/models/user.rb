@@ -51,6 +51,13 @@ class User < ApplicationRecord
     "#{dias.capitalize}, das #{visita_das}h às #{visita_ate}h"
   end
 
+  # no máximo 3 solicitações esperando resposta ao mesmo tempo
+  LIMITE_DE_SOLICITACOES = 3
+
+  def no_limite_de_solicitacoes?
+    matches.where(status: "pendente").count >= LIMITE_DE_SOLICITACOES
+  end
+
   # nome que aparece para os outros: o da ONG, se tiver, ou o da pessoa
   def nome_publico
     organization ? organization.nome : nome
