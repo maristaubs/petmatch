@@ -54,10 +54,12 @@
       <%= render "pets/filtro_lista", titulo: "Bicho", campo: :especies, marcados: adoption.especies,
                                       opcoes: [["Cachorro", "cachorro"], ["Gato", "gato"]] %>
 
-      <% portes = [["Pequeno", "pequeno"], ["Médio", "médio"], ["Grande", "grande"]] %>
-      <% portes.pop if adoption.tipo_moradia == "apartamento" %>
+      <%# em apartamento, o Grande aparece apagado: cachorro grande não entra na lista %>
+      <% apartamento = adoption.tipo_moradia == "apartamento" %>
       <%= render "pets/filtro_lista", titulo: "Porte do cachorro", campo: :portes, marcados: adoption.portes,
-                                      opcoes: portes %>
+                                      opcoes: [["Pequeno", "pequeno"], ["Médio", "médio"], ["Grande", "grande"]],
+                                      desligados: apartamento ? ["grande"] : [],
+                                      nota: apartamento ? "Grande não combina com apartamento." : nil %>
 
       <%= render "pets/filtro_lista", titulo: "Idade", campo: :idades, marcados: adoption.idades,
                                       opcoes: [["Filhote", "filhote"], ["Adulto", "adulto"], ["Idoso", "idoso"]] %>
@@ -78,7 +80,7 @@
     <div class="painel-rodape">
       <button type="button" class="painel-limpar" data-action="filtros#limpar">Limpar</button>
       <button type="submit" class="painel-ver" data-filtros-target="total">
-        Mostrar <%= pluralize(@pets.count, "pet") %>
+        Mostrar <%= pluralize(@total_pets, "pet") %>
       </button>
     </div>
   <% end %>

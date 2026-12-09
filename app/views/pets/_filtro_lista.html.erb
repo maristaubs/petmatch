@@ -1,13 +1,19 @@
-<%# uma linha de caixinhas do painel de filtros; o campo vazio garante que desmarcar tudo também salva %>
+<%# uma linha de caixinhas do painel de filtros; o campo vazio garante que desmarcar tudo também salva.
+    desligados: opções que aparecem apagadas, sem dar para marcar; nota: frase curta embaixo explicando por quê %>
+<% desligados = local_assigns[:desligados] || [] %>
 <%= hidden_field_tag "adoption[#{campo}][]", "", id: nil %>
 <fieldset class="painel-linha painel-<%= campo %>">
   <legend><%= titulo %></legend>
   <div class="painel-chips">
     <% opcoes.each do |texto, valor| %>
       <label class="painel-chip">
-        <%= check_box_tag "adoption[#{campo}][]", valor, marcados.include?(valor), id: "filtro_#{campo}_#{valor}" %>
+        <%= check_box_tag "adoption[#{campo}][]", valor, marcados.include?(valor) && desligados.exclude?(valor),
+                          id: "filtro_#{campo}_#{valor}", disabled: desligados.include?(valor) %>
         <span><%= texto %></span>
       </label>
     <% end %>
   </div>
+  <% if local_assigns[:nota] %>
+    <p class="painel-nota"><%= nota %></p>
+  <% end %>
 </fieldset>
