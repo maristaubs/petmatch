@@ -18,8 +18,8 @@ class User < ApplicationRecord
   DIAS_DA_SEMANA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"]
 
   # horário de visita: pelo menos um dia e o fim depois do começo
-  validates :dias_visita, presence: true, if: -> { visita_das.present? }
-  validates :visita_ate, comparison: { greater_than: :visita_das }, if: -> { visita_das.present? }
+  validates :dias_visita, presence: { message: "marque pelo menos um dia" }, if: -> { visita_das.present? }
+  validates :visita_ate, comparison: { greater_than: :visita_das, message: "tem que ser depois do começo" }, if: -> { visita_das.present? }
 
   # cada conta é de um jeito só, escolhido ao criar a conta:
   # "adotar" (quer adotar) ou "cuidar" (ONG ou pessoa que doa pets)

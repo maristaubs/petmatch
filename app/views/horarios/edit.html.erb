@@ -4,8 +4,8 @@
   <%= render "shared/topo_perguntas" %>
 
   <section class="pergunta" data-perguntas-target="passo">
-    <h1>Quando dá para <strong>visitar</strong>?</h1>
-    <p class="pergunta-sub">Quem quiser adotar escolhe um horário dentro destes dias.</p>
+    <h1>Quando dá para <strong>conhecer</strong> os pets?</h1>
+    <p class="pergunta-sub">Marque os dias e o horário em que quem quer adotar pode ir até <%= current_user.organization ? "vocês" : "você" %>.</p>
     <div class="dias-visita">
       <%= f.collection_check_boxes :dias_visita, User::DIAS_DA_SEMANA, :itself, :capitalize, include_hidden: false do |dia| %>
         <%= dia.label { dia.check_box + dia.text } %>
@@ -17,6 +17,6 @@
       <label>até <%= f.select :visita_ate, (7..23).map { |h| ["#{h}h", h] }, selected: @user.visita_ate || 16 %></label>
     </div>
     <%= f.error :visita_ate, class: "text-danger" %>
-    <%= render "shared/continuar", texto: "Salvar" %>
+    <%= render "shared/continuar", texto: params[:para] == "pet" ? "Continuar" : "Salvar" %>
   </section>
 <% end %>

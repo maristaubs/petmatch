@@ -22,6 +22,9 @@ export default class extends Controller {
     while (proximo < this.passoTargets.length && this.pular(this.passoTargets[proximo])) proximo++
 
     if (proximo === this.passoTargets.length) {
+      // envia uma vez só: clicar de novo enquanto carrega criava o mesmo endereço duas vezes
+      if (this.enviando) return
+      this.enviando = true
       this.element.requestSubmit()
     } else {
       this.mostrar(proximo)

@@ -65,3 +65,25 @@
   font-size: 13px;
   input { flex: 1; accent-color: $preto; }
 }
+
+// em cima de cada foto: "Capa" na primeira, aviso de arrastar (some depois que a pessoa mexe) e o × para tirar
+.moldura { position: relative; }
+.moldura-capa {
+  position: absolute; top: 10px; left: 10px; display: none;
+  background: $amarelo; color: $preto; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; pointer-events: none;
+}
+.molduras .moldura:not([hidden]):first-of-type .moldura-capa { display: block; }
+.moldura-arraste {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  background: rgba($preto, .78); color: $branco; font-size: 13px; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px; pointer-events: none; transition: opacity .2s;
+  .ico { width: 16px; height: 16px; }
+}
+.moldura.mexida .moldura-arraste, .moldura-janela.arrastando .moldura-arraste { opacity: 0; }
+.moldura-tirar {
+  position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%;
+  border: 0; background: $branco; color: $preto; font-size: 20px; line-height: 1; font-weight: 600;
+  box-shadow: 0 2px 6px rgba($preto, .2);
+  &:hover { background: $preto; color: $branco; }
+}
