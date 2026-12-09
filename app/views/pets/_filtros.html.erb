@@ -78,7 +78,7 @@
     <div class="painel-rodape">
       <button type="button" class="painel-limpar" data-action="filtros#limpar">Limpar</button>
       <button type="submit" class="painel-ver" data-filtros-target="total">
-        Mostrar <%= pluralize(@pets.count, "pet") %>
+        Mostrar <%= pluralize(@total_pets, "pet") %>
       </button>
     </div>
   <% end %>

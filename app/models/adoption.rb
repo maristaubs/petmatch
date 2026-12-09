@@ -54,8 +54,8 @@ class Adoption < ApplicationRecord
     pets = pets.where(idade: idades) if idades.any?
     # cachorro grande não aparece para quem mora em apartamento
     pets = pets.where.not(especie: "cachorro", porte: "grande") if tipo_moradia == "apartamento"
-    # só os pets de quem mora dentro da distância escolhida
-    if address.geocoded?
+    # só os pets de quem mora dentro da distância escolhida (100 = qualquer distância, sem limite)
+    if address.geocoded? && distancia_maxima.to_i < 100
       perto = Address.near([address.latitude, address.longitude], distancia_maxima || 10)
       pets = pets.where(user_id: perto.map(&:user_id))
     end
