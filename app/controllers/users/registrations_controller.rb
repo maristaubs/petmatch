@@ -16,11 +16,13 @@ class Users::RegistrationsController < Devise::RegistrationsController
     configuracoes_path
   end
 
-  # depois de criar a conta: quem quer adotar conta como é a casa e a rotina,
-  # quem tem pet para doar diz se é de uma ONG
+  # depois de criar a conta: quem quer adotar conta como é a casa e a rotina;
+  # ONG conta sobre ela; quem cuida por conta própria vai para o endereço do pet
   def after_sign_up_path_for(resource)
-    if params[:quem] == "doar"
+    if params[:quem] == "doar" && params[:ong] == "sim"
       new_organization_path
+    elsif params[:quem] == "doar"
+      new_address_path(para: "pet")
     else
       new_adoption_path
     end
