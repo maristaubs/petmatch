@@ -4,11 +4,6 @@ class AdoptionsController < ApplicationController
   # contar a casa e pedir para adotar é só de quem adota
   before_action :so_quem_adota, only: [:new, :create]
 
-  # "O que eu procuro" não existe mais: a casa fica nas configurações
-  def index
-    redirect_to configuracoes_path(anchor: "casa")
-  end
-
   def new
     # o pedido precisa de uma casa: se a pessoa ainda não tem endereço, cadastra primeiro
     if current_user.addresses.empty?

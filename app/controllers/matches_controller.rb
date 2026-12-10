@@ -72,7 +72,7 @@ class MatchesController < ApplicationController
     redirect_to match_path(@match)
   end
 
-  # a lixeirinha em "Minhas solicitações": só quem pediu, e só antes da adoção ser decidida
+  # "Cancelar" no card de "Minhas solicitações": só quem pediu, e só antes da adoção ser decidida
   def cancelar
     @match = Match.find(params[:id])
     pet = @match.pet

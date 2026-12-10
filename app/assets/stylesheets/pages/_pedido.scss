@@ -1,4 +1,4 @@
-// confirmação do pedido (matches/new) e pedido enviado (matches/show)
+// confirmação do pedido (matches/new)
 
 .pedido-foto {
   width: 150px;
@@ -13,37 +13,12 @@
 }
 .pedido-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pedido-foto svg { width: 55%; }
-.pedido-foto-grande { width: 220px; height: 220px; }
 
 .pedido-confirma form { max-width: 520px; margin: 0 auto; }
 .pedido-recado-label { font-weight: 600; margin-bottom: 8px; }
 .pedido-recado-label span { font-weight: 400; opacity: .7; }
 .pedido-confirma .botao { margin-top: 24px; }
 .pedido-confirma .opcao-tanto-faz { display: inline-block; margin-top: 14px; }
-
-.pedido-enviado {
-  background: $amarelo;
-  text-align: center;
-  padding: 48px 20px 80px;
-  min-height: 70svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.pedido-enviado h1 {
-  font-size: clamp(2.2rem, 6vw, 3.2rem);
-  margin: 14px 0 10px;
-}
-.pedido-enviado p { max-width: 44ch; margin: 0 auto 28px; }
-.pedido-caminhos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-  justify-content: center;
-  align-items: center;
-}
-.pedido-link { font-weight: 600; color: $preto; }
 
 .pedido-recado {
   border-left: 4px solid $amarelo;
