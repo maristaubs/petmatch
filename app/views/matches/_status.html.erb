@@ -1,10 +1,10 @@
-<%# "não confirmado" vira a classe pill-nao-confirmado %>
+<%# etiqueta da etapa; "não confirmado" vira a classe pill-nao-confirmado %>
 <span class="pill pill-<%= match.status.parameterize %>">
   <i class="ponto"></i>
   <% if match.status == "pendente" %>
-    Esperando resposta
+    <%= sou_quem_cuida ? "Nova" : "Esperando resposta" %>
   <% elsif match.status == "aceito" %>
-    Aprovada
+    <%= match.visita_feita? ? "Visita feita" : (match.data_visita ? "Visita marcada" : "Aprovada") %>
   <% elsif match.status == "recusado" %>
     Não aprovada
   <% elsif match.status == "encerrado" %>
@@ -15,7 +15,5 @@
     Não confirmada
   <% elsif match.status == "adotado" %>
     Adotad<%= match.pet.artigo %>
-  <% else %>
-    <%= match.status.capitalize %>
   <% end %>
 </span>

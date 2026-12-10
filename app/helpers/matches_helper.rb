@@ -32,6 +32,47 @@ module MatchesHelper
     sou_quem_cuida ? topo_de_quem_cuida(match, pet, nome, artigo, ele, quem_pediu) : topo_de_quem_adota(match, pet, nome, artigo, quem_cuida, quem_pediu)
   end
 
+  # card da lista: onde o pedido está e o texto do botão
+  def onde_esta(match, sou_quem_cuida)
+    quem_cuida = match.pet.user.nome_publico
+    pessoa = match.adoption.user.nome
+    if match.status == "pendente"
+      sou_quem_cuida ? "Esperando a sua resposta" : "Esperando #{quem_cuida} responder"
+    elsif match.visita_feita?
+      sou_quem_cuida ? "Conte como foi a visita" : "Esperando #{quem_cuida} confirmar a adoção"
+    elsif match.data_visita
+      "Visita #{visita_por_extenso(match.data_visita)}"
+    elsif remarcar_visita?(match)
+      sou_quem_cuida ? "Esperando #{pessoa} escolher outro dia" : "A visita não aconteceu. Escolha outro dia"
+    else
+      sou_quem_cuida ? "Esperando #{pessoa} escolher o dia da visita" : "Falta escolher o dia da visita"
+    end
+  end
+
+  def proximo_passo(match, sou_quem_cuida)
+    if match.status == "pendente"
+      sou_quem_cuida ? "Responder" : "Ver solicitação"
+    elsif match.visita_feita?
+      sou_quem_cuida ? "Contar como foi" : "Ver solicitação"
+    elsif match.data_visita
+      "Ver a visita"
+    else
+      sou_quem_cuida ? "Ver solicitação" : "Escolher o dia"
+    end
+  end
+
+  # linha dos adotados e das encerradas
+  def como_terminou(match)
+    pet = match.pet
+    case match.status
+    when "adotado" then "Adotad#{pet.artigo} em #{match.updated_at.strftime('%d/%m')}"
+    when "não confirmado" then "Adoção não confirmada depois da visita"
+    when "encerrado" then "Adotad#{pet.artigo} por outra pessoa"
+    when "cancelado" then "#{match.adoption.user.nome} desistiu da adoção"
+    when "recusado" then "Não aprovada por #{pet.user.nome_publico}"
+    end
+  end
+
   # a idade no feminino quando é fêmea: "Adulta", "Idosa", "Filhote"
   def idade_do_pet(pet)
     idade = pet.idade.to_s

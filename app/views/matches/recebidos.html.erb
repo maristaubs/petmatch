@@ -1,14 +1,3 @@
-<%= render "shared/topo", titulo: "Adoções em <strong>andamento</strong>".html_safe %>
-
-<div class="container">
-  <div class="secao">
-    <% if @pedidos_recebidos.empty? %>
-      <p class="texto-apoio">Nenhuma adoção em andamento. Quando alguém quiser adotar um dos seus pets, aparece aqui.</p>
-    <% end %>
-    <div class="cms">
-      <% @pedidos_recebidos.each do |match| %>
-        <%= render "matches/match", match: match, titulo: "#{match.adoption.user.nome} quer adotar #{match.pet.nome}" %>
-      <% end %>
-    </div>
-  </div>
-</div>
+<%= render "matches/lista", pedidos: @pedidos_recebidos, sou_quem_cuida: true,
+           titulo: "Adoções em <strong>andamento</strong>".html_safe,
+           vazio: "Nenhuma adoção em andamento. Quando alguém quiser adotar um dos seus pets, aparece aqui." %>

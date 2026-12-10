@@ -1,0 +1,42 @@
+<%# "Minhas solicitações" e "Adoções em andamento": em andamento em cima, depois adotados e encerradas %>
+<% andamento = pedidos.select { |m| ["pendente", "aceito"].include?(m.status) } %>
+<% adotados = pedidos.select { |m| m.status == "adotado" } %>
+<% encerradas = pedidos - andamento - adotados %>
+
+<div class="faixa-nav"></div>
+<%= render "icones/pelo" %>
+
+<section class="pedidos">
+  <h1><%= titulo %></h1>
+  <% if andamento.any? %>
+    <p class="pedidos-conta"><%= andamento.size %> em andamento</p>
+  <% end %>
+
+  <% if pedidos.empty? %>
+    <p class="pedidos-vazio"><%= vazio %></p>
+  <% end %>
+
+  <div class="pedidos-grade">
+    <% andamento.each do |match| %>
+      <%= render "matches/match", match: match, sou_quem_cuida: sou_quem_cuida %>
+    <% end %>
+  </div>
+
+  <% if adotados.any? %>
+    <h2>Adotados</h2>
+    <div class="pedidos-fim">
+      <% adotados.each do |match| %>
+        <%= render "matches/match_fim", match: match %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if encerradas.any? %>
+    <h2>Encerradas</h2>
+    <div class="pedidos-fim">
+      <% encerradas.each do |match| %>
+        <%= render "matches/match_fim", match: match %>
+      <% end %>
+    </div>
+  <% end %>
+</section>
