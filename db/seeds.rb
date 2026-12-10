@@ -177,6 +177,8 @@ personalidades = [
   "Fica na dele com estranhos, mas é muito apegado a quem cuida."
 ]
 
+recortes = YAML.load_file("db/fotos/recortes.yml")
+
 nomes.each do |dados|
   # porte é só de cachorro
   # quem tem porte ou idade na lista acima já vem certo (combina com as fotos)
@@ -201,8 +203,15 @@ nomes.each do |dados|
 
   # fotos: tudo o que estiver na pasta db/fotos/nome-do-pet (ex.: db/fotos/mel)
   # entram antes de salvar, porque o pet precisa ter pelo menos uma foto
-  Dir.glob("db/fotos/#{pet.nome.downcase}/*").each do |arquivo|
+  Dir.glob("db/fotos/#{pet.nome.downcase}/*.{jpg,jpeg,png,webp}").sort.each do |arquivo|
     pet.photos.attach(io: File.open(arquivo), filename: File.basename(arquivo))
+  end
+  pet.save!
+
+  # enquadramento de cada foto, para o corte mostrar o bicho em todos os tamanhos
+  pet.photos.each do |foto|
+    recorte = recortes["#{pet.nome.downcase}/#{foto.filename}"]
+    pet.recortes[foto.key] = recorte if recorte
   end
   pet.save!
 end
