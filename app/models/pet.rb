@@ -1,5 +1,5 @@
-
 class Pet < ApplicationRecord
+  # user = quem cuida do pet (ONG ou pessoa)
   belongs_to :user
 
   has_many :matches, dependent: :destroy
@@ -7,25 +7,26 @@ class Pet < ApplicationRecord
   has_many_attached :photos
 
   validates :nome, :especie, :sexo, :idade, :personalidade, presence: true
-
-  validates :porte,
-            presence: true,
-            if: -> { especie == "cachorro" }
-
+  # porte é só de cachorro
+  validates :porte, presence: true, if: -> { especie == "cachorro" }
   validate :must_have_at_least_one_photo
 
   before_save { self.porte = nil if especie == "gato" }
 
+  # o pet fica no endereço de quem cuida dele
   def endereco
     user.addresses.first
   end
 
+  # frase do topo da página do pet, pulando o que estiver vazio
+  # ex.: "Cachorro, macho, adulto, porte pequeno."
   def descricao
     partes = [especie.capitalize, sexo, idade]
     partes << "porte #{porte}" if porte.present? && especie == "cachorro"
     "#{partes.compact_blank.join(", ")}."
   end
 
+  # "a" para fêmea, "o" para macho: "Quer adotar a Mel?", "Quer adotar o Caramelo?"
   def artigo
     sexo == "fêmea" ? "a" : "o"
   end
