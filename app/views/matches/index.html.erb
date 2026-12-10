@@ -7,7 +7,7 @@
     <% end %>
     <div class="cms">
       <% @meus_pedidos.each do |match| %>
-        <%= render "matches/match", match: match, titulo: match.pet.nome %>
+        <%= render "matches/match", match: match, titulo: match.pet.nome, cancelar: true %>
       <% end %>
     </div>
   </div>

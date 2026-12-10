@@ -20,7 +20,10 @@ Rails.application.routes.draw do
   # dias e horários em que quem cuida recebe visita
   get "horarios", to: "horarios#edit", as: :horarios
   patch "horarios", to: "horarios#update"
-  resources :matches, only: [:index, :show, :update]
+  resources :matches, only: [:index, :show, :update] do
+    # quem pediu desiste da solicitação
+    patch :cancelar, on: :member
+  end
   # pedidos que chegaram para os pets de quem cuida ("Meus pedidos" é só de quem adota)
   get "pedidos_recebidos", to: "matches#recebidos", as: :pedidos_recebidos
   # a foto no topo leva para cá: dados, endereços, casa, horários, ONG

@@ -4,7 +4,8 @@ class MatchesController < ApplicationController
 
   def index
     # pedidos que eu fiz para adotar
-    @meus_pedidos = current_user.matches.order(created_at: :desc)
+    # as que a própria pessoa cancelou somem da lista dela
+    @meus_pedidos = current_user.matches.where.not(status: "cancelado").order(created_at: :desc)
   end
 
   def recebidos
@@ -26,7 +27,7 @@ class MatchesController < ApplicationController
   def new
     @pet = Pet.find(params[:pet_id])
     # já pediu este pet: mostra o pedido em vez de pedir de novo
-    pedido = current_user.matches.find_by(pet: @pet)
+    pedido = current_user.matches.where.not(status: "cancelado").find_by(pet: @pet)
     if pedido
       redirect_to match_path(pedido)
     # adotado, com visita marcada ou pausado: a página do pet explica
@@ -69,6 +70,21 @@ class MatchesController < ApplicationController
       marcar_visita
     end
     redirect_to match_path(@match)
+  end
+
+  # a lixeirinha em "Minhas solicitações": só quem pediu, e só antes da adoção ser decidida
+  def cancelar
+    @match = Match.find(params[:id])
+    pet = @match.pet
+    if @match.adoption.user == current_user && ["pendente", "aceito"].include?(@match.status)
+      tinha_visita = @match.data_visita.present?
+      @match.update(status: "cancelado", data_visita: nil)
+      # se a visita estava marcada, o pet volta para a lista
+      pet.voltar_para_a_lista if tinha_visita
+      avisar(pet.user, "#{current_user.nome} cancelou a solicitação para adotar #{pet.artigo} #{pet.nome}.")
+      flash[:notice] = "Solicitação para adotar #{pet.artigo} #{pet.nome} cancelada."
+    end
+    redirect_to matches_path
   end
 
   private

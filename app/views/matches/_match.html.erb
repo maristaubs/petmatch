@@ -1,4 +1,6 @@
-<%# card de um match na lista; titulo muda se o pedido foi feito ou recebido %>
+<%# card de um match na lista; titulo muda se o pedido foi feito ou recebido.
+    cancelar: true mostra a lixeirinha ao lado (só em "Minhas solicitações") %>
+<div class="cm-caixa">
 <%= link_to match_path(match), class: "cm" do %>
   <div class="cm-foto">
     <%= render "shared/foto_pet", pet: match.pet, largura: 200, altura: 200 %>
@@ -13,6 +15,8 @@
         Adoção não confirmada depois da visita
       <% elsif match.status == "encerrado" %>
         Adotad<%= match.pet.artigo %> por outra pessoa
+      <% elsif match.status == "cancelado" %>
+        <%= match.adoption.user.nome %> desistiu da adoção
       <% elsif match.status == "recusado" %>
         Não aprovada por <%= match.pet.user.nome_publico %>
       <% elsif match.data_visita %>
@@ -27,3 +31,11 @@
   </div>
   <span class="cp-ir"><%= render "icones/seta" %></span>
 <% end %>
+<% if local_assigns[:cancelar] && ["pendente", "aceito"].include?(match.status) %>
+  <%= button_to cancelar_match_path(match), method: :patch, class: "cm-lixeira",
+                title: "Cancelar solicitação", "aria-label": "Cancelar a solicitação para adotar #{match.pet.artigo} #{match.pet.nome}",
+                form: { data: { turbo_confirm: "Cancelar a solicitação para adotar #{match.pet.artigo} #{match.pet.nome}? #{match.pet.user.nome_publico} vai receber um aviso." } } do %>
+    <%= render "icones/lixeira" %>
+  <% end %>
+<% end %>
+</div>

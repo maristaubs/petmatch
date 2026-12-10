@@ -33,3 +33,22 @@
   h3 { margin: 0 0 2px; font-size: 21px; }
   .cp-linha { margin: 0 0 8px; }
 }
+
+// card + lixeirinha ao lado (cancelar a solicitação)
+.cm-caixa { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cm-caixa .cm { flex: 1; min-width: 0; }
+.cm-caixa form { flex: none; }
+.cm-lixeira {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: $cinza-texto;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+  .ico { width: 22px; height: 22px; }
+  &:hover, &:focus-visible { background: #FBE6E3; color: $recusado; }
+}
