@@ -101,9 +101,9 @@ end
 puts "Criando os pets..."
 nomes = [
   { nome: "Marie", especie: "gato", sexo: "fêmea" },
-  { nome: "Mel", especie: "cachorro", sexo: "fêmea" },
-  { nome: "Lilica", especie: "cachorro", sexo: "fêmea" },
-  { nome: "Bidu", especie: "cachorro", sexo: "macho" },
+  { nome: "Mel", especie: "cachorro", sexo: "fêmea", porte: "médio", idade: "adulto" },
+  { nome: "Lilica", especie: "cachorro", sexo: "fêmea", porte: "médio", idade: "idoso" },
+  { nome: "Bidu", especie: "cachorro", sexo: "macho", porte: "grande" },
   { nome: "Luna", especie: "gato", sexo: "fêmea" },
   { nome: "Nina", especie: "gato", sexo: "fêmea" },
   { nome: "Tufão", especie: "cachorro", sexo: "macho" },
@@ -112,31 +112,31 @@ nomes = [
   { nome: "Thor", especie: "cachorro", sexo: "macho" },
   { nome: "Frida", especie: "gato", sexo: "fêmea" },
   { nome: "Pandora", especie: "gato", sexo: "fêmea" },
-  { nome: "Chico", especie: "cachorro", sexo: "macho" },
+  { nome: "Chico", especie: "cachorro", sexo: "macho", porte: "grande" },
   { nome: "Mingau", especie: "gato", sexo: "macho" },
   { nome: "Pretinha", especie: "cachorro", sexo: "fêmea" },
   { nome: "Tobias", especie: "gato", sexo: "macho" },
-  { nome: "Belinha", especie: "cachorro", sexo: "fêmea" },
+  { nome: "Belinha", especie: "cachorro", sexo: "fêmea", porte: "grande" },
   { nome: "Zeca", especie: "cachorro", sexo: "macho" },
   { nome: "Jujuba", especie: "gato", sexo: "fêmea" },
   { nome: "Pérola", especie: "gato", sexo: "fêmea" },
-  { nome: "Caramelo", especie: "cachorro", sexo: "macho" },
-  { nome: "Pingo", especie: "cachorro", sexo: "macho" },
+  { nome: "Caramelo", especie: "cachorro", sexo: "macho", porte: "médio" },
+  { nome: "Pingo", especie: "cachorro", sexo: "macho", idade: "adulto" },
   { nome: "Lola", especie: "gato", sexo: "fêmea" },
-  { nome: "Bento", especie: "cachorro", sexo: "macho" },
+  { nome: "Bento", especie: "cachorro", sexo: "macho", porte: "médio" },
   { nome: "Cacau", especie: "gato", sexo: "fêmea" },
   { nome: "Mia", especie: "gato", sexo: "fêmea" },
   { nome: "Simba", especie: "gato", sexo: "macho" },
-  { nome: "Toddy", especie: "cachorro", sexo: "macho" },
+  { nome: "Toddy", especie: "cachorro", sexo: "macho", porte: "grande", idade: "adulto" },
   { nome: "Princesa", especie: "cachorro", sexo: "fêmea" },
-  { nome: "Rex", especie: "cachorro", sexo: "macho" },
+  { nome: "Rex", especie: "cachorro", sexo: "macho", porte: "grande", idade: "adulto" },
   { nome: "Kiara", especie: "gato", sexo: "fêmea" },
   { nome: "Bob", especie: "cachorro", sexo: "macho" },
-  { nome: "Ozzy", especie: "cachorro", sexo: "macho" },
+  { nome: "Ozzy", especie: "cachorro", sexo: "macho", porte: "médio" },
   { nome: "Tico", especie: "cachorro", sexo: "macho" },
   { nome: "Xani", especie: "gato", sexo: "fêmea" },
-  { nome: "Boris", especie: "cachorro", sexo: "macho" },
-  { nome: "Brutus", especie: "cachorro", sexo: "macho" },
+  { nome: "Boris", especie: "cachorro", sexo: "macho", porte: "médio" },
+  { nome: "Brutus", especie: "cachorro", sexo: "macho", porte: "grande" },
   { nome: "Beethoven", especie: "cachorro", sexo: "macho" },
   { nome: "Mozart", especie: "gato", sexo: "macho" },
   { nome: "Junior", especie: "cachorro", sexo: "macho" },
@@ -158,7 +158,7 @@ nomes = [
   { nome: "Zeus", especie: "cachorro", sexo: "macho" },
   { nome: "Jade", especie: "gato", sexo: "fêmea" },
   { nome: "Chloe", especie: "gato", sexo: "fêmea" },
-  { nome: "Fred", especie: "cachorro", sexo: "macho" },
+  { nome: "Fred", especie: "cachorro", sexo: "macho", porte: "pequeno" },
   { nome: "Maia", especie: "gato", sexo: "fêmea" }
 ]
 # Mixa os nomes para evitar repetições entre os pets
@@ -179,13 +179,14 @@ personalidades = [
 
 nomes.each do |dados|
   # porte é só de cachorro
-  porte = dados[:especie] == "cachorro" ? ["pequeno", "médio", "grande"].sample : nil
+  # quem tem porte ou idade na lista acima já vem certo (combina com as fotos)
+  porte = dados[:especie] == "cachorro" ? (dados[:porte] || ["pequeno", "médio", "grande"].sample) : nil
   pet = Pet.new(
     user: cuidadores.sample,
     nome: dados[:nome],
     especie: dados[:especie],
     porte: porte,
-    idade: ["filhote", "adulto", "idoso"].sample,
+    idade: dados[:idade] || ["filhote", "adulto", "idoso"].sample,
     sexo: dados[:sexo],
     personalidade: personalidades.sample,
     vacinado: [true, true, false].sample,
