@@ -101,6 +101,7 @@ button.botao { border: 0; }
   p { color: $cinza-texto; }
 }
 .cp-previa { pointer-events: none; }
+.cp-previa .cp-foto { position: relative; }
 .cp-previa .cp-foto:empty { background: $cinza-card; }
 
 @media (max-width: 860px) {
