@@ -1,14 +1,3 @@
-<%= render "shared/topo", titulo: "Minhas <strong>solicitações</strong>".html_safe %>
-
-<div class="container">
-  <div class="secao">
-    <% if @meus_pedidos.empty? %>
-      <p class="texto-apoio">Você ainda não pediu para adotar nenhum pet. <%= link_to "Ver pets", pets_path %></p>
-    <% end %>
-    <div class="cms">
-      <% @meus_pedidos.each do |match| %>
-        <%= render "matches/match", match: match, titulo: match.pet.nome, cancelar: true %>
-      <% end %>
-    </div>
-  </div>
-</div>
+<%= render "matches/lista", pedidos: @meus_pedidos, sou_quem_cuida: false,
+           titulo: "Minhas <strong>solicitações</strong>".html_safe,
+           vazio: "Você ainda não pediu para adotar nenhum pet." %>

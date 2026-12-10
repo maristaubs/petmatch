@@ -1,41 +1,34 @@
-<%# card de um match na lista; titulo muda se o pedido foi feito ou recebido.
-    cancelar: true mostra a lixeirinha ao lado (só em "Minhas solicitações") %>
-<div class="cm-caixa">
-<%= link_to match_path(match), class: "cm" do %>
-  <div class="cm-foto">
-    <%= render "shared/foto_pet", pet: match.pet, largura: 200, altura: 200 %>
+<%# card de um pedido em andamento: o pet, com quem, onde está e o próximo passo %>
+<% outro = sou_quem_cuida ? match.adoption.user : match.pet.user %>
+<article class="pedido">
+  <div class="pedido-cab">
+    <span class="pedido-fotos">
+      <span class="pedido-pet"><%= render "shared/foto_pet", pet: match.pet, largura: 128, altura: 128 %></span>
+      <span class="pedido-pessoa"><%= render "shared/avatar", user: outro, tamanho: 32 %></span>
+    </span>
+    <div class="pedido-nome">
+      <%= render "matches/status", match: match, sou_quem_cuida: sou_quem_cuida %>
+      <h3><%= match.pet.nome %></h3>
+      <small>com <%= outro.nome_publico %></small>
+    </div>
   </div>
-  <div class="cm-txt">
-    <h3><%= titulo %></h3>
-    <p class="cp-linha">
-      <%= render "icones/visita" %>
-      <% if match.status == "adotado" %>
-        Adoção concluída
-      <% elsif match.status == "não confirmado" %>
-        Adoção não confirmada depois da visita
-      <% elsif match.status == "encerrado" %>
-        Adotad<%= match.pet.artigo %> por outra pessoa
-      <% elsif match.status == "cancelado" %>
-        <%= match.adoption.user.nome %> desistiu da adoção
-      <% elsif match.status == "recusado" %>
-        Não aprovada por <%= match.pet.user.nome_publico %>
-      <% elsif match.data_visita %>
-        Visita <%= match.data_visita.strftime("%d/%m às %Hh") %>
-      <% elsif match.status == "aceito" %>
-        Falta marcar a visita
-      <% else %>
-        Esperando <%= match.pet.user.nome_publico %> responder
+
+  <div class="pedido-onde">
+    <span class="pontos">
+      <% match.etapas(sou_quem_cuida).each do |classe, _titulo, _detalhe| %>
+        <i class="<%= classe %>"></i>
       <% end %>
-    </p>
-    <%= render "matches/status", match: match %>
+    </span>
+    <span><%= onde_esta(match, sou_quem_cuida) %></span>
   </div>
-  <span class="cp-ir"><%= render "icones/seta" %></span>
-<% end %>
-<% if local_assigns[:cancelar] && ["pendente", "aceito"].include?(match.status) %>
-  <%= button_to cancelar_match_path(match), method: :patch, class: "cm-lixeira",
-                title: "Cancelar solicitação", "aria-label": "Cancelar a solicitação para adotar #{match.pet.artigo} #{match.pet.nome}",
-                form: { data: { turbo_confirm: "Cancelar a solicitação para adotar #{match.pet.artigo} #{match.pet.nome}? #{match.pet.user.nome_publico} vai receber um aviso." } } do %>
-    <%= render "icones/lixeira" %>
-  <% end %>
-<% end %>
-</div>
+
+  <div class="pedido-pe">
+    <%= render "shared/botao", texto: proximo_passo(match, sou_quem_cuida), caminho: match_path(match) %>
+    <% unless sou_quem_cuida %>
+      <%= button_to cancelar_match_path(match), method: :patch, class: "pedido-cancelar",
+                    form: { data: { turbo_confirm: "Cancelar a solicitação para adotar #{match.pet.artigo} #{match.pet.nome}? #{match.pet.user.nome_publico} vai receber um aviso." } } do %>
+        <%= render "icones/lixeira" %> Cancelar
+      <% end %>
+    <% end %>
+  </div>
+</article>

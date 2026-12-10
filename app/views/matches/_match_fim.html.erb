@@ -1,0 +1,9 @@
+<%# linha de um pedido que terminou: adotado ou encerrado %>
+<%= link_to match_path(match), class: "pedido-linha #{"feliz" if match.status == "adotado"}" do %>
+  <span class="pedido-linha-foto"><%= render "shared/foto_pet", pet: match.pet, largura: 88, altura: 88 %></span>
+  <span class="pedido-linha-txt">
+    <b><%= match.pet.nome %></b>
+    <small><%= como_terminou(match) %></small>
+  </span>
+  <%= render "matches/status", match: match, sou_quem_cuida: false %>
+<% end %>
