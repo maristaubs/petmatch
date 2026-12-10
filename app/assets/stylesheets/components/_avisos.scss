@@ -82,37 +82,6 @@
   .ico path { fill: $lingua; }
 }
 
-// horários de visita (provisório, até a Mari desenhar a pergunta)
-.dias-visita {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  max-width: 520px;
-  margin: 0 auto 20px;
-  label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border-radius: 99px;
-    background: $branco;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  label:has(input:checked) { background: $preto; color: $amarelo; }
-  input { accent-color: $preto; }
-}
-
-.horas-visita {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-bottom: 28px;
-  font-weight: 600;
-  select { margin-left: 6px; padding: 8px 12px; border-radius: 12px; border: 0; font-weight: 600; }
-}
-
 // ---------- popup do sininho, na navbar ----------
 .nb-avisos { position: relative; display: flex; }
 .nb-sino { background: none; border: 0; padding: 0; cursor: pointer; }

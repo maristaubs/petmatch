@@ -1,0 +1,109 @@
+// horário de visita: chave "mesmo horário" + dias em bolinhas, ou um dia por linha
+.horarios {
+  max-width: 520px;
+  margin: 0 auto 24px;
+  padding: 4px 22px 12px;
+  background: $branco;
+  border-radius: 22px;
+  text-align: left;
+}
+
+// chave liga/desliga: checkbox escondido + .chave desenhada
+.horarios input[type=checkbox] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chave {
+  display: block;
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: #D8D3C8;
+  cursor: pointer;
+  transition: background .2s;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $branco;
+    transition: left .2s;
+  }
+}
+input:checked + .chave { background: $preto; }
+input:checked + .chave::after { left: 19px; background: $amarelo; }
+input:focus-visible + .chave { outline: 2px solid $preto; outline-offset: 2px; }
+
+.horarios-mesmo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 2px solid $preto;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.horarios-letras {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 0 10px;
+  label { cursor: pointer; }
+  span {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid $preto;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  input:checked + span { background: $preto; color: $amarelo; }
+  input:focus-visible + span { outline: 2px solid $preto; outline-offset: 2px; }
+}
+
+.horarios-horas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  select {
+    padding: 4px 10px;
+    border: 1.5px solid $preto;
+    border-radius: 10px;
+    background: $branco;
+    font-weight: 600;
+  }
+}
+
+.horarios-dia {
+  display: grid;
+  grid-template-columns: 96px 44px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid $linha;
+  &:last-child { border-bottom: 0; }
+  b { font-weight: 600; }
+  .horarios-horas { justify-content: flex-start; padding: 0; }
+  .horarios-horas, &.ligado .horarios-fechado { display: none; }
+  &.ligado .horarios-horas { display: flex; }
+}
+.horarios-fechado { color: #A39E94; }
+
+@media (max-width: 500px) {
+  .horarios { padding: 4px 16px 10px; }
+  .horarios-letras { gap: 4px; span { width: 36px; height: 36px; } }
+  .horarios-dia {
+    grid-template-columns: 1fr 44px;
+    row-gap: 6px;
+    .horarios-horas { grid-column: 1 / -1; }
+    .horarios-fechado { display: none; }
+  }
+}

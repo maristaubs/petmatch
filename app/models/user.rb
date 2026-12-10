@@ -20,6 +20,7 @@ class User < ApplicationRecord
   # horário de visita: pelo menos um dia e o fim depois do começo
   validates :dias_visita, presence: { message: "marque pelo menos um dia" }, if: -> { visita_das.present? }
   validates :visita_ate, comparison: { greater_than: :visita_das, message: "tem que ser depois do começo" }, if: -> { visita_das.present? }
+  validate :cada_dia_termina_depois_de_comecar, unless: :mesmo_horario
 
   # cada conta é de um jeito só, escolhido ao criar a conta:
   # "adotar" (quer adotar) ou "cuidar" (ONG ou pessoa que doa pets)
@@ -45,25 +46,41 @@ class User < ApplicationRecord
   # PROVISÓRIO, para os testes do grupo: começa hoje (os horários que já passaram somem na tela).
   # Depois volta para Date.tomorrow, para quem cuida saber da visita com um dia de antecedência
   def horarios_livres
-    return [] if dias_visita.empty? || visita_das.nil? || visita_ate.nil?
+    return [] if dias_visita.empty?
 
     horarios = []
     (Date.today..Date.today + 14).each do |dia|
-      next unless dias_visita.include?(DIAS_DA_SEMANA[dia.wday])
+      das, ate = horas_do_dia(DIAS_DA_SEMANA[dia.wday])
+      next if das.nil? || ate.nil?
 
-      (visita_das...visita_ate).each do |hora|
+      (das...ate).each do |hora|
         horarios << Time.zone.local(dia.year, dia.month, dia.day, hora)
       end
     end
     horarios
   end
 
-  # "Sábado e domingo, das 10h às 16h"
+  # [começo, fim] da visita num dia da semana, ou nil se o dia não recebe visita
+  def horas_do_dia(dia)
+    return nil unless dias_visita.include?(dia)
+
+    mesmo_horario ? [visita_das, visita_ate] : horas_por_dia[dia]
+  end
+
+  # "Sábado e domingo, das 10h às 16h" ou, com horário por dia, "Quarta das 14h às 18h · Sábado das 9h às 12h"
   def horarios_resumo
     return nil if dias_visita.empty?
 
     # na ordem da semana: "sábado e domingo" vira "domingo e sábado"
     dias = DIAS_DA_SEMANA & dias_visita
+    unless mesmo_horario
+      partes = dias.map do |dia|
+        das, ate = horas_do_dia(dia)
+        "#{dia.capitalize} das #{das}h às #{ate}h"
+      end
+      return partes.join(" · ")
+    end
+
     dias = dias.size > 1 ? "#{dias[0..-2].join(", ")} e #{dias.last}" : dias.first
     "#{dias.capitalize}, das #{visita_das}h às #{visita_ate}h"
   end
@@ -78,5 +95,14 @@ class User < ApplicationRecord
   # nome que aparece para os outros: o da ONG, se tiver, ou o da pessoa
   def nome_publico
     organization ? organization.nome : nome
+  end
+
+  private
+
+  def cada_dia_termina_depois_de_comecar
+    dias_visita.each do |dia|
+      das, ate = horas_por_dia[dia]
+      errors.add(:horas_por_dia, "#{dia}: o fim tem que ser depois do começo") if das.nil? || ate.nil? || ate <= das
+    end
   end
 end
