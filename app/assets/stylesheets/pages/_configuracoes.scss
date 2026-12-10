@@ -95,6 +95,7 @@
 .situacao { font-size: 12px; font-weight: 600; border-radius: 99px; padding: 4px 10px; }
 .situacao-disponivel { background: #E4F4EA; color: #1F7A44; }
 .situacao-pausado { background: #EEE; color: #666; }
+.situacao-adotado { background: $amarelo; color: $preto; }
 .meu-pet-acoes {
   display: flex;
   gap: 18px;

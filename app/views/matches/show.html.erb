@@ -5,6 +5,12 @@
   <%= render "shared/topo", titulo: "#{@match.adoption.user.nome} quer adotar #{@match.pet.nome}" %>
 <% elsif @match.status == "aceito" %>
   <%= render "shared/topo", titulo: "Deu match com <strong>#{@match.pet.nome}</strong>!".html_safe %>
+<% elsif @match.status == "adotado" && @sou_quem_adota %>
+  <%= render "shared/topo", titulo: "<strong>#{@match.pet.nome}</strong> é #{@match.pet.sexo == "fêmea" ? "sua" : "seu"}!".html_safe %>
+<% elsif @match.status == "adotado" %>
+  <%= render "shared/topo", titulo: "<strong>#{@match.pet.nome}</strong> foi adotad#{@match.pet.artigo}".html_safe %>
+<% elsif @match.status == "encerrado" %>
+  <%= render "shared/topo", titulo: "<strong>#{@match.pet.nome}</strong> encontrou outra casa".html_safe %>
 <% else %>
   <%= render "shared/topo", titulo: "Não deu <strong>dessa vez</strong>".html_safe %>
 <% end %>
@@ -59,7 +65,25 @@
         <% end %>
       <% else %>
         <p>Quem quer adotar: <%= @match.adoption.user.nome %> (<%= @match.adoption.user.email %>)</p>
+        <%# depois da visita, quando o pet vai para a casa nova %>
+        <%= simple_form_for @match, data: { turbo_confirm: "Confirmar que #{@match.pet.artigo} #{@match.pet.nome} foi adotad#{@match.pet.artigo} por #{@match.adoption.user.nome}? #{@match.pet.artigo.upcase} #{@match.pet.nome} sai da lista de pets e as outras solicitações são encerradas." } do |f| %>
+          <%= f.hidden_field :status, value: "adotado" %>
+          <%= f.button :submit, "Marcar como adotad#{@match.pet.artigo}", class: "btn btn-primary" %>
+        <% end %>
       <% end %>
+
+    <% elsif @match.status == "adotado" %>
+      <% if @sou_quem_adota %>
+        <% bicho = @match.pet.especie %>
+        <p><%= @match.pet.user.nome_publico %> confirmou a adoção. Atualizamos Sua casa: agora consta que você tem <%= bicho %> na <%= @match.adoption.address.rua %>, <%= @match.adoption.address.numero %>.</p>
+        <p class="mb-0"><%= link_to "Ver Sua casa", configuracoes_path(anchor: "casa") %></p>
+      <% else %>
+        <p class="mb-0">Adotad<%= @match.pet.artigo %> por <%= @match.adoption.user.nome %> (<%= @match.adoption.user.email %>).</p>
+      <% end %>
+
+    <% elsif @match.status == "encerrado" %>
+      <p><%= @match.pet.artigo.upcase %> <%= @match.pet.nome %> foi adotad<%= @match.pet.artigo %> por outra pessoa, e a sua solicitação foi encerrada.</p>
+      <p class="mb-0"><%= link_to "Ver outros pets", pets_path %></p>
 
     <% else %>
       <p>A solicitação de adoção d<%= @match.pet.artigo %> <%= @match.pet.nome %> foi recusada.</p>

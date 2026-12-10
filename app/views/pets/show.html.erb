@@ -60,11 +60,14 @@
           <%= render "shared/botao", texto: "Ver adoções em andamento", caminho: pedidos_recebidos_path %>
         <% elsif current_user.cuida_de_pets? %>
           <%# quem cuida de pets não pede para adotar: só vê o pet %>
-        <% elsif current_user.adoptions.empty? %>
-          <%= render "shared/botao", texto: "Quero adotar", caminho: new_adoption_path %>
         <% elsif current_user.matches.exists?(pet: @pet) %>
           <%# já pediu: leva ao pedido, em vez de pedir de novo %>
           <%= render "shared/botao", texto: "Ver minha solicitação", caminho: match_path(current_user.matches.find_by(pet: @pet)) %>
+        <% elsif @pet.status == "adotado" %>
+          <%# chegou por um link antigo ou pelos favoritos %>
+          <p class="limite-solicitacoes"><%= @pet.artigo.upcase %> <%= @pet.nome %> já foi adotad<%= @pet.artigo %>. <%= link_to "Ver outros pets", pets_path %></p>
+        <% elsif current_user.adoptions.empty? %>
+          <%= render "shared/botao", texto: "Quero adotar", caminho: new_adoption_path %>
         <% elsif current_user.no_limite_de_solicitacoes? %>
           <%# já tem 3 esperando resposta: explica em vez do botão %>
           <p class="limite-solicitacoes">Você já tem 3 solicitações de adoção esperando resposta. Quando uma delas for respondida, pode enviar outra. <%= link_to "Ver minhas solicitações", matches_path %></p>

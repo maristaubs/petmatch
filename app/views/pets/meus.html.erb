@@ -8,6 +8,8 @@
     <div class="meus-pets">
       <% @pets.each do |pet| %>
         <% esperando = pet.matches.where(status: "pendente").count %>
+        <% adotado = pet.status == "adotado" %>
+        <% quem_adotou = pet.matches.find_by(status: "adotado")&.adoption&.user %>
         <div class="meu-pet <%= "pausado" if pet.status == "pausado" %>">
           <%= link_to pet_path(pet), class: "meu-pet-foto" do %>
             <%= render "shared/foto_pet", pet: pet, largura: 600, altura: 440 %>
@@ -15,14 +17,20 @@
           <div class="meu-pet-corpo">
             <div class="meu-pet-topo">
               <h2><%= pet.nome %></h2>
-              <% if pet.status == "pausado" %>
+              <% if adotado %>
+                <span class="situacao situacao-adotado">Adotad<%= pet.artigo %></span>
+              <% elsif pet.status == "pausado" %>
                 <span class="situacao situacao-pausado">Pausado</span>
               <% else %>
                 <span class="situacao situacao-disponivel">Disponível</span>
               <% end %>
             </div>
             <p class="texto-apoio">
-              <% if pet.status == "pausado" %>
+              <% if adotado && quem_adotou %>
+                Foi para a casa de <%= link_to quem_adotou.nome, match_path(pet.matches.find_by(status: "adotado")) %>.
+              <% elsif adotado %>
+                Já está numa casa nova.
+              <% elsif pet.status == "pausado" %>
                 Não aparece na lista de pets.
               <% elsif esperando > 0 %>
                 <%= link_to "#{esperando} #{esperando == 1 ? "solicitação esperando" : "solicitações esperando"} resposta", pedidos_recebidos_path %>
@@ -32,11 +40,24 @@
             </p>
             <div class="meu-pet-acoes">
               <%= link_to "Editar", edit_pet_path(pet) %>
-              <%# pausar tira o pet da lista por um tempo (ficou doente, está em tratamento...) %>
-              <% if pet.status == "pausado" %>
-                <%= button_to "Voltar para a lista", pet_path(pet), method: :patch, params: { pet: { status: "disponível" } } %>
-              <% else %>
-                <%= button_to "Pausar", pet_path(pet), method: :patch, params: { pet: { status: "pausado" } } %>
+              <% unless adotado %>
+                <%# pausar tira o pet da lista por um tempo (ficou doente, está em tratamento...) %>
+                <% if pet.status == "pausado" %>
+                  <%= button_to "Voltar para a lista", pet_path(pet), method: :patch, params: { pet: { status: "disponível" } } %>
+                <% else %>
+                  <%= button_to "Pausar", pet_path(pet), method: :patch, params: { pet: { status: "pausado" } } %>
+                <% end %>
+                <%# adotado: por quem teve a solicitação aceita, ou por alguém de fora do app %>
+                <% aceitos = pet.matches.where(status: "aceito") %>
+                <% if aceitos.any? %>
+                  <% aceitos.each do |match| %>
+                    <%= button_to "Adotad#{pet.artigo} por #{match.adoption.user.nome}", match_path(match), method: :patch, params: { match: { status: "adotado" } },
+                                  form: { data: { turbo_confirm: "Confirmar que #{pet.artigo} #{pet.nome} foi adotad#{pet.artigo} por #{match.adoption.user.nome}? As outras solicitações são encerradas." } } %>
+                  <% end %>
+                <% else %>
+                  <%= button_to "Marcar como adotad#{pet.artigo}", pet_path(pet), method: :patch, params: { pet: { status: "adotado" } },
+                                form: { data: { turbo_confirm: "Marcar #{pet.artigo} #{pet.nome} como adotad#{pet.artigo}? #{pet.artigo.upcase} #{pet.nome} sai da lista de pets e as solicitações abertas são encerradas." } } %>
+                <% end %>
               <% end %>
             </div>
           </div>
