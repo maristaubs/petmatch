@@ -59,6 +59,7 @@ export default class extends Controller {
     this.enviarTarget.hidden = !ultima
     // as molduras das fotos precisam medir de novo quando a parte aparece
     window.dispatchEvent(new Event("etapa-mostrada"))
+    this.atualizar()
     const campo = this.passoTargets[this.atual].querySelector("input[type=text]")
     if (focar && campo && !campo.value) campo.focus()
   }
@@ -100,12 +101,21 @@ export default class extends Controller {
     this.previaPillsTarget.innerHTML = pills.map((p) => `<span class="pill">${p}</span>`).join("")
 
     // foto da capa: a primeira moldura (foto nova escolhida agora, ou a que já estava salva)
-    const capa = this.element.querySelector(".molduras .moldura:not([hidden]) img")
+    const moldura = this.element.querySelector(".molduras .moldura:not([hidden])")
+    const capa = moldura?.querySelector("img")
     if (!capa) this.previaFotoTarget.innerHTML = ""
     if (capa?.src) {
       let img = this.previaFotoTarget.querySelector("img")
       if (!img) { img = document.createElement("img"); this.previaFotoTarget.appendChild(img) }
       if (img.dataset.de !== capa.src) { img.src = capa.src; img.dataset.de = capa.src }
+      // mostra o mesmo pedaço que foi enquadrado na moldura
+      const [x, y, w, h] = moldura.querySelector("input[type=hidden][name*=recorte]").value.split(",").map(Number)
+      if (w && h) {
+        Object.assign(img.style, { position: "absolute", objectFit: "fill", maxWidth: "none",
+          width: `${100 / w}%`, height: `${100 / h}%`, left: `${(-x / w) * 100}%`, top: `${(-y / h) * 100}%` })
+      } else {
+        img.removeAttribute("style")
+      }
     }
   }
 }

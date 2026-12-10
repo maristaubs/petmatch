@@ -58,8 +58,8 @@ export default class extends Controller {
       left: `${-x * largura}px`,
       top: `${-y * altura}px`
     })
-    // só guarda se a pessoa mexeu; sem mexer, o site enquadra sozinho
-    if (this.mexeu) this.recorteTarget.value = [x, y, w, h].map((n) => n.toFixed(4)).join(",")
+    // guarda sempre o que aparece na moldura, para o site mostrar igual em todo lugar
+    this.recorteTarget.value = [x, y, w, h].map((n) => n.toFixed(4)).join(",")
   }
 
   zoom() {
