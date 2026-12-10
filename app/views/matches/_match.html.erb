@@ -11,10 +11,14 @@
         Visita <%= match.data_visita.strftime("%d/%m às %H:%M") %>
       <% elsif match.status == "aceito" %>
         Falta marcar a visita
+      <% elsif match.status == "adotado" %>
+        Adoção concluída
+      <% elsif match.status == "encerrado" %>
+        Adotad<%= match.pet.artigo %> por outra pessoa
       <% elsif match.status == "pendente" %>
         Esperando <%= match.pet.user.nome_publico %> responder
       <% else %>
-        Não deu dessa vez
+        Não aprovada por <%= match.pet.user.nome_publico %>
       <% end %>
     </p>
     <%= render "matches/status", match: match %>

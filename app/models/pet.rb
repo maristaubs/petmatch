@@ -31,6 +31,19 @@ class Pet < ApplicationRecord
     sexo == "fêmea" ? "a" : "o"
   end
 
+  # adotado: sai da lista de pets e as outras solicitações abertas são encerradas,
+  # com aviso para quem pediu. match_adotado = a solicitação de quem levou o pet (se veio pelo app)
+  def marcar_como_adotado(match_adotado = nil)
+    update(status: "adotado")
+    abertos = matches.where(status: ["pendente", "aceito"])
+    abertos = abertos.where.not(id: match_adotado.id) if match_adotado
+    abertos.each do |match|
+      match.update(status: "encerrado")
+      Notification.create(user: match.adoption.user, match: match,
+                          texto: "#{artigo.upcase} #{nome} já encontrou uma casa. Sua solicitação de adoção foi encerrada.")
+    end
+  end
+
   private
 
   def must_have_at_least_one_photo

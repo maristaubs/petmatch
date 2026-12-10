@@ -87,6 +87,8 @@ class PetsController < ApplicationController
     end
     guardar_recortes(novas.any? ? @pet.photos.order(:id).last(novas.size) : [])
     if @pet.update(pet_params.except(:photos))
+      # "Marcar como adotado" em Meus pets, sem solicitação aceita: encerra as que estavam abertas
+      @pet.marcar_como_adotado if pet_params[:status] == "adotado"
       redirect_to meus_pets_path
     else
       render :edit, status: :unprocessable_entity

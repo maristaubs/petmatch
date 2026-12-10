@@ -2,6 +2,14 @@
   <i class="ponto"></i>
   <% if match.status == "pendente" %>
     Esperando resposta
+  <% elsif match.status == "aceito" %>
+    Aprovada
+  <% elsif match.status == "recusado" %>
+    Não aprovada
+  <% elsif match.status == "encerrado" %>
+    Encerrada
+  <% elsif match.status == "adotado" %>
+    Adotad<%= match.pet.artigo %>
   <% else %>
     <%= match.status.capitalize %>
   <% end %>

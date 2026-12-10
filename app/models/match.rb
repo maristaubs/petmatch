@@ -1,6 +1,7 @@
 class Match < ApplicationRecord
   # quem quer adotar é adoption.user; quem cuida é pet.user
-  # status: "pendente" (esperando quem cuida), "aceito" ou "recusado"
+  # status: "pendente" (esperando quem cuida), "aceito" (aprovada), "recusado" (não aprovada),
+  # "adotado" (o pet foi para a casa de quem pediu) ou "encerrado" (o pet foi adotado por outra pessoa)
   belongs_to :adoption
   belongs_to :pet
   has_many :notifications, dependent: :destroy

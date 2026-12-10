@@ -29,6 +29,9 @@ class MatchesController < ApplicationController
     pedido = current_user.matches.find_by(pet: @pet)
     if pedido
       redirect_to match_path(pedido)
+    # já foi adotado: a página do pet explica
+    elsif @pet.status == "adotado"
+      redirect_to pet_path(@pet)
     # para pedir, a pessoa precisa ter respondido as preferências (casa, criança, bichos)
     elsif current_user.adoptions.empty?
       redirect_to new_adoption_path
@@ -47,7 +50,9 @@ class MatchesController < ApplicationController
     # o pedido de adoção tem que ser da própria pessoa
     @match.adoption = current_user.adoptions.find_by(id: params[:match][:adoption_id])
     @match.status = "pendente"
-    if @match.save
+    if @pet.status == "adotado"
+      redirect_to pet_path(@pet)
+    elsif @match.save
       # avisa quem cuida do pet
       avisar(@pet.user, "#{current_user.nome} quer adotar #{@pet.artigo} #{@pet.nome}.")
       redirect_to match_path(@match)
@@ -60,12 +65,21 @@ class MatchesController < ApplicationController
     @match = Match.find(params[:id])
     pet = @match.pet
     if pet.user == current_user
-      # quem cuida aceita ou recusa, e quem pediu fica sabendo
+      # quem cuida aprova, não aprova ou marca como adotado, e quem pediu fica sabendo
       @match.update(status: params[:match][:status])
-      if @match.status == "aceito"
-        avisar(@match.adoption.user, "#{pet.user.nome_publico} aceitou sua solicitação de adoção d#{pet.artigo} #{pet.nome}. Escolha o dia da visita.")
+      if @match.status == "adotado"
+        pet.marcar_como_adotado(@match)
+        # Sua casa: a casa para onde o pet foi passa a ter esse bicho
+        if pet.especie == "cachorro"
+          @match.adoption.update(tem_cachorros: true)
+        else
+          @match.adoption.update(tem_gatos: true)
+        end
+        avisar(@match.adoption.user, "#{pet.nome} é #{pet.sexo == "fêmea" ? "sua" : "seu"}! #{pet.user.nome_publico} confirmou a adoção.")
+      elsif @match.status == "aceito"
+        avisar(@match.adoption.user, "#{pet.user.nome_publico} aprovou sua solicitação de adoção d#{pet.artigo} #{pet.nome}. Escolha o dia da visita.")
       else
-        avisar(@match.adoption.user, "#{pet.user.nome_publico} não aceitou sua solicitação de adoção d#{pet.artigo} #{pet.nome} desta vez.")
+        avisar(@match.adoption.user, "Sua solicitação de adoção d#{pet.artigo} #{pet.nome} não foi aprovada.")
       end
     elsif @match.adoption.user == current_user
       # quem quer adotar escolhe o dia da visita, e quem cuida fica sabendo
