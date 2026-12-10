@@ -1,7 +1,4 @@
 <%= simple_form_for adoption do |f| %>
-  <%= f.association :address, collection: current_user.addresses, label_method: :completo,
-                              label: "Casa onde o pet vai morar", include_blank: false %>
-  <p><%= link_to "Cadastrar outro endereço", new_address_path %></p>
   <%# nada marcado = tanto faz %>
   <%= f.input :especies, as: :check_boxes, label: "Espécie", collection: Adoption::ESPECIES %>
   <%= f.input :portes, as: :check_boxes, label: "Porte", collection: Adoption::PORTES %>

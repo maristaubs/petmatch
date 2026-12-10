@@ -3,9 +3,9 @@ class ApplicationController < ActionController::Base
   before_action :configure_permitted_parameters, if: :devise_controller?
   before_action :perguntar_como_foi_a_visita, if: -> { user_signed_in? && current_user.cuida_de_pets? }
 
-  # o endereço que a pessoa escolheu em "Perto de" na lista de pets (fica guardado enquanto navega)
+  # as respostas de "Quero adotar" (a casa da pessoa), que filtram a lista de pets
   def adoption_escolhida
-    current_user.adoptions.find_by(id: session[:adoption_id]) || current_user.adoptions.last
+    current_user.casa
   end
 
   # cada conta é de um jeito só: quem adota não cadastra pet nem ONG, e quem cuida não pede para adotar

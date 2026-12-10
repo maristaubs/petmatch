@@ -37,21 +37,21 @@
       </section>
 
       <section class="conf-parte" id="enderecos">
-        <h2>Endereços</h2>
-        <% @user.addresses.each do |address| %>
-          <p class="conf-linha"><span><%= address.completo %></span></p>
-        <% end %>
-        <% if @user.addresses.empty? %>
+        <h2>Endereço</h2>
+        <% if @user.endereco %>
+          <p class="conf-linha"><span><%= @user.endereco.completo %></span></p>
+          <%= link_to "Mudar endereço", edit_address_path(@user.endereco), class: "conf-acao" %>
+        <% else %>
           <p class="texto-apoio">Nenhum endereço ainda.</p>
+          <%= link_to "Adicionar endereço", new_address_path, class: "conf-acao" %>
         <% end %>
-        <%= link_to "Adicionar endereço", new_address_path, class: "conf-acao" %>
       </section>
 
-      <% if @user.adota? && @user.adoptions.any? %>
+      <% if @user.adota? && @user.casa %>
         <section class="conf-parte" id="casa">
           <h2>Sua casa</h2>
           <p class="texto-apoio">Quem cuida do pet vê isso quando você envia uma solicitação de adoção.</p>
-          <% @user.adoptions.each do |adoption| %>
+          <% [@user.casa].each do |adoption| %>
             <div class="conf-linha">
               <span>
                 <b><%= adoption.address.completo %></b>

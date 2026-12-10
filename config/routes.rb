@@ -27,9 +27,8 @@ Rails.application.routes.draw do
   get "configuracoes", to: "configuracoes#show", as: :configuracoes
   patch "configuracoes", to: "configuracoes#update"
   resources :adoptions, only: [:index, :new, :create, :edit, :update]
-  resources :addresses, only: [:new, :create]
-  # "+ Outro endereço" na lista de pets: cria o endereço e copia os filtros do endereço atual
-  post "adoptions/:id/outro_endereco", to: "adoptions#outro_endereco", as: :outro_endereco
+  # cada pessoa tem um endereço só: cadastra uma vez e depois muda nas configurações
+  resources :addresses, only: [:new, :create, :edit, :update]
   resources :organizations, only: [:new, :create]
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
