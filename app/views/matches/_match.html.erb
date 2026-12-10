@@ -18,7 +18,7 @@
       <% elsif match.status == "pendente" %>
         Esperando <%= match.pet.user.nome_publico %> responder
       <% else %>
-        Não deu dessa vez
+        Não aprovada por <%= match.pet.user.nome_publico %>
       <% end %>
     </p>
     <%= render "matches/status", match: match %>

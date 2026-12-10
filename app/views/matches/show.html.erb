@@ -12,7 +12,7 @@
 <% elsif @match.status == "encerrado" %>
   <%= render "shared/topo", titulo: "<strong>#{@match.pet.nome}</strong> encontrou outra casa".html_safe %>
 <% else %>
-  <%= render "shared/topo", titulo: "Não deu <strong>dessa vez</strong>".html_safe %>
+  <%= render "shared/topo", titulo: "Solicitação <strong>não aprovada</strong>".html_safe %>
 <% end %>
 
 <div class="container">
@@ -38,11 +38,11 @@
         <div class="d-flex flex-wrap gap-2">
           <%= simple_form_for @match do |f| %>
             <%= f.hidden_field :status, value: "aceito" %>
-            <%= f.button :submit, "Aceitar", class: "btn btn-primary" %>
+            <%= f.button :submit, "Aprovar", class: "btn btn-primary" %>
           <% end %>
           <%= simple_form_for @match do |f| %>
             <%= f.hidden_field :status, value: "recusado" %>
-            <%= f.button :submit, "Recusar", class: "btn btn-outline-secondary" %>
+            <%= f.button :submit, "Não aprovar", class: "btn btn-outline-secondary" %>
           <% end %>
         </div>
 
@@ -86,7 +86,8 @@
       <p class="mb-0"><%= link_to "Ver outros pets", pets_path %></p>
 
     <% else %>
-      <p>A solicitação de adoção d<%= @match.pet.artigo %> <%= @match.pet.nome %> foi recusada.</p>
+      <p>A solicitação de adoção d<%= @match.pet.artigo %> <%= @match.pet.nome %> não foi aprovada por <%= @match.pet.user.nome_publico %>.</p>
+      <p class="mb-0"><%= link_to "Ver outros pets", pets_path %></p>
     <% end %>
 
     <% if @sou_quem_cuida %>

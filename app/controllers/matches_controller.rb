@@ -65,7 +65,7 @@ class MatchesController < ApplicationController
     @match = Match.find(params[:id])
     pet = @match.pet
     if pet.user == current_user
-      # quem cuida aceita, recusa ou marca como adotado, e quem pediu fica sabendo
+      # quem cuida aprova, não aprova ou marca como adotado, e quem pediu fica sabendo
       @match.update(status: params[:match][:status])
       if @match.status == "adotado"
         pet.marcar_como_adotado(@match)
@@ -77,9 +77,9 @@ class MatchesController < ApplicationController
         end
         avisar(@match.adoption.user, "#{pet.nome} é #{pet.sexo == "fêmea" ? "sua" : "seu"}! #{pet.user.nome_publico} confirmou a adoção.")
       elsif @match.status == "aceito"
-        avisar(@match.adoption.user, "#{pet.user.nome_publico} aceitou sua solicitação de adoção d#{pet.artigo} #{pet.nome}. Escolha o dia da visita.")
+        avisar(@match.adoption.user, "#{pet.user.nome_publico} aprovou sua solicitação de adoção d#{pet.artigo} #{pet.nome}. Escolha o dia da visita.")
       else
-        avisar(@match.adoption.user, "#{pet.user.nome_publico} não aceitou sua solicitação de adoção d#{pet.artigo} #{pet.nome} desta vez.")
+        avisar(@match.adoption.user, "Sua solicitação de adoção d#{pet.artigo} #{pet.nome} não foi aprovada.")
       end
     elsif @match.adoption.user == current_user
       # quem quer adotar escolhe o dia da visita, e quem cuida fica sabendo

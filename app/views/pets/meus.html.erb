@@ -47,7 +47,7 @@
                 <% else %>
                   <%= button_to "Pausar", pet_path(pet), method: :patch, params: { pet: { status: "pausado" } } %>
                 <% end %>
-                <%# adotado: por quem teve a solicitação aceita, ou por alguém de fora do app %>
+                <%# adotado: por quem teve a solicitação aprovada, ou por alguém de fora do app %>
                 <% aceitos = pet.matches.where(status: "aceito") %>
                 <% if aceitos.any? %>
                   <% aceitos.each do |match| %>
