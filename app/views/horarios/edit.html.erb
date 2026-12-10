@@ -1,22 +1,60 @@
-<%# layout provisório: a Mari ainda vai desenhar esta pergunta %>
+<%# horário de visita: começa com "mesmo horário em todos os dias" (dias + um horário).
+    Desligando a chave, aparece um dia por linha, cada um com o seu horário (como no Calendly e no Google) %>
 <%= simple_form_for(@user, url: horarios_path(para: params[:para]), method: :patch,
                     html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
   <%= render "shared/topo_perguntas" %>
 
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Quando dá para <strong>conhecer</strong> os pets?</h1>
-    <p class="pergunta-sub">Marque os dias e o horário em que quem quer adotar pode ir até <%= current_user.organization ? "vocês" : "você" %>.</p>
-    <div class="dias-visita">
-      <%= f.collection_check_boxes :dias_visita, User::DIAS_DA_SEMANA, :itself, :capitalize, include_hidden: false do |dia| %>
-        <%= dia.label { dia.check_box + dia.text } %>
-      <% end %>
+    <p class="pergunta-sub">Escolha os dias e o horário em que quem quer adotar pode ir até <%= current_user.organization ? "vocês" : "você" %>.</p>
+
+    <div class="horarios" data-controller="horarios">
+      <label class="horarios-mesmo">
+        <span>Mesmo horário em todos os dias</span>
+        <%= f.check_box :mesmo_horario, data: { horarios_target: "chave", action: "horarios#trocar" } %>
+        <span class="chave" aria-hidden="true"></span>
+      </label>
+
+      <%# chave ligada: dias em bolinhas + um horário %>
+      <div class="horarios-mesmo-sim" data-horarios-target="mesmo">
+        <div class="horarios-letras">
+          <% User::DIAS_DA_SEMANA.each do |dia| %>
+            <label title="<%= dia.capitalize %>">
+              <input type="checkbox" name="user[dias_visita][]" value="<%= dia %>" <%= "checked" if @user.dias_visita.include?(dia) %> data-horarios-target="letra">
+              <span><%= dia.first.upcase %></span>
+            </label>
+          <% end %>
+        </div>
+        <div class="horarios-horas">
+          <%= f.select :visita_das, (6..22).map { |h| ["#{h}h", h] }, { selected: @user.visita_das || 10 }, data: { horarios_target: "das" } %>
+          <span>até</span>
+          <%= f.select :visita_ate, (7..23).map { |h| ["#{h}h", h] }, { selected: @user.visita_ate || 16 }, data: { horarios_target: "ate" } %>
+        </div>
+      </div>
+
+      <%# chave desligada: um dia por linha %>
+      <div class="horarios-dias" data-horarios-target="lista">
+        <% User::DIAS_DA_SEMANA.rotate(1).each do |dia| %>
+          <% das, ate = @user.horas_por_dia[dia] || [@user.visita_das || 10, @user.visita_ate || 16] %>
+          <div class="horarios-dia" data-horarios-target="dia" data-dia="<%= dia %>">
+            <b><%= dia.capitalize %></b>
+            <label class="horarios-liga">
+              <input type="checkbox" name="por_dia[<%= dia %>][ligado]" value="1" <%= "checked" if @user.dias_visita.include?(dia) %> data-action="horarios#mostrarDia">
+              <span class="chave" aria-label="<%= dia.capitalize %>"></span>
+            </label>
+            <span class="horarios-fechado">Não recebe visita</span>
+            <span class="horarios-horas">
+              <%= select_tag "por_dia[#{dia}][das]", options_for_select((6..22).map { |h| ["#{h}h", h] }, das) %>
+              <span>até</span>
+              <%= select_tag "por_dia[#{dia}][ate]", options_for_select((7..23).map { |h| ["#{h}h", h] }, ate) %>
+            </span>
+          </div>
+        <% end %>
+      </div>
     </div>
     <%= f.error :dias_visita, class: "text-danger" %>
-    <div class="horas-visita">
-      <label>Das <%= f.select :visita_das, (6..22).map { |h| ["#{h}h", h] }, selected: @user.visita_das || 10 %></label>
-      <label>até <%= f.select :visita_ate, (7..23).map { |h| ["#{h}h", h] }, selected: @user.visita_ate || 16 %></label>
-    </div>
     <%= f.error :visita_ate, class: "text-danger" %>
+    <%= f.error :horas_por_dia, class: "text-danger" %>
     <%= render "shared/continuar", texto: params[:para] == "pet" ? "Continuar" : "Salvar" %>
   </section>
 <% end %>
