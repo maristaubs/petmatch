@@ -51,7 +51,7 @@ ongs.each_with_index do |ong, index|
 end
 
 15.times do |index|
-  user = User.create!(email: "protetor#{index + 1}@petmatch.com", password: "123456", nome: Faker::Name.name,
+  user = User.create!(email: "protetor#{index + 1}@petmatch.com", password: "123456", nome: "#{Faker::Name.first_name} #{Faker::Name.last_name}",
                       dias_visita: ["terça", "quinta", "sábado"], visita_das: 18, visita_ate: 21)
   endereco_aleatorio(user, ruas)
   cuidadores << user
@@ -85,7 +85,7 @@ Adoption.create!(
 )
 
 18.times do |index|
-  user = User.create!(email: "adotante#{index + 1}@petmatch.com", password: "123456", nome: Faker::Name.name)
+  user = User.create!(email: "adotante#{index + 1}@petmatch.com", password: "123456", nome: "#{Faker::Name.first_name} #{Faker::Name.last_name}")
   casa = endereco_aleatorio(user, ruas)
   Adoption.create!(
     user: user, address: casa,
