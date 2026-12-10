@@ -27,6 +27,8 @@ module Petmatch
     # in config/environments, which are processed later.
     #
     config.time_zone = "Brasilia"
+    # o app é em português: mensagens de erro, do login e datas
+    config.i18n.default_locale = :"pt-BR"
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end

@@ -1,0 +1,40 @@
+# nomes dos campos como aparecem nas mensagens de erro ("Número não pode ficar em branco")
+pt-BR:
+  activerecord:
+    models:
+      user: "Conta"
+      pet: "Pet"
+      address: "Endereço"
+      adoption: "Preferências"
+      match: "Solicitação de adoção"
+      organization: "ONG"
+    attributes:
+      user:
+        nome: "Nome"
+        email: "E-mail"
+        password: "Senha"
+        password_confirmation: "Confirmação da senha"
+        current_password: "Senha atual"
+        dias_visita: "Dias de visita"
+        visita_das: "Começo"
+        visita_ate: "Fim"
+      address:
+        user: "Conta"
+        rua: "Rua"
+        numero: "Número"
+        cidade: "Cidade"
+        cep: "CEP"
+      pet:
+        nome: "Nome"
+        especie: "Espécie"
+        sexo: "Sexo"
+        idade: "Idade"
+        porte: "Porte"
+        personalidade: "Personalidade"
+        photos: "Fotos"
+      adoption:
+        tipo_moradia: "Tipo de moradia"
+      organization:
+        nome: "Nome da ONG"
+      favorite:
+        pet: "Pet"
