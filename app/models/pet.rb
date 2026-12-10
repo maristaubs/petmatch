@@ -15,7 +15,7 @@ class Pet < ApplicationRecord
 
   # o pet fica no endereço de quem cuida dele
   def endereco
-    user.addresses.first
+    user.endereco
   end
 
   # frase do topo da página do pet, pulando o que estiver vazio

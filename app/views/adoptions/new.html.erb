@@ -1,19 +1,6 @@
 <%= simple_form_for(@adoption, html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
   <%= render "shared/topo_perguntas" %>
 
-  <% if current_user.addresses.size == 1 %>
-    <%= f.hidden_field :address_id, value: current_user.addresses.first.id %>
-  <% else %>
-    <section class="pergunta" data-perguntas-target="passo">
-      <h1>Para qual <strong>casa</strong>?</h1>
-      <div class="opcoes">
-        <% current_user.addresses.each do |address| %>
-          <%= render "adoptions/opcao", f: f, campo: :address_id, valor: address.id, nome: address.completo, icone: "casa" %>
-        <% end %>
-      </div>
-    </section>
-  <% end %>
-
   <section class="pergunta" data-perguntas-target="passo">
     <h1>Cachorro ou <strong>gato</strong>?</h1>
     <p class="pergunta-sub">Qual você quer levar para casa?</p>

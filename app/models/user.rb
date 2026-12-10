@@ -23,6 +23,16 @@ class User < ApplicationRecord
 
   # cada conta é de um jeito só, escolhido ao criar a conta:
   # "adotar" (quer adotar) ou "cuidar" (ONG ou pessoa que doa pets)
+  # cada pessoa tem uma casa só (as respostas de "Quero adotar") e um endereço só.
+  # contas antigas podem ter mais de um: vale o último
+  def casa
+    adoptions.last
+  end
+
+  def endereco
+    casa&.address || addresses.last
+  end
+
   def cuida_de_pets?
     perfil == "cuidar"
   end

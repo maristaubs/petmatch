@@ -7,7 +7,6 @@ class PetsController < ApplicationController
     # se a pessoa já tem um pedido de adoção, mostra só os pets que combinam
     # (?todos=true mostra todos, sem filtro)
     if user_signed_in? && params[:todos].blank?
-      session[:adoption_id] = params[:adoption_id] if params[:adoption_id]
       @adoption = adoption_escolhida
     end
     if @adoption

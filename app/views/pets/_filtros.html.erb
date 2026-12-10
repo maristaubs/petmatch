@@ -1,24 +1,11 @@
 <%# barra logo acima das fotos: botão que abre o painel, os filtros ativos (cada um com × para tirar) e o total %>
 <div class="barra-filtros">
   <div class="container barra-filtros-dentro">
-    <div class="dropdown">
-      <button type="button" class="botao-endereco" data-bs-toggle="dropdown" aria-expanded="false">
-        <%= render "icones/local" %>
-        <span class="botao-endereco-txt"><span class="perto-de">Perto de </span><b><%= adoption.address.rua %>, <%= adoption.address.numero %></b></span>
-      </button>
-      <div class="dropdown-menu menu-endereco">
-        <% current_user.adoptions.includes(:address).each do |outra| %>
-          <% if outra == adoption %>
-            <span class="menu-endereco-item escolhido"><%= outra.address.completo %> <small>✓</small></span>
-          <% else %>
-            <%= link_to outra.address.completo, pets_path(adoption_id: outra.id), class: "menu-endereco-item" %>
-          <% end %>
-        <% end %>
-        <button type="button" class="menu-endereco-item menu-endereco-novo" data-bs-toggle="modal" data-bs-target="#modal-endereco">
-          + Outro endereço
-        </button>
-      </div>
-    </div>
+    <%# o endereço da pessoa: clicar leva para mudar %>
+    <%= link_to edit_address_path(adoption.address), class: "botao-endereco" do %>
+      <%= render "icones/local" %>
+      <span class="botao-endereco-txt"><span class="perto-de">Perto de </span><b><%= adoption.address.rua %>, <%= adoption.address.numero %></b></span>
+    <% end %>
     <button type="button" class="botao-filtros" data-bs-toggle="offcanvas" data-bs-target="#painel-filtros">
       <%= render "icones/filtros" %> Filtros
       <% if adoption.filtros_ativos.any? %>
@@ -84,38 +71,4 @@
       </button>
     </div>
   <% end %>
-</div>
-
-<%# pop-up do "+ Outro endereço": não sai da lista; o endereço novo herda os filtros %>
-<div class="modal fade modal-endereco" id="modal-endereco" tabindex="-1" aria-labelledby="modal-endereco-titulo" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <%= form_with url: outro_endereco_path(adoption), method: :post do %>
-        <div class="modal-header">
-          <h2 id="modal-endereco-titulo">Outro endereço</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-        </div>
-        <div class="modal-body">
-          <p class="painel-dica">Seus filtros continuam os mesmos. Só a distância passa a contar deste endereço.</p>
-          <div class="campos-endereco">
-            <label class="campo-cep">CEP <%= text_field_tag "address[cep]", nil, class: "form-control", inputmode: "numeric", placeholder: "00000-000", required: true, maxlength: 9, pattern: "[0-9]{5}-[0-9]{3}", title: "O CEP tem 8 números", data: { controller: "cep", action: "input->cep#formatar" } %></label>
-            <label class="campo-rua">Rua ou avenida <%= text_field_tag "address[rua]", nil, class: "form-control", required: true, autocomplete: "address-line1" %></label>
-            <label class="campo-numero">Número <%= text_field_tag "address[numero]", nil, class: "form-control", required: true %></label>
-            <label class="campo-cidade">Cidade <%= text_field_tag "address[cidade]", nil, class: "form-control", required: true %></label>
-          </div>
-          <fieldset class="painel-linha">
-            <legend>É casa ou apartamento?</legend>
-            <div class="painel-chips">
-              <label class="painel-chip"><%= radio_button_tag :tipo_moradia, "casa", adoption.tipo_moradia == "casa" %><span>Casa</span></label>
-              <label class="painel-chip"><%= radio_button_tag :tipo_moradia, "apartamento", adoption.tipo_moradia == "apartamento" %><span>Apartamento</span></label>
-            </div>
-          </fieldset>
-        </div>
-        <div class="painel-rodape">
-          <button type="button" class="painel-limpar" data-bs-dismiss="modal">Cancelar</button>
-          <button type="submit" class="painel-ver">Usar este endereço</button>
-        </div>
-      <% end %>
-    </div>
-  </div>
 </div>
