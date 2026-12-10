@@ -45,6 +45,8 @@ class Match < ApplicationRecord
       [enviada, ["feito", "Aprovada", dia(respondido_em)], ["feito", "Visita", dia(data_visita)], ["parou", "Não confirmada", dia(updated_at)]]
     when "encerrado"
       [enviada, ["parou", "Encerrada", dia(updated_at)]]
+    when "cancelado"
+      [enviada, ["parou", "Cancelada", dia(updated_at)]]
     else
       [enviada]
     end

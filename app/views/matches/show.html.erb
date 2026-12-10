@@ -77,7 +77,7 @@
       <% end %>
       <%= render "matches/parecidos", match: @match %>
 
-    <% when "encerrado" %>
+    <% when "encerrado", "cancelado" %>
       <%= render "matches/parecidos", match: @match %>
     <% end %>
 

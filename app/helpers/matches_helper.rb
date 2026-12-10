@@ -61,6 +61,8 @@ module MatchesHelper
       ["#{artigo.upcase} <strong>#{nome}</strong> é #{pet.sexo == "fêmea" ? "sua" : "seu"}!", "#{quem_cuida} confirmou a adoção.", quem_pediu]
     when "não confirmado"
       ["Adoção <strong>não confirmada</strong>", "Depois da visita, a adoção d#{artigo} #{nome} não seguiu adiante.", nil]
+    when "cancelado"
+      ["Solicitação <strong>cancelada</strong>", "Você cancelou a solicitação para adotar #{artigo} #{nome}.", nil]
     else
       ["<strong>#{nome}</strong> encontrou outra casa", "#{artigo.upcase} #{nome} foi adotad#{artigo} por outra pessoa, e a sua solicitação foi encerrada.", nil]
     end
@@ -85,6 +87,8 @@ module MatchesHelper
       ["#{artigo.upcase} <strong>#{nome}</strong> foi adotad#{artigo}", "#{ele.capitalize} foi para a casa de #{pessoa}.", quem_pediu]
     when "não confirmado"
       ["Adoção <strong>não confirmada</strong>", "#{artigo.upcase} #{nome} voltou para a lista de pets.", quem_pediu]
+    when "cancelado"
+      ["Solicitação <strong>cancelada</strong>", "#{pessoa} desistiu de adotar #{artigo} #{nome}.", quem_pediu]
     else
       ["Solicitação <strong>encerrada</strong>", "#{artigo.upcase} #{nome} foi adotad#{artigo} por outra pessoa.", quem_pediu]
     end
