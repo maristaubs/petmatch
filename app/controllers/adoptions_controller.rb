@@ -13,6 +13,10 @@ class AdoptionsController < ApplicationController
     # o pedido precisa de uma casa: se a pessoa ainda não tem endereço, cadastra primeiro
     if current_user.addresses.empty?
       redirect_to new_address_path
+    # quem já respondeu as preferências vai direto para os pets que combinam
+    # ("Quero adotar" e "Achar meu pet" não pedem tudo de novo). ?nova=1 é para uma casa nova
+    elsif current_user.adoptions.any? && params[:nova].blank?
+      redirect_to pets_path
     else
       @adoption = Adoption.new
     end

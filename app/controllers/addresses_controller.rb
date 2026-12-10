@@ -13,7 +13,8 @@ class AddressesController < ApplicationController
       if params[:para] == "pet"
         redirect_to new_pet_path
       else
-        redirect_to new_adoption_path
+        # endereço novo: as preferências dessa casa, mesmo para quem já tem outra
+        redirect_to new_adoption_path(nova: 1)
       end
     else
       render :new, status: :unprocessable_entity
