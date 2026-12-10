@@ -1,0 +1,23 @@
+<%# quando não deu certo: até 3 pets da mesma espécie que combinam com a pessoa %>
+<% pet = match.pet %>
+<% outros = match.adoption.pets_que_combinam.where(especie: pet.especie).where.not(id: pet.id).limit(3) %>
+<% if outros.any? %>
+  <div class="parecidos">
+    <h3>Outros <%= pet.especie == "gato" ? "gatos" : "cachorros" %> perto de você</h3>
+    <div class="parecidos-lista">
+      <% outros.each do |outro| %>
+        <%= link_to pet_path(outro), class: "parecido" do %>
+          <%= render "shared/foto_pet", pet: outro, largura: 360, altura: 360 %>
+          <b><%= outro.nome %></b>
+          <span>
+            <%= idade_do_pet(outro) %>
+            <% if match.adoption.address.geocoded? && outro.endereco&.geocoded? %>
+              · <%= match.adoption.address.distance_to(outro.endereco).round %> km
+            <% end %>
+          </span>
+        <% end %>
+      <% end %>
+    </div>
+    <%= link_to "Ver todos os pets", pets_path, class: "link-forte" %>
+  </div>
+<% end %>

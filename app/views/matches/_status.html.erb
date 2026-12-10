@@ -1,4 +1,5 @@
-<span class="pill pill-<%= match.status %>">
+<%# "não confirmado" vira a classe pill-nao-confirmado %>
+<span class="pill pill-<%= match.status.parameterize %>">
   <i class="ponto"></i>
   <% if match.status == "pendente" %>
     Esperando resposta
@@ -8,6 +9,8 @@
     Não aprovada
   <% elsif match.status == "encerrado" %>
     Encerrada
+  <% elsif match.status == "não confirmado" %>
+    Não confirmada
   <% elsif match.status == "adotado" %>
     Adotad<%= match.pet.artigo %>
   <% else %>

@@ -44,6 +44,13 @@ class Pet < ApplicationRecord
     end
   end
 
+  # depois de uma visita que não virou adoção: volta para a lista,
+  # a não ser que outra pessoa já tenha visita marcada
+  def voltar_para_a_lista
+    outra_visita = matches.where(status: "aceito").where.not(data_visita: nil).exists?
+    update(status: outra_visita ? "visita marcada" : "disponível")
+  end
+
   private
 
   def must_have_at_least_one_photo

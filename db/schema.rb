@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_172542) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_145037) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -89,6 +89,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_172542) do
     t.datetime "updated_at", null: false
     t.bigint "adoption_id", null: false
     t.text "recado"
+    t.text "motivo"
+    t.datetime "respondido_em"
+    t.boolean "perguntou_visita", default: false
     t.index ["adoption_id"], name: "index_matches_on_adoption_id"
     t.index ["pet_id"], name: "index_matches_on_pet_id"
   end

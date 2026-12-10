@@ -1,0 +1,44 @@
+<%# sininho da navbar: abre a lista dos últimos avisos por cima da página.
+    Os novos ficam em destaque; clicar num aviso marca como lido e leva para a solicitação %>
+<% avisos = current_user.notifications.includes(match: [:pet, { adoption: :user }]).order(created_at: :desc).limit(8) %>
+<% novos = current_user.notifications.where(lida: false).count %>
+<div class="nb-avisos" data-controller="avisos">
+  <button type="button" class="nb-ic nb-sino" aria-label="Avisos" aria-expanded="false" data-avisos-target="botao" data-action="avisos#alternar">
+    <%= render "icones/sino" %>
+    <% if novos > 0 %>
+      <span class="nb-contador"><%= novos %></span>
+    <% end %>
+  </button>
+
+  <div class="pop" data-avisos-target="lista" hidden>
+    <div class="pop-topo">
+      <b>Avisos</b>
+      <% if novos > 0 %>
+        <%= button_to "Marcar todas como lidas", ler_todas_notifications_path, method: :patch, class: "pop-ler" %>
+      <% end %>
+    </div>
+
+    <% if avisos.empty? %>
+      <p class="pop-vazio">Nenhum aviso por enquanto. Quando chegar uma solicitação ou uma resposta, aparece aqui.</p>
+    <% end %>
+
+    <% avisos.group_by(&:lida).sort_by { |lida, _| lida ? 1 : 0 }.each do |lida, grupo| %>
+      <p class="pop-grupo"><%= lida ? "Anteriores" : "Novos" %></p>
+      <% grupo.each do |notification| %>
+        <%= button_to notification_path(notification), method: :patch, class: "pi #{"novo" unless lida}" do %>
+          <span class="pi-av">
+            <%= outra_pessoa(notification).nome_publico.first.upcase %>
+            <%= render "shared/foto_pet", pet: notification.match.pet, largura: 60, altura: 60 %>
+          </span>
+          <span class="pi-txt">
+            <span class="pi-frase"><%= texto_do_aviso(notification) %></span>
+            <small><%= quando(notification.created_at) %></small>
+          </span>
+          <% unless lida %><span class="pi-ponto"></span><% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <%= link_to "Ver todos os avisos", notifications_path, class: "pop-todos" %>
+  </div>
+</div>

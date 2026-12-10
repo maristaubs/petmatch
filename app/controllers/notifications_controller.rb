@@ -9,4 +9,9 @@ class NotificationsController < ApplicationController
     @notification.update(lida: true)
     redirect_to match_path(@notification.match)
   end
+
+  def ler_todas
+    current_user.notifications.where(lida: false).update_all(lida: true)
+    redirect_back fallback_location: notifications_path
+  end
 end

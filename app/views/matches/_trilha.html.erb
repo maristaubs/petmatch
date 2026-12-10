@@ -1,0 +1,10 @@
+<%# linha do tempo do pedido: enviada, resposta, visita, adoção. Cada passo anima em sequência (--i) %>
+<ol class="trilha">
+  <% etapas.each_with_index do |(classe, titulo, detalhe), i| %>
+    <li class="<%= classe %>" style="--i: <%= i %>">
+      <span class="trilha-ponto"><%= "✓" if classe == "feito" %><%= "✕" if classe == "parou" %></span>
+      <b><%= titulo %></b>
+      <small><%= detalhe %></small>
+    </li>
+  <% end %>
+</ol>

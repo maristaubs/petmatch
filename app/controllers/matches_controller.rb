@@ -29,8 +29,8 @@ class MatchesController < ApplicationController
     pedido = current_user.matches.find_by(pet: @pet)
     if pedido
       redirect_to match_path(pedido)
-    # já foi adotado: a página do pet explica
-    elsif @pet.status == "adotado"
+    # adotado, com visita marcada ou pausado: a página do pet explica
+    elsif @pet.status != "disponível"
       redirect_to pet_path(@pet)
     # para pedir, a pessoa precisa ter respondido as preferências (casa, criança, bichos)
     elsif current_user.adoptions.empty?
@@ -50,7 +50,7 @@ class MatchesController < ApplicationController
     # o pedido de adoção tem que ser da própria pessoa
     @match.adoption = current_user.adoptions.find_by(id: params[:match][:adoption_id])
     @match.status = "pendente"
-    if @pet.status == "adotado"
+    if @pet.status != "disponível"
       redirect_to pet_path(@pet)
     elsif @match.save
       # avisa quem cuida do pet
@@ -63,33 +63,61 @@ class MatchesController < ApplicationController
 
   def update
     @match = Match.find(params[:id])
-    pet = @match.pet
-    if pet.user == current_user
-      # quem cuida aprova, não aprova ou marca como adotado, e quem pediu fica sabendo
-      @match.update(status: params[:match][:status])
-      if @match.status == "adotado"
-        pet.marcar_como_adotado(@match)
-        # Sua casa: a casa para onde o pet foi passa a ter esse bicho
-        if pet.especie == "cachorro"
-          @match.adoption.update(tem_cachorros: true)
-        else
-          @match.adoption.update(tem_gatos: true)
-        end
-        avisar(@match.adoption.user, "#{pet.nome} é #{pet.sexo == "fêmea" ? "sua" : "seu"}! #{pet.user.nome_publico} confirmou a adoção.")
-      elsif @match.status == "aceito"
-        avisar(@match.adoption.user, "#{pet.user.nome_publico} aprovou sua solicitação de adoção d#{pet.artigo} #{pet.nome}. Escolha o dia da visita.")
-      else
-        avisar(@match.adoption.user, "Sua solicitação de adoção d#{pet.artigo} #{pet.nome} não foi aprovada.")
-      end
+    if @match.pet.user == current_user
+      responder_como_quem_cuida
     elsif @match.adoption.user == current_user
-      # quem quer adotar escolhe o dia da visita, e quem cuida fica sabendo
-      @match.update(data_visita: params[:match][:data_visita])
-      avisar(pet.user, "#{current_user.nome} marcou a visita para #{pet.artigo} #{pet.nome}: #{@match.data_visita.strftime("%d/%m às %Hh")}.")
+      marcar_visita
     end
     redirect_to match_path(@match)
   end
 
   private
+
+  # quem cuida aprova ou não; depois da visita, conta se o pet foi adotado.
+  # quem pediu sempre fica sabendo pelo sininho
+  def responder_como_quem_cuida
+    pet = @match.pet
+    quem_pediu = @match.adoption.user
+    novo_status = params[:match][:status]
+    motivo = params[:match][:motivo].presence
+
+    if params[:match][:visita] == "não aconteceu"
+      # a visita é desmarcada: o pet volta para a lista e quem pediu escolhe outro dia
+      @match.update(data_visita: nil, perguntou_visita: false)
+      pet.voltar_para_a_lista
+      avisar(quem_pediu, "A visita para #{pet.artigo} #{pet.nome} não aconteceu. Escolha outro dia.")
+    elsif novo_status == "aceito"
+      @match.update(status: "aceito", respondido_em: Time.current)
+      avisar(quem_pediu, "#{pet.user.nome_publico} aprovou sua solicitação de adoção d#{pet.artigo} #{pet.nome}. Escolha o dia da visita.")
+    elsif novo_status == "recusado"
+      @match.update(status: "recusado", motivo: motivo, respondido_em: Time.current)
+      avisar(quem_pediu, "Sua solicitação de adoção d#{pet.artigo} #{pet.nome} não foi aprovada.")
+    elsif novo_status == "adotado"
+      @match.update(status: "adotado")
+      pet.marcar_como_adotado(@match)
+      # Sua casa: a casa para onde o pet foi passa a ter esse bicho
+      if pet.especie == "cachorro"
+        @match.adoption.update(tem_cachorros: true)
+      else
+        @match.adoption.update(tem_gatos: true)
+      end
+      avisar(quem_pediu, "#{pet.nome} é #{pet.sexo == "fêmea" ? "sua" : "seu"}! #{pet.user.nome_publico} confirmou a adoção.")
+    elsif novo_status == "não confirmado"
+      @match.update(status: "não confirmado", motivo: motivo)
+      pet.voltar_para_a_lista
+      avisar(quem_pediu, "A adoção d#{pet.artigo} #{pet.nome} não foi confirmada depois da visita.")
+    end
+  end
+
+  # quem pediu escolhe o dia da visita (só depois de aprovada); o pet sai da lista até lá
+  def marcar_visita
+    return unless @match.status == "aceito" && params[:match][:data_visita].present?
+
+    pet = @match.pet
+    @match.update(data_visita: params[:match][:data_visita], perguntou_visita: false)
+    pet.update(status: "visita marcada")
+    avisar(pet.user, "#{current_user.nome} marcou a visita para #{pet.artigo} #{pet.nome}: #{@match.data_visita.strftime("%d/%m às %Hh")}.")
+  end
 
   def avisar(user, texto)
     notification = Notification.new(texto: texto)
