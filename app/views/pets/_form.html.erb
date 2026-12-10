@@ -70,7 +70,7 @@
         <h2>Fotos</h2>
         <div class="fotos-form" data-controller="fotos">
           <label class="fotos-solta">
-            <%= f.file_field :photos, multiple: true, accept: "image/*", required: true, data: { action: "fotos#escolher", fotos_target: "campo" } %>
+            <%= f.file_field :photos, multiple: true, accept: "image/*", required: pet.new_record?, data: { action: "fotos#escolher", fotos_target: "campo" } %>
             <%= render "icones/pata" %>
             <b>Escolha ou solte as fotos aqui</b>
             <span>A primeira vira a capa na lista de pets.</span>

@@ -180,7 +180,7 @@ personalidades = [
 nomes.each do |dados|
   # porte é só de cachorro
   porte = dados[:especie] == "cachorro" ? ["pequeno", "médio", "grande"].sample : nil
-  pet = Pet.create!(
+  pet = Pet.new(
     user: cuidadores.sample,
     nome: dados[:nome],
     especie: dados[:especie],
@@ -199,9 +199,11 @@ nomes.each do |dados|
   )
 
   # fotos: tudo o que estiver na pasta db/fotos/nome-do-pet (ex.: db/fotos/mel)
+  # entram antes de salvar, porque o pet precisa ter pelo menos uma foto
   Dir.glob("db/fotos/#{pet.nome.downcase}/*").each do |arquivo|
     pet.photos.attach(io: File.open(arquivo), filename: File.basename(arquivo))
   end
+  pet.save!
 end
 
 puts "Pronto: #{User.count} usuários, #{Organization.count} ONGs, #{Adoption.count} pedidos de adoção e #{Pet.count} pets."
