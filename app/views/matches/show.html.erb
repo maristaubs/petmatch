@@ -1,100 +1,161 @@
-<% if @match.status == "pendente" && @sou_quem_adota %>
-  <%= render "matches/enviado", match: @match %>
-<% else %>
-<% if @match.status == "pendente" %>
-  <%= render "shared/topo", titulo: "#{@match.adoption.user.nome} quer adotar #{@match.pet.nome}" %>
-<% elsif @match.status == "aceito" %>
-  <%= render "shared/topo", titulo: "Deu match com <strong>#{@match.pet.nome}</strong>!".html_safe %>
-<% elsif @match.status == "adotado" && @sou_quem_adota %>
-  <%= render "shared/topo", titulo: "<strong>#{@match.pet.nome}</strong> é #{@match.pet.sexo == "fêmea" ? "sua" : "seu"}!".html_safe %>
-<% elsif @match.status == "adotado" %>
-  <%= render "shared/topo", titulo: "<strong>#{@match.pet.nome}</strong> foi adotad#{@match.pet.artigo}".html_safe %>
-<% elsif @match.status == "encerrado" %>
-  <%= render "shared/topo", titulo: "<strong>#{@match.pet.nome}</strong> encontrou outra casa".html_safe %>
-<% else %>
-  <%= render "shared/topo", titulo: "Solicitação <strong>não aprovada</strong>".html_safe %>
-<% end %>
+<%# a tela do pedido é uma só para todas as etapas: muda o título, a linha do tempo e o cartão de baixo.
+    Quem adota e quem cuida veem a mesma estrutura, cada um com o seu texto %>
+<% pet = @match.pet %>
+<% quem_pediu = @match.adoption.user %>
+<% titulo, frase, ao_lado = topo_do_pedido(@match, @sou_quem_cuida) %>
+<% encontro = @match.status == "adotado" || (@match.status == "aceito" && @match.data_visita.nil? && @sou_quem_adota) %>
 
-<div class="container">
-  <div class="cartao-form">
-    <div class="d-flex align-items-center gap-3 mb-4">
-      <div class="cm-foto"><%= render "shared/foto_pet", pet: @match.pet, largura: 200, altura: 200 %></div>
-      <div>
-        <h2 class="h3 mb-1"><%= link_to @match.pet.nome, pet_path(@match.pet), class: "text-decoration-none" %></h2>
-        <%= render "matches/status", match: @match %>
+<div class="faixa-nav"></div>
+<%= render "icones/pelo" %>
+
+<section class="acompanha">
+  <div class="acompanha-fotos <%= "encontro" if encontro %> <%= "com-carimbo" if @match.status == "adotado" %>">
+    <span class="af-pet"><%= render "shared/foto_pet", pet: pet, largura: 240, altura: 240 %></span>
+    <% if ao_lado %>
+      <span class="af-pessoa"><%= render "shared/avatar", user: ao_lado, tamanho: 112 %></span>
+    <% end %>
+    <% if @match.status == "adotado" %>
+      <span class="carimbo">Adotad<%= pet.artigo %></span>
+    <% end %>
+  </div>
+
+  <h1><%= titulo.html_safe %></h1>
+  <p class="acompanha-frase"><%= frase.html_safe %></p>
+
+  <%= render "matches/trilha", etapas: @match.etapas(@sou_quem_cuida) %>
+
+  <% if @sou_quem_adota %>
+    <%# ---------- quem pediu para adotar ---------- %>
+    <% case @match.status %>
+    <% when "pendente" %>
+      <div class="acompanha-cartao">
+        <% if @match.recado.present? %>
+          <p class="rotulo-peq">Seu recado</p>
+          <p class="recado">“<%= @match.recado %>”</p>
+        <% end %>
+        <p class="apoio">Quando <%= pet.user.nome_publico %> responder, chega um aviso no sininho.</p>
+        <div class="acoes">
+          <%= render "shared/botao", texto: "Ver minhas solicitações", caminho: matches_path %>
+          <%= link_to "Ver outros pets", pets_path, class: "link-forte" %>
+        </div>
       </div>
-    </div>
 
-    <% if @match.status == "pendente" %>
-      <% if @match.recado.present? %>
-        <blockquote class="pedido-recado">“<%= @match.recado %>”</blockquote>
+    <% when "aceito" %>
+      <% if @match.data_visita.nil? %>
+        <div class="acompanha-cartao largo">
+          <h3>Escolha o dia da visita</h3>
+          <%= render "matches/escolher_visita", match: @match %>
+        </div>
+      <% elsif @match.visita_feita? %>
+        <div class="acompanha-cartao">
+          <p>Quando <%= pet.user.nome_publico %> contar como foi, chega um aviso no sininho.</p>
+        </div>
+      <% else %>
+        <div class="acompanha-cartao">
+          <div class="linha-ic">
+            <%= render "icones/visita" %>
+            <span>
+              <b><%= visita_por_extenso(@match.data_visita).capitalize %></b>
+              <small><%= pet.endereco&.completo %></small>
+            </span>
+          </div>
+          <p class="apoio">Depois da visita, <%= pet.user.nome_publico %> conta aqui se <%= pet.artigo %> <%= pet.nome %> vai para a sua casa.</p>
+          <%# mudar o dia: abre o mesmo calendário %>
+          <details class="mudar-dia">
+            <summary>Mudar o dia</summary>
+            <%= render "matches/escolher_visita", match: @match %>
+          </details>
+        </div>
       <% end %>
+
+    <% when "recusado", "não confirmado" %>
+      <% if @match.motivo.present? %>
+        <div class="acompanha-cartao motivo">
+          <p class="rotulo-peq"><%= @match.status == "recusado" ? "Motivo" : "O que #{pet.user.nome_publico} anotou" %></p>
+          <p><%= @match.motivo %></p>
+        </div>
+      <% end %>
+      <%= render "matches/parecidos", match: @match %>
+
+    <% when "encerrado" %>
+      <%= render "matches/parecidos", match: @match %>
+    <% end %>
+
+  <% else %>
+    <%# ---------- quem cuida do pet ---------- %>
+    <% case @match.status %>
+    <% when "pendente" %>
+      <div class="acompanha-cartao">
+        <% if @match.recado.present? %>
+          <blockquote class="pedido-recado">“<%= @match.recado %>”</blockquote>
+        <% end %>
         <ul class="pet-checklist">
           <li class="sim">Mora em: <%= @match.adoption.tipo_moradia %></li>
           <li class="<%= @match.adoption.tem_criancas ? "sim" : "nao" %>">Tem crianças</li>
           <li class="<%= @match.adoption.tem_cachorros ? "sim" : "nao" %>">Tem cachorros</li>
           <li class="<%= @match.adoption.tem_gatos ? "sim" : "nao" %>">Tem gatos</li>
         </ul>
-        <div class="d-flex flex-wrap gap-2">
+        <div class="responder">
           <%= simple_form_for @match do |f| %>
             <%= f.hidden_field :status, value: "aceito" %>
-            <%= f.button :submit, "Aprovar", class: "btn btn-primary" %>
+            <%= render "shared/enviar", texto: "Aprovar" %>
           <% end %>
-          <%= simple_form_for @match do |f| %>
-            <%= f.hidden_field :status, value: "recusado" %>
-            <%= f.button :submit, "Não aprovar", class: "btn btn-outline-secondary" %>
+          <%# não aprovar abre o campo do motivo, que quem pediu lê na tela dela %>
+          <details class="nao-aprovar">
+            <summary>Não aprovar</summary>
+            <%= simple_form_for @match do |f| %>
+              <%= f.hidden_field :status, value: "recusado" %>
+              <%= f.input :motivo, as: :text, required: false, label: "Motivo (opcional)", hint: "#{quem_pediu.nome} lê isto na tela da solicitação.", input_html: { rows: 3 } %>
+              <%= f.button :submit, "Não aprovar", class: "btn btn-outline-secondary" %>
+            <% end %>
+          </details>
+        </div>
+      </div>
+
+    <% when "aceito" %>
+      <% if @match.visita_feita? %>
+        <%# depois da visita: adotado ou não %>
+        <%= simple_form_for @match, html: { class: "como-foi" } do |f| %>
+          <label class="escolha">
+            <%= f.radio_button :status, "adotado", required: true %>
+            <span class="escolha-caixa"></span>
+            <span><b><%= pet.artigo.upcase %> <%= pet.nome %> vai para a casa de <%= quem_pediu.nome %></b>
+              <small><%= pet.sexo == "fêmea" ? "Ela" : "Ele" %> sai da lista e as outras solicitações são encerradas.</small></span>
+          </label>
+          <label class="escolha">
+            <%= f.radio_button :status, "não confirmado" %>
+            <span class="escolha-caixa"></span>
+            <span><b><%= pet.artigo.upcase %> <%= pet.nome %> não vai para a casa de <%= quem_pediu.nome %></b>
+              <small><%= pet.sexo == "fêmea" ? "Ela" : "Ele" %> volta para a lista e as outras solicitações continuam valendo.</small></span>
+          </label>
+          <div class="como-foi-motivo">
+            <%= f.input :motivo, as: :text, required: false, label: "O que aconteceu? (opcional)", hint: "#{quem_pediu.nome} lê isto na tela da solicitação.", input_html: { rows: 3 } %>
+          </div>
+          <%= render "shared/enviar", texto: "Confirmar" %>
+        <% end %>
+        <div class="apoio centro nao-aconteceu">
+          <%= button_to "A visita não aconteceu", match_path(@match), method: :patch, params: { match: { visita: "não aconteceu" } }, class: "link-botao" %>
+          <span>e <%= quem_pediu.nome %> escolhe outro dia.</span>
+        </div>
+      <% else %>
+        <div class="acompanha-cartao">
+          <p class="rotulo-peq">Quem quer adotar</p>
+          <p><%= quem_pediu.nome %> · <%= mail_to quem_pediu.email %></p>
+          <% if @match.data_visita %>
+            <p class="apoio">Depois da visita, chega um aviso no sininho para você contar como foi.</p>
           <% end %>
         </div>
-
-    <% elsif @match.status == "aceito" %>
-      <% if @match.data_visita %>
-        <p class="cp-linha mb-3"><%= render "icones/visita" %>Visita marcada para <%= @match.data_visita.strftime("%d/%m às %Hh") %>.</p>
-      <% end %>
-      <% if @sou_quem_adota %>
-        <%= simple_form_for @match do |f| %>
-          <% horarios = @match.pet.user.horarios_livres %>
-          <% if horarios.any? %>
-            <%# só os dias e horários em que quem cuida recebe visita %>
-            <%= f.input :data_visita, label: "Quando você quer visitar?", collection: horarios,
-                        label_method: ->(h) { "#{User::DIAS_DA_SEMANA[h.wday].capitalize}, #{h.strftime("%d/%m às %Hh")}" },
-                        value_method: ->(h) { h }, include_blank: "Escolha um horário" %>
-          <% else %>
-            <%= f.input :data_visita, as: :datetime, html5: true, label: "Quando você quer visitar?" %>
-          <% end %>
-          <%= f.button :submit, "Marcar visita", class: "btn btn-primary" %>
-        <% end %>
-      <% else %>
-        <p>Quem quer adotar: <%= @match.adoption.user.nome %> (<%= @match.adoption.user.email %>)</p>
-        <%# depois da visita, quando o pet vai para a casa nova %>
-        <%= simple_form_for @match, data: { turbo_confirm: "Confirmar que #{@match.pet.artigo} #{@match.pet.nome} foi adotad#{@match.pet.artigo} por #{@match.adoption.user.nome}? #{@match.pet.artigo.upcase} #{@match.pet.nome} sai da lista de pets e as outras solicitações são encerradas." } do |f| %>
-          <%= f.hidden_field :status, value: "adotado" %>
-          <%= f.button :submit, "Marcar como adotad#{@match.pet.artigo}", class: "btn btn-primary" %>
-        <% end %>
       <% end %>
 
-    <% elsif @match.status == "adotado" %>
-      <% if @sou_quem_adota %>
-        <% bicho = @match.pet.especie %>
-        <p><%= @match.pet.user.nome_publico %> confirmou a adoção. Atualizamos Sua casa: agora consta que você tem <%= bicho %> na <%= @match.adoption.address.rua %>, <%= @match.adoption.address.numero %>.</p>
-        <p class="mb-0"><%= link_to "Ver Sua casa", configuracoes_path(anchor: "casa") %></p>
-      <% else %>
-        <p class="mb-0">Adotad<%= @match.pet.artigo %> por <%= @match.adoption.user.nome %> (<%= @match.adoption.user.email %>).</p>
+    <% when "recusado", "não confirmado" %>
+      <% if @match.motivo.present? %>
+        <div class="acompanha-cartao motivo">
+          <p class="rotulo-peq">O que você escreveu</p>
+          <p><%= @match.motivo %></p>
+        </div>
       <% end %>
-
-    <% elsif @match.status == "encerrado" %>
-      <p><%= @match.pet.artigo.upcase %> <%= @match.pet.nome %> foi adotad<%= @match.pet.artigo %> por outra pessoa, e a sua solicitação foi encerrada.</p>
-      <p class="mb-0"><%= link_to "Ver outros pets", pets_path %></p>
-
-    <% else %>
-      <p>A solicitação de adoção d<%= @match.pet.artigo %> <%= @match.pet.nome %> não foi aprovada por <%= @match.pet.user.nome_publico %>.</p>
-      <p class="mb-0"><%= link_to "Ver outros pets", pets_path %></p>
     <% end %>
 
-    <% if @sou_quem_cuida %>
-      <p class="mt-4 mb-0"><%= link_to "Ver adoções em andamento", pedidos_recebidos_path %></p>
-    <% else %>
-      <p class="mt-4 mb-0"><%= link_to "Ver minhas solicitações", matches_path %></p>
-    <% end %>
-  </div>
-</div>
-<% end %>
+    <p class="acompanha-voltar"><%= link_to "Ver adoções em andamento", pedidos_recebidos_path %></p>
+  <% end %>
+</section>

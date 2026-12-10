@@ -1,0 +1,48 @@
+<%# calendário com os dias livres de quem cuida; ao escolher o dia aparecem os horários.
+    O horário escolhido vai para o campo escondido data_visita %>
+<% por_dia = match.pet.user.horarios_livres.select { |h| h > Time.current }.group_by(&:to_date) %>
+<%= simple_form_for match, html: { class: "visita-form", data: { controller: "visita" } } do |f| %>
+  <% if por_dia.any? %>
+    <% inicio = Date.current.beginning_of_week(:sunday) %>
+    <% fim = por_dia.keys.max.end_of_week(:sunday) %>
+    <div class="cal">
+      <p class="cal-mes">
+        <%= MatchesHelper::MESES[inicio.month - 1].capitalize %> <%= inicio.year %>
+        <% if fim.month != inicio.month %>
+          · <%= MatchesHelper::MESES[fim.month - 1].capitalize %>
+        <% end %>
+      </p>
+      <div class="cal-dias">
+        <% %w[D S T Q Q S S].each do |letra| %><span class="cal-cab"><%= letra %></span><% end %>
+        <% (inicio..fim).each do |dia| %>
+          <% if por_dia[dia] %>
+            <button type="button" class="cal-livre" data-visita-target="dia" data-dia="<%= dia.iso8601 %>" data-action="visita#escolherDia"><%= dia.day %></button>
+          <% else %>
+            <span class="<%= "cal-passou" if dia < Date.current %> <%= "cal-hoje" if dia == Date.current %>"><%= dia.day %></span>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+    <div class="visita-lado">
+      <% por_dia.each do |dia, horarios| %>
+        <div class="visita-horas" data-visita-target="horarios" data-dia="<%= dia.iso8601 %>" hidden>
+          <b>Horários <%= dia.wday.zero? || dia.wday == 6 ? "no" : "na" %> <%= dia_por_extenso(dia) %></b>
+          <div class="chips">
+            <% horarios.each do |hora| %>
+              <button type="button" class="chip" data-action="visita#escolherHora" data-visita-valor-param="<%= hora.iso8601 %>"><%= hora.hour %>h</button>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+      <%= f.hidden_field :data_visita, value: nil, data: { visita_target: "campo" } %>
+      <p class="apoio">Visita em <%= match.pet.endereco&.cidade || "endereço de quem cuida" %>. O endereço completo aparece depois de confirmar.</p>
+      <%= render "shared/enviar", texto: "Confirmar visita", desligado: true, atributos: { data: { visita_target: "enviar" } } %>
+    </div>
+  <% else %>
+    <%# quem cuida ainda não escolheu os horários: qualquer dia e hora %>
+    <div class="visita-lado">
+      <%= f.input :data_visita, as: :datetime, html5: true, label: "Quando você quer visitar?" %>
+      <%= render "shared/enviar", texto: "Confirmar visita" %>
+    </div>
+  <% end %>
+<% end %>

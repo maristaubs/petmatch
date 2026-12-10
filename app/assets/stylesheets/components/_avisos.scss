@@ -112,3 +112,93 @@
   font-weight: 600;
   select { margin-left: 6px; padding: 8px 12px; border-radius: 12px; border: 0; font-weight: 600; }
 }
+
+// ---------- popup do sininho, na navbar ----------
+.nb-avisos { position: relative; display: flex; }
+.nb-sino { background: none; border: 0; padding: 0; cursor: pointer; }
+
+.pop {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 14px);
+  right: -60px;
+  width: 400px;
+  max-height: 560px;
+  max-height: 75vh;
+  overflow-y: auto;
+  background: $branco;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(20, 20, 20, .08), 0 16px 48px rgba(20, 20, 20, .18);
+  text-align: left;
+  &[hidden] { display: none; }
+}
+.pop-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 16px 18px 8px;
+  b { font: 900 20px $headers-font; font-variation-settings: "SOFT" 100; }
+  form { display: inline; }
+}
+.pop-ler { background: none; border: 0; padding: 0; font-size: 13px; font-weight: 600; color: $cinza-texto; }
+.pop-ler:hover { color: $preto; text-decoration: underline; }
+.pop-grupo {
+  margin: 0;
+  padding: 10px 18px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: $cinza-texto;
+}
+.pop-vazio { padding: 6px 18px 14px; margin: 0; font-size: 14px; color: $cinza-texto; }
+.pop-todos { display: block; padding: 12px 18px 16px; font-size: 13px; font-weight: 600; color: $preto; border-top: 1px solid $linha; margin-top: 6px; }
+
+// cada aviso: inicial da pessoa, com a foto do pet no cantinho
+.pi {
+  display: grid;
+  grid-template-columns: 46px 1fr 10px;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 18px;
+  align-items: start;
+  background: none;
+  border: 0;
+  text-align: left;
+  &:hover { background: #FAF8F3; }
+}
+.pi-av {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $cinza-card;
+  display: grid;
+  place-items: center;
+  font: 900 18px $headers-font;
+  font-variation-settings: "SOFT" 100;
+  img, svg {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    object-fit: cover;
+    border: 2px solid $branco;
+    background: $creme;
+  }
+  .novo & { background: $amarelo; }
+}
+.pi-frase { display: block; font-size: 14px; line-height: 1.4; color: #4A463F; b { color: $preto; } }
+.novo .pi-frase { color: $preto; }
+.pi-txt small { display: block; margin-top: 2px; font-size: 12px; color: $cinza-texto; }
+.novo .pi-txt small { color: $preto; font-weight: 600; }
+.pi-ponto { width: 10px; height: 10px; border-radius: 50%; background: $amarelo; box-shadow: 0 0 0 2px $branco, 0 0 0 3px #C9A92A; margin-top: 6px; }
+
+@media (max-width: 520px) {
+  // no celular a lista ocupa a largura da tela, presa embaixo da navbar
+  .nb-avisos { position: static; }
+  .nb { position: relative; }
+  .pop { left: 8px; right: 8px; top: 64px; width: auto; }
+}

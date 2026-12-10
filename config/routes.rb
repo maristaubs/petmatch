@@ -13,7 +13,10 @@ Rails.application.routes.draw do
   end
   resources :favorites, only: [:index, :destroy]
   # sininho: avisos de pedido recebido, aceito, recusado e visita marcada
-  resources :notifications, only: [:index, :update]
+  resources :notifications, only: [:index, :update] do
+    # "Marcar todas como lidas", no topo do popup do sininho
+    patch :ler_todas, on: :collection
+  end
   # dias e horários em que quem cuida recebe visita
   get "horarios", to: "horarios#edit", as: :horarios
   patch "horarios", to: "horarios#update"

@@ -19,14 +19,7 @@
 
   <div class="nb-dir">
     <% if user_signed_in? %>
-      <%# sininho: o número é quantos avisos ainda não foram abertos %>
-      <% avisos_novos = current_user.notifications.where(lida: false).count %>
-      <%= link_to notifications_path, class: "nb-ic nb-sino", aria: { label: "Avisos" } do %>
-        <%= render "icones/sino" %>
-        <% if avisos_novos > 0 %>
-          <span class="nb-contador"><%= avisos_novos %></span>
-        <% end %>
-      <% end %>
+      <%= render "shared/avisos" %>
       <%# favoritos: pets salvos antes de pedir, só para quem adota %>
       <% if current_user.adota? %>
         <%= link_to favorites_path, class: "nb-ic", aria: { label: "Favoritos" } do %>

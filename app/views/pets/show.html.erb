@@ -66,6 +66,10 @@
         <% elsif @pet.status == "adotado" %>
           <%# chegou por um link antigo ou pelos favoritos %>
           <p class="limite-solicitacoes"><%= @pet.artigo.upcase %> <%= @pet.nome %> já foi adotad<%= @pet.artigo %>. <%= link_to "Ver outros pets", pets_path %></p>
+        <% elsif @pet.status == "visita marcada" %>
+          <p class="limite-solicitacoes"><%= @pet.artigo.upcase %> <%= @pet.nome %> tem uma visita marcada com outra pessoa. Se a adoção não seguir, <%= @pet.sexo == "fêmea" ? "ela" : "ele" %> volta para a lista. <%= link_to "Ver outros pets", pets_path %></p>
+        <% elsif @pet.status == "pausado" %>
+          <p class="limite-solicitacoes"><%= @pet.artigo.upcase %> <%= @pet.nome %> não está recebendo solicitações agora. <%= link_to "Ver outros pets", pets_path %></p>
         <% elsif current_user.adoptions.empty? %>
           <%= render "shared/botao", texto: "Quero adotar", caminho: new_adoption_path %>
         <% elsif current_user.no_limite_de_solicitacoes? %>

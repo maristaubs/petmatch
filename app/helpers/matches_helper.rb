@@ -1,0 +1,92 @@
+module MatchesHelper
+  DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"]
+  MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
+           "agosto", "setembro", "outubro", "novembro", "dezembro"]
+
+  # "quinta, 17 de dezembro"
+  def dia_por_extenso(data)
+    "#{DIAS[data.wday]}, #{data.day} de #{MESES[data.month - 1]}"
+  end
+
+  # "quinta, 17 de dezembro, às 14h"
+  def visita_por_extenso(data)
+    "#{dia_por_extenso(data)}, às #{data.hour}h"
+  end
+
+  # a visita não aconteceu e a pessoa precisa escolher outro dia
+  def remarcar_visita?(match)
+    match.status == "aceito" && match.data_visita.nil? &&
+      match.notifications.where("texto LIKE ?", "A visita %não aconteceu%").exists?
+  end
+
+  # o topo da tela do pedido: título (com uma palavra em negrito), a frase de baixo
+  # e quem aparece ao lado da foto do pet (ou nil). Os nomes já vêm escapados (h),
+  # porque título e frase são mostrados como HTML
+  def topo_do_pedido(match, sou_quem_cuida)
+    pet = match.pet
+    nome = h(pet.nome)
+    artigo = pet.artigo
+    quem_cuida = h(pet.user.nome_publico)
+    quem_pediu = match.adoption.user
+    ele = pet.sexo == "fêmea" ? "ela" : "ele"
+    sou_quem_cuida ? topo_de_quem_cuida(match, pet, nome, artigo, ele, quem_pediu) : topo_de_quem_adota(match, pet, nome, artigo, quem_cuida, quem_pediu)
+  end
+
+  # a idade no feminino quando é fêmea: "Adulta", "Idosa", "Filhote"
+  def idade_do_pet(pet)
+    idade = pet.idade.to_s
+    idade = idade.sub(/o\z/, "a") if pet.sexo == "fêmea" && idade != "filhote"
+    idade.capitalize
+  end
+
+  private
+
+  def topo_de_quem_adota(match, pet, nome, artigo, quem_cuida, quem_pediu)
+    case match.status
+    when "pendente"
+      ["Solicitação <strong>enviada</strong>", "#{quem_cuida} vai ver suas respostas e o seu recado.", nil]
+    when "aceito"
+      if match.data_visita.nil? && remarcar_visita?(match)
+        ["Escolha <strong>outro dia</strong>", "A visita não aconteceu. Sua solicitação continua aprovada.", pet.user]
+      elsif match.data_visita.nil?
+        ["É um <strong>match!</strong>", "#{quem_cuida} aprovou sua solicitação para conhecer #{artigo} #{nome}.", pet.user]
+      elsif match.visita_feita?
+        ["Visita <strong>feita</strong>", "#{quem_cuida} vai contar aqui se #{artigo} #{nome} vai para a sua casa.", pet.user]
+      else
+        ["Visita <strong>marcada</strong>", "Até lá, #{artigo} #{nome} sai da lista de pets.", pet.user]
+      end
+    when "recusado"
+      ["Solicitação <strong>não aprovada</strong>", "#{quem_cuida} não aprovou a sua solicitação de adoção d#{artigo} #{nome}.", nil]
+    when "adotado"
+      ["#{artigo.upcase} <strong>#{nome}</strong> é #{pet.sexo == "fêmea" ? "sua" : "seu"}!", "#{quem_cuida} confirmou a adoção.", quem_pediu]
+    when "não confirmado"
+      ["Adoção <strong>não confirmada</strong>", "Depois da visita, a adoção d#{artigo} #{nome} não seguiu adiante.", nil]
+    else
+      ["<strong>#{nome}</strong> encontrou outra casa", "#{artigo.upcase} #{nome} foi adotad#{artigo} por outra pessoa, e a sua solicitação foi encerrada.", nil]
+    end
+  end
+
+  def topo_de_quem_cuida(match, pet, nome, artigo, ele, quem_pediu)
+    pessoa = h(quem_pediu.nome)
+    case match.status
+    when "pendente"
+      ["#{pessoa} quer adotar #{artigo} <strong>#{nome}</strong>", "Veja as respostas e o recado antes de responder.", quem_pediu]
+    when "aceito"
+      if match.data_visita.nil?
+        ["Solicitação <strong>aprovada</strong>", "Agora #{pessoa} escolhe o dia da visita.", quem_pediu]
+      elsif match.visita_feita?
+        ["Como foi a <strong>visita?</strong>", "#{pessoa} visitou #{artigo} #{nome} #{visita_por_extenso(match.data_visita)}.", quem_pediu]
+      else
+        ["Visita <strong>marcada</strong>", "#{pessoa} vem #{visita_por_extenso(match.data_visita)}. Até lá, #{artigo} #{nome} não aparece na lista.", quem_pediu]
+      end
+    when "recusado"
+      ["Solicitação <strong>não aprovada</strong>", "Você não aprovou a solicitação de #{pessoa}.", quem_pediu]
+    when "adotado"
+      ["#{artigo.upcase} <strong>#{nome}</strong> foi adotad#{artigo}", "#{ele.capitalize} foi para a casa de #{pessoa}.", quem_pediu]
+    when "não confirmado"
+      ["Adoção <strong>não confirmada</strong>", "#{artigo.upcase} #{nome} voltou para a lista de pets.", quem_pediu]
+    else
+      ["Solicitação <strong>encerrada</strong>", "#{artigo.upcase} #{nome} foi adotad#{artigo} por outra pessoa.", quem_pediu]
+    end
+  end
+end
