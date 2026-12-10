@@ -96,8 +96,8 @@
   transition: background .35s $ease, color .35s $ease;
   .seta { transition: transform .35s $ease; }
 }
-.cp:hover .cp-ir, .cm:hover .cp-ir { background: $preto; color: $amarelo; }
-.cp:hover .cp-ir .seta, .cm:hover .cp-ir .seta { transform: translateX(3px); }
+.cp:hover .cp-ir { background: $preto; color: $amarelo; }
+.cp:hover .cp-ir .seta { transform: translateX(3px); }
 
 // Anteriores · Página 1 de 5 · Próximos
 .paginas {

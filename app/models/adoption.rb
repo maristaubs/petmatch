@@ -20,18 +20,6 @@ class Adoption < ApplicationRecord
     self.idades = idades.compact_blank
   end
 
-  # as preferências em pílulas no topo da lista de pets, sem o que for "tanto faz"
-  # ex.: ["Cachorro", "Porte pequeno ou médio", "Adulto", "Até 10 km"]
-  def preferencias
-    ou = { two_words_connector: " ou ", last_word_connector: " ou " }
-    lista = []
-    lista << especies.first.capitalize if especies.size == 1
-    lista << rotulo_porte if portes.any? && especies != ["gato"]
-    lista << idades.to_sentence(ou).capitalize if idades.any?
-    lista << (distancia_maxima.to_i >= 100 ? "Qualquer distância" : "Até #{distancia_maxima || 10} km")
-    lista
-  end
-
   # nas mudanças, [""] quer dizer "tanto faz": lista vazia não é enviada pelo formulário
 
   # os filtros ativos na barra da lista de pets: [texto, mudança que tira esse filtro]

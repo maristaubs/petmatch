@@ -13,7 +13,10 @@
   <% end %>
 
   <% if pedidos.empty? %>
-    <p class="pedidos-vazio"><%= vazio %></p>
+    <p class="pedidos-vazio">
+      <%= vazio %>
+      <%= link_to "Ver pets", pets_path unless sou_quem_cuida %>
+    </p>
   <% end %>
 
   <div class="pedidos-grade">

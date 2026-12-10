@@ -24,12 +24,12 @@ Rails.application.routes.draw do
     # quem pediu desiste da solicitação
     patch :cancelar, on: :member
   end
-  # pedidos que chegaram para os pets de quem cuida ("Meus pedidos" é só de quem adota)
+  # pedidos que chegaram para os pets de quem cuida (os de quem adota ficam em "Minhas solicitações")
   get "pedidos_recebidos", to: "matches#recebidos", as: :pedidos_recebidos
   # a foto no topo leva para cá: dados, endereços, casa, horários, ONG
   get "configuracoes", to: "configuracoes#show", as: :configuracoes
   patch "configuracoes", to: "configuracoes#update"
-  resources :adoptions, only: [:index, :new, :create, :edit, :update]
+  resources :adoptions, only: [:new, :create, :edit, :update]
   # cada pessoa tem um endereço só: cadastra uma vez e depois muda nas configurações
   resources :addresses, only: [:new, :create, :edit, :update]
   resources :organizations, only: [:new, :create]

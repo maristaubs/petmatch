@@ -25,7 +25,7 @@ class User < ApplicationRecord
   # cada conta é de um jeito só, escolhido ao criar a conta:
   # "adotar" (quer adotar) ou "cuidar" (ONG ou pessoa que doa pets)
   # cada pessoa tem uma casa só (as respostas de "Quero adotar") e um endereço só.
-  # contas antigas podem ter mais de um: vale o último
+  # se tiver mais de um, vale o último
   def casa
     adoptions.last
   end
@@ -42,9 +42,7 @@ class User < ApplicationRecord
     perfil == "adotar"
   end
 
-  # próximos horários livres para visita (14 dias), de hora em hora dentro da janela.
-  # PROVISÓRIO, para os testes do grupo: começa hoje (os horários que já passaram somem na tela).
-  # Depois volta para Date.tomorrow, para quem cuida saber da visita com um dia de antecedência
+  # próximos horários livres para visita (de hoje até 14 dias), de hora em hora dentro da janela
   def horarios_livres
     return [] if dias_visita.empty?
 
