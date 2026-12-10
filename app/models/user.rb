@@ -41,12 +41,14 @@ class User < ApplicationRecord
     perfil == "adotar"
   end
 
-  # próximos horários livres para visita (14 dias), de hora em hora dentro da janela
+  # próximos horários livres para visita (14 dias), de hora em hora dentro da janela.
+  # PROVISÓRIO, para os testes do grupo: começa hoje (os horários que já passaram somem na tela).
+  # Depois volta para Date.tomorrow, para quem cuida saber da visita com um dia de antecedência
   def horarios_livres
     return [] if dias_visita.empty? || visita_das.nil? || visita_ate.nil?
 
     horarios = []
-    (Date.tomorrow..Date.today + 14).each do |dia|
+    (Date.today..Date.today + 14).each do |dia|
       next unless dias_visita.include?(DIAS_DA_SEMANA[dia.wday])
 
       (visita_das...visita_ate).each do |hora|
