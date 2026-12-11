@@ -125,9 +125,10 @@ class MatchesController < ApplicationController
     end
   end
 
-  # quem pediu escolhe o dia da visita (só depois de aprovada); o pet sai da lista até lá
+  # quem pediu escolhe o dia da visita (só depois de aprovada, a partir de amanhã); o pet sai da lista até lá
   def marcar_visita
     return unless @match.status == "aceito" && params[:match][:data_visita].present?
+    return if Time.zone.parse(params[:match][:data_visita]) < Date.tomorrow.beginning_of_day
 
     pet = @match.pet
     @match.update(data_visita: params[:match][:data_visita], perguntou_visita: false)
