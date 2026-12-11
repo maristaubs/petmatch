@@ -1,6 +1,6 @@
 <%# calendário com os dias livres de quem cuida; ao escolher o dia aparecem os horários.
     O horário escolhido vai para o campo escondido data_visita %>
-<% por_dia = match.pet.user.horarios_livres.select { |h| h > Time.current }.group_by(&:to_date) %>
+<% por_dia = match.pet.user.horarios_livres.group_by(&:to_date) %>
 <%= simple_form_for match, html: { class: "visita-form", data: { controller: "visita" } } do |f| %>
   <% if por_dia.any? %>
     <% inicio = Date.current.beginning_of_week(:sunday) %>
@@ -41,7 +41,8 @@
   <% else %>
     <%# quem cuida ainda não escolheu os horários: qualquer dia e hora %>
     <div class="visita-lado">
-      <%= f.input :data_visita, as: :datetime, html5: true, label: "Quando você quer visitar?" %>
+      <%= f.input :data_visita, as: :datetime, html5: true, label: "Quando você quer visitar?",
+                  input_html: { min: Date.tomorrow.strftime("%Y-%m-%dT00:00") } %>
       <%= render "shared/enviar", texto: "Confirmar visita" %>
     </div>
   <% end %>
