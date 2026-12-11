@@ -21,7 +21,7 @@
               <% if adotado %>
                 <span class="situacao situacao-adotado">Adotad<%= pet.artigo %></span>
               <% elsif pet.status == "visita marcada" %>
-                <span class="situacao situacao-visita">Visita marcada</span>
+                <span class="situacao situacao-visita"><%= visita&.visita_feita? ? "Visita feita" : "Visita marcada" %></span>
               <% elsif pet.status == "pausado" %>
                 <span class="situacao situacao-pausado">Pausado</span>
               <% else %>
@@ -33,6 +33,9 @@
                 Foi para a casa de <%= link_to quem_adotou.nome, match_path(pet.matches.find_by(status: "adotado")) %>.
               <% elsif adotado %>
                 Já está numa casa nova.
+              <% elsif pet.status == "visita marcada" && visita&.visita_feita? %>
+                <%= visita.adoption.user.nome %> visitou <%= dia_por_extenso(visita.data_visita) %>.
+                <%= link_to "Conte como foi a visita", match_path(visita) %>.
               <% elsif pet.status == "visita marcada" && visita %>
                 <%= link_to "#{visita.adoption.user.nome} vem #{dia_por_extenso(visita.data_visita)}, às #{visita.data_visita.hour}h", match_path(visita) %>.
                 Até lá, não aparece na lista.
