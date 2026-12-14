@@ -98,7 +98,7 @@ Adoption.create!(
     tipo_moradia: ["apartamento", "casa"].sample,
     tem_criancas: [true, false].sample, tem_cachorros: [true, false].sample, tem_gatos: [true, false].sample,
     distancia_maxima: [5, 10, 20, 30].sample,
-    horas_fora: Adoption::HORAS_FORA.sample,
+    horas_fora: Adoption::HORAS_FORA.keys.sample,
     companhias: Adoption::COMPANHIAS.keys.sample(rand(1..2))
   )
 end

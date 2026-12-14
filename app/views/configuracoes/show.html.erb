@@ -61,6 +61,12 @@
                 <% bichos << "cachorro" if adoption.tem_cachorros %>
                 <% bichos << "gato" if adoption.tem_gatos %>
                 <%= bichos.any? ? "já tem #{bichos.join(" e ")}" : "sem outros bichos" %>
+                <% if adoption.horas_fora %>
+                  · casa vazia <%= Adoption::HORAS_FORA[adoption.horas_fora] %>
+                <% end %>
+                <% if adoption.companhias.any? %>
+                  · procura <%= adoption.companhias.map { |companhia| companhia == "sofa" ? "sofá" : companhia }.join(" e ") %>
+                <% end %>
               </span>
               <%= link_to "Editar", edit_adoption_path(adoption) %>
             </div>

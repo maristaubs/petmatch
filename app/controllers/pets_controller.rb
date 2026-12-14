@@ -116,6 +116,7 @@ class PetsController < ApplicationController
   def pet_params
     params.require(:pet).permit(:status, :nome, :especie, :porte, :idade, :sexo, :personalidade,
                                 :vacinado, :castrado, :vermifugado,
-                                :convive_com_criancas, :convive_com_cachorros, :convive_com_gatos, :se_adapta_a_ape, photos: [])
+                                :convive_com_criancas, :convive_com_cachorros, :convive_com_gatos, :se_adapta_a_ape,
+                                :fica_sozinho, :energia, photos: [])
   end
 end

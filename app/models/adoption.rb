@@ -10,7 +10,7 @@ class Adoption < ApplicationRecord
   IDADES = ["filhote", "adulto", "idoso"]
   DISTANCIAS = [5, 10, 20, 50, 100]
   # horas que a casa fica vazia num dia de semana: até 4, de 4 a 8, mais de 8
-  HORAS_FORA = [4, 8, 12]
+  HORAS_FORA = { 4 => "até 4 horas", 8 => "de 4 a 8 horas", 12 => "mais de 8 horas" }
   # cada companhia combina com uma energia do pet
   COMPANHIAS = { "sofa" => "calmo", "brincadeira" => "equilibrado", "aventura" => "agitado" }
 
@@ -120,7 +120,7 @@ class Adoption < ApplicationRecord
   # quantas horas a casa fica vazia × quanto tempo o pet fica bem sozinho
   def criterio_sozinho(pet)
     maximo = 20
-    precisa = HORAS_FORA.index(horas_fora).to_i
+    precisa = HORAS_FORA.keys.index(horas_fora).to_i
     aguenta = Pet::FICA_SOZINHO.keys.index(pet.fica_sozinho)
     if precisa.zero?
       { pontos: maximo, maximo: maximo, texto: nil, bom: true }

@@ -18,6 +18,8 @@ class Pet < ApplicationRecord
   validate :must_have_at_least_one_photo
 
   before_save { self.porte = nil if especie == "gato" }
+  # "Não sei" chega vazio do formulário
+  before_save { self.fica_sozinho = nil if fica_sozinho.blank? }
 
   # o pet fica no endereço de quem cuida dele
   def endereco
