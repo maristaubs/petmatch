@@ -4,24 +4,23 @@
 }
 .perfil-cuida.tela-perguntas { background: $bege; }
 
-// selo do perfil: preto para quem cuida, branco para quem adota
+// etiqueta "ONGs E PARCEIROS" depois do logo, só para quem cuida
 .selo {
   display: none;
-  align-items: center;
-  gap: 7px;
   margin-left: 12px;
   padding: 7px 12px;
   border-radius: 99px;
   font: 700 12px/1 $body-font;
   letter-spacing: .05em;
-  text-transform: uppercase;
   white-space: nowrap;
-  .ico { width: 14px; height: 14px; }
+  background: $preto;
+  color: $amarelo;
 }
-.perfil-cuida .selo-cuida, .perfil-adota .selo-adota { display: inline-flex; }
-.selo-cuida { background: $preto; color: $amarelo; }
-.selo-adota { background: $branco; color: $preto; }
+.perfil-cuida .selo { display: inline-block; }
 .nb-logo { display: flex; align-items: center; }
+// um traço separa o logo da etiqueta
+.perfil-cuida .nb-logo .logo:has(+ .selo) { padding-right: 14px; border-right: 2px solid $preto; }
+.nb-logo .selo { margin-left: 14px; }
 .hero-cta .selo { margin: 0 0 14px; }
 
 // chegando no cadastro pelo "Doar um pet": o amarelo da home vira bege e o selo aparece
@@ -31,8 +30,8 @@
 .chegando .selo { animation: selo-entra .5s 1s ease both; }
 
 @media (max-width: 520px) {
-  // no celular, só o ícone ao lado do logo
-  .nb .selo { font-size: 0; gap: 0; padding: 7px; margin-left: 8px; }
+  .nb .selo { font-size: 10px; padding: 6px 9px; margin-left: 10px; }
+  .perfil-cuida .nb-logo .logo:has(+ .selo) { padding-right: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
