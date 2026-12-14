@@ -1,0 +1,40 @@
+<% content_for :title, "Perguntas frequentes · PetMatch" %>
+
+<div data-controller="faq">
+  <div class="topo-pagina faq-topo">
+    <div class="container">
+      <h1>Perguntas <strong>frequentes</strong></h1>
+      <p>Como funciona a adoção, o cadastro de pets e a sua conta.</p>
+      <label class="faq-busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="search" placeholder="Busque: visita, senha, cadastrar pet…" aria-label="Buscar nas perguntas"
+               data-action="input->faq#buscar" data-faq-target="campo">
+      </label>
+    </div>
+  </div>
+  <%= render "icones/pelo" %>
+
+  <div class="container faq">
+    <nav class="faq-atalhos">
+      <% @grupos.each_with_index do |grupo, i| %>
+        <a href="#grupo-<%= i %>"><%= grupo["grupo"] %></a>
+      <% end %>
+    </nav>
+
+    <% @grupos.each_with_index do |grupo, i| %>
+      <section class="faq-grupo" id="grupo-<%= i %>" data-faq-target="grupo">
+        <h2><%= grupo["grupo"] %></h2>
+        <div class="faq-cartao">
+          <% grupo["perguntas"].each do |item| %>
+            <details class="faq-item" data-faq-target="item">
+              <summary><span><%= item["pergunta"] %></span><i class="faq-sinal" aria-hidden="true"></i></summary>
+              <p><%= item["resposta"] %></p>
+            </details>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <p class="faq-vazio" hidden data-faq-target="vazio">Nenhuma pergunta com essa palavra.</p>
+  </div>
+</div>

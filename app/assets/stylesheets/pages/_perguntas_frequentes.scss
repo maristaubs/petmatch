@@ -1,0 +1,98 @@
+// página de perguntas frequentes: busca no topo, atalhos e um cartão por grupo
+
+.faq-topo .container { text-align: center; }
+.faq-topo p { margin-left: auto; margin-right: auto; }
+
+.faq-busca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  height: 54px;
+  margin: 22px auto 0;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: $branco;
+  box-shadow: 0 10px 30px rgba($preto, .08);
+  svg { width: 20px; height: 20px; flex: none; fill: none; stroke: $preto; stroke-width: 2.2; stroke-linecap: round; }
+  input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 16px $body-font; color: $preto; }
+  &:focus-within { outline: 2px solid $preto; }
+}
+
+.faq { max-width: 760px; padding-top: 12px; padding-bottom: 80px; }
+
+.faq-atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+  a {
+    border: 1.5px solid #E6E0D4;
+    border-radius: 99px;
+    padding: 8px 16px;
+    font: 500 14px $body-font;
+    color: $preto;
+    text-decoration: none;
+    white-space: nowrap;
+    &:hover { border-color: $preto; }
+  }
+}
+
+.faq-grupo { scroll-margin-top: 30px; }
+.faq-grupo h2 { font-size: 26px; margin: 40px 0 14px; text-align: center; }
+.faq-vazio { text-align: center; color: $cinza-texto; margin: 40px 0 0; }
+
+// as perguntas ficam separadas pelo pontilhado do cartão do pet
+.faq-cartao {
+  background: $branco;
+  border-radius: 24px;
+  padding: 4px 24px;
+  box-shadow: 0 1px 0 $linha, 0 10px 30px rgba($preto, .06);
+}
+.faq-item + .faq-item { border-top: 1.5px dotted #CFC6B5; }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  font: 600 16px/1.35 $body-font;
+  &::-webkit-details-marker { display: none; }
+  &:hover span { text-decoration: underline; text-underline-offset: 3px; }
+}
+.faq-item p { margin: 0; padding: 0 40px 20px 0; color: $cinza-texto; font-size: 15.5px; }
+
+// + que vira −: a barrinha de pé deita quando a pergunta abre
+.faq-sinal { position: relative; flex: none; width: 16px; height: 16px; }
+.faq-sinal::before,
+.faq-sinal::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: $preto;
+  transition: transform .25s;
+}
+.faq-sinal::after { transform: rotate(90deg); }
+.faq-item[open] .faq-sinal::after { transform: rotate(0deg); }
+
+@media (max-width: 700px) {
+  .faq-cartao { padding: 2px 18px; }
+  .faq-item summary { font-size: 15.5px; }
+  .faq-item p { padding-right: 0; }
+  // no celular os atalhos rolam de lado, numa linha só
+  .faq-atalhos {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 8px -12px;
+    padding: 0 12px;
+  }
+}
