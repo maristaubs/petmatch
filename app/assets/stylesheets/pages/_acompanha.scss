@@ -262,3 +262,47 @@
   .cal-dias { grid-template-columns: repeat(7, 1fr); }
   .acompanha-cartao { padding: 18px; }
 }
+
+// visita marcada: mapa encostado nas bordas do cartão, com a data, o endereço e os botões embaixo
+.visita-marcada { padding: 0; overflow: hidden; }
+.visita-mapa {
+  height: 260px;
+  background: #FBF3DC;
+  border-bottom: 1px solid $linha;
+  .maplibregl-ctrl-group { border-radius: 10px; box-shadow: 0 2px 8px rgba(20, 20, 20, .12); }
+  .maplibregl-ctrl-attrib { font-size: 10px; }
+}
+.visita-corpo { padding: 22px 24px 24px; }
+.visita-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin: 18px 0 4px;
+  .mudar-dia { margin: 0; }
+  // aberto, o calendário ocupa a linha inteira
+  .mudar-dia[open] { flex-basis: 100%; }
+}
+
+// pino do mapa: a foto do pet com o nome em cima
+.mapa-pino { display: flex; flex-direction: column; align-items: center; padding-bottom: 10px; }
+.mapa-pino-nome { margin-bottom: 6px; background: $preto; color: $branco; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 10px; white-space: nowrap; }
+.mapa-pino-foto {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  background: $branco;
+  border: 3px solid $preto;
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(20, 20, 20, .25);
+  img, svg { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+  &::after { content: ""; position: absolute; bottom: -11px; left: 50%; transform: translateX(-50%); border: 8px solid transparent; border-top: 10px solid $preto; border-bottom: 0; }
+}
+
+@media (max-width: 600px) {
+  .visita-marcada { padding: 0; }
+  .visita-mapa { height: 220px; }
+  .visita-corpo { padding: 18px; }
+}
