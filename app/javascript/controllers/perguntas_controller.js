@@ -56,7 +56,12 @@ export default class extends Controller {
   }
 
   // opção clicada: espera um pouquinho para a pessoa ver o que escolheu
-  escolher() {
+  escolher(event) {
+    // "O que te traz aqui?": as cores mudam na hora para o perfil escolhido
+    if (event.target.name === "quem") {
+      document.body.classList.toggle("perfil-cuida", event.target.value === "doar")
+      document.body.classList.toggle("perfil-adota", event.target.value === "adotar")
+    }
     setTimeout(() => this.avancar(), 350)
   }
 

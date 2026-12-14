@@ -1,0 +1,40 @@
+// Cores por perfil, pela classe do body: quem adota fica no amarelo, quem cuida fica no bege
+.perfil-cuida {
+  .nb, .faixa-nav, .topo-pagina, .hero-pm, .etapas-ilu { background: $bege; }
+}
+.perfil-cuida.tela-perguntas { background: $bege; }
+
+// selo do perfil: preto para quem cuida, branco para quem adota
+.selo {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  margin-left: 12px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  font: 700 12px/1 $body-font;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  .ico { width: 14px; height: 14px; }
+}
+.perfil-cuida .selo-cuida, .perfil-adota .selo-adota { display: inline-flex; }
+.selo-cuida { background: $preto; color: $amarelo; }
+.selo-adota { background: $branco; color: $preto; }
+.nb-logo { display: flex; align-items: center; }
+.hero-cta .selo { margin: 0 0 14px; }
+
+// chegando no cadastro pelo "Doar um pet": o amarelo da home vira bege e o selo aparece
+@keyframes vira-bege { from { background: $amarelo; } }
+@keyframes selo-entra { from { opacity: 0; transform: translateY(6px) scale(.9); } }
+.chegando.perfil-cuida { animation: vira-bege .9s .35s ease both; }
+.chegando .selo { animation: selo-entra .5s 1s ease both; }
+
+@media (max-width: 520px) {
+  // no celular, só o ícone ao lado do logo
+  .nb .selo { font-size: 0; gap: 0; padding: 7px; margin-left: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chegando.perfil-cuida, .chegando .selo { animation: none; }
+}

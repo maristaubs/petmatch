@@ -114,6 +114,7 @@
 // verde a partir de 85%, caramelo de 60% a 84%, cinza abaixo
 .cp-match {
   display: flex;
+  flex-wrap: wrap; // em tela estreita a % desce para baixo das patinhas
   align-items: center;
   justify-content: space-between;
   gap: 10px;
