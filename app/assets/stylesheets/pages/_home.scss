@@ -143,7 +143,7 @@
 }
 
 // quem não entrou: o texto de adotar ou o de doar, um em cima do outro, e só o escolhido aparece
-.hero-cta:has(.lados) { max-width: unquote("min(430px, 30cqw - 40px)"); } // não encosta no bicho
+.hero-cta:has(.lados) { width: calc(30cqw - 40px); max-width: 430px; } // não encosta no bicho
 .lados { display: grid; }
 .lado {
   grid-area: 1 / 1;
@@ -182,7 +182,7 @@
 .nb-links:has(.seletor-bicho) { align-items: center; }
 
 @media (max-width: 900px) {
-  .hero-cta:has(.lados) { max-width: none; }
+  .hero-cta:has(.lados) { width: auto; max-width: none; }
   .hero-base .seletor-lado { order: -1; }
   .lado h2 { font-size: 27px; }
 }
