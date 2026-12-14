@@ -53,23 +53,6 @@
   margin: 20px 0;
 }
 
-.pet-checklist {
-  list-style: none;
-  padding: 16px 18px;
-  margin: 0 0 24px;
-  border-radius: 18px;
-  background: $creme;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 16px;
-  font-size: 14px;
-  li { display: flex; gap: 8px; align-items: baseline; }
-  .sim::before { content: "✓"; font-weight: 700; color: $aprovado; }
-  .nao { color: $cinza-texto; }
-  .nao::before { content: "–"; font-weight: 700; }
-  @media (max-width: 420px) { grid-template-columns: minmax(0, 1fr); }
-}
-
 // caixa do pet: a faixa do match em cima, depois combina / pontos de atenção e a saúde
 .pet-caixa {
   background: $creme;
@@ -101,7 +84,7 @@
 .pet-caixa-itens { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
 @media (max-width: 520px) { .pet-caixa-colunas, .pet-caixa-itens { grid-template-columns: 1fr; } }
 
-.pet-item {
+.pet-caixa .pet-item {
   display: flex;
   align-items: flex-start;
   gap: 8px;
