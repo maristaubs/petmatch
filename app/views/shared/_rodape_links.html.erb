@@ -28,15 +28,17 @@
     </ul>
   </div>
   <% end %>
+  <% if user_signed_in? %>
   <div>
     <h3>Sua conta</h3>
     <ul>
-      <% if user_signed_in? %>
-        <li><%= link_to "Configurações", configuracoes_path %></li>
-      <% else %>
-        <li><%= link_to "Entrar", new_user_session_path %></li>
-        <li><%= link_to "Criar conta", new_user_registration_path %></li>
-      <% end %>
+      <li><%= link_to "Configurações", configuracoes_path %></li>
+    </ul>
+  </div>
+  <% end %>
+  <div>
+    <h3>Ajuda</h3>
+    <ul>
       <li><%= link_to "Perguntas frequentes", perguntas_frequentes_path %></li>
     </ul>
   </div>
