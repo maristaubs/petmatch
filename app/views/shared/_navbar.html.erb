@@ -1,12 +1,9 @@
 <nav class="nb">
   <ul class="nb-links">
-    <%# quem cuida só vê os próprios pets, em "Meus pets" %>
-    <% unless user_signed_in? && current_user.cuida_de_pets? %>
-      <li><%= link_to "Pets", pets_path %></li>
-    <% end %>
     <% if user_signed_in? %>
-      <%# quem adota acompanha os pedidos que fez; quem cuida, os pets e os pedidos que chegaram %>
+      <%# quem adota vê os pets e acompanha os pedidos que fez; quem cuida, os próprios pets e os pedidos que chegaram %>
       <% if current_user.adota? %>
+        <li><%= link_to "Pets", pets_path %></li>
         <li><%= link_to "Minhas solicitações", matches_path %></li>
       <% end %>
       <% if current_user.cuida_de_pets? %>
@@ -41,10 +38,17 @@
       <% else %>
         <%= link_to "Quero adotar", new_adoption_path, class: "pilula-nav" %>
       <% end %>
-      <%# a foto leva direto para as configurações %>
-      <%= link_to configuracoes_path, class: "nb-foto", aria: { label: "Configurações" } do %>
-        <%= render "shared/avatar", user: current_user, tamanho: 46 %>
-      <% end %>
+      <%# a foto abre o menu da conta; abre e fecha como o sininho %>
+      <div class="nb-conta" data-controller="avisos">
+        <button type="button" class="nb-foto" aria-label="Sua conta" aria-expanded="false" data-avisos-target="botao" data-action="avisos#alternar">
+          <%= render "shared/avatar", user: current_user, tamanho: 46 %>
+        </button>
+        <div class="pop pop-conta" data-avisos-target="lista" hidden>
+          <p class="pop-nome"><%= current_user.nome_publico %></p>
+          <%= link_to "Configurações", configuracoes_path, class: "pop-opcao" %>
+          <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "pop-opcao" %>
+        </div>
+      </div>
     <% else %>
       <%# o mesmo "Entrar" para os dois perfis; "Doar um pet" é para quem ainda não tem conta %>
       <%= link_to "Entrar", new_user_session_path, class: "nb-entrar" %>
