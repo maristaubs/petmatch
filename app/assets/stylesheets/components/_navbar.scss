@@ -82,6 +82,13 @@
   text-decoration: none;
   &:hover { color: $branco; }
 }
+// quem não entrou: adotar e doar com a mesma largura
+.nb-visitante .pilula-nav { min-width: 150px; justify-content: center; }
+.pilula-bege {
+  background: $bege;
+  color: $preto;
+  &:hover { background: $branco; color: $preto; }
+}
 
 // foto de perfil (ou inicial) que abre o menu da conta
 .nb-foto {
@@ -126,6 +133,13 @@
   .nb-logo { justify-self: start; }
   .logo { font-size: 21px; }
   .pilula-nav { display: none; }
+  // quem não entrou: "Entrar" ao lado do logo e os dois botões numa linha embaixo, metade cada
+  .nb:has(.nb-visitante) { grid-template-columns: 1fr 1fr; }
+  .nb:has(.nb-visitante) .nb-links { display: none; }
+  .nb-visitante { display: contents; }
+  .nb-visitante .nb-entrar { grid-row: 1; grid-column: 2; justify-self: end; }
+  .nb-visitante .pilula-nav { display: inline-flex; grid-row: 2; grid-column: 1; min-width: 0; height: 44px; padding: 0 10px; }
+  .nb-visitante .pilula-bege { grid-column: 2; }
 }
 
 // menu da foto: nome da pessoa, configurações e sair
