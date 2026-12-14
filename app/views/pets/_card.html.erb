@@ -1,10 +1,6 @@
 <%# card da lista de pets (também usado nos favoritos).
     Com a casa de quem adota: a faixa com a % de match e o porquê no lugar das pílulas %>
-<% if adoption %>
-  <% porcentagem = adoption.compatibilidade(pet) %>
-  <% motivo = adoption.motivo(pet) %>
-  <% nivel = porcentagem >= 85 ? "alto" : porcentagem >= 60 ? "medio" : "baixo" %>
-<% end %>
+<% motivo = adoption.motivo(pet) if adoption %>
 <%= link_to pet_path(pet), class: "cp" do %>
   <div class="cp-foto">
     <%= render "shared/foto_pet", pet: pet, largura: 600, altura: 500 %>
@@ -15,14 +11,7 @@
       <span><%= pet.sexo.capitalize %></span>
     </div>
     <% if adoption %>
-      <div class="cp-match cp-match-<%= nivel %>">
-        <span class="cp-match-patas">
-          <% 5.times do |n| %>
-            <i class="<%= "cheia" if n < (porcentagem / 20.0).round %>"><%= render "icones/pata" %></i>
-          <% end %>
-        </span>
-        <span class="cp-match-txt"><strong><%= porcentagem %>%</strong> de match</span>
-      </div>
+      <%= render "pets/faixa_match", adoption: adoption, pet: pet %>
     <% end %>
     <%# com a faixa de match o porte sai das pílulas e entra nesta linha %>
     <% porte = "porte #{pet.porte}" if adoption && pet.especie == "cachorro" && pet.porte.present? %>

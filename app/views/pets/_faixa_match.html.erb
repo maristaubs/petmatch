@@ -1,0 +1,10 @@
+<%# faixa da % de match: cinco patinhas e "80% de match"; a cor muda com o nível %>
+<% porcentagem = adoption.compatibilidade(pet) %>
+<div class="cp-match cp-match-<%= adoption.nivel(pet) %> <%= local_assigns[:classe] %>">
+  <span class="cp-match-patas">
+    <% 5.times do |n| %>
+      <i class="<%= "cheia" if n < (porcentagem / 20.0).round %>"><%= render "icones/pata" %></i>
+    <% end %>
+  </span>
+  <span class="cp-match-txt"><strong><%= porcentagem %>%</strong> de match</span>
+</div>

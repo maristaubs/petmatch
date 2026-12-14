@@ -30,6 +30,18 @@ class Adoption < ApplicationRecord
     criterios(pet).sum { |criterio| criterio[:pontos] }.round
   end
 
+  # verde a partir de 85%, caramelo de 60% a 84%, cinza abaixo
+  def nivel(pet)
+    porcentagem = compatibilidade(pet)
+    if porcentagem >= 85
+      "alto"
+    elsif porcentagem >= 60
+      "medio"
+    else
+      "baixo"
+    end
+  end
+
   # a frase embaixo da % no card: o que mais tirou pontos ou, se nada tirou, o que mais conta a favor
   def motivo(pet)
     com_texto = criterios(pet).select { |criterio| criterio[:texto] }
