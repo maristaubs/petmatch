@@ -1,3 +1,4 @@
+<% content_for :title, "Adoção de #{@match.pet.nome} · PetMatch" %>
 <%# a tela do pedido é uma só para todas as etapas: muda o título, a linha do tempo e o cartão de baixo.
     Quem adota e quem cuida veem a mesma estrutura, cada um com o seu texto %>
 <% pet = @match.pet %>
@@ -51,20 +52,48 @@
           <p>Quando <%= pet.user.nome_publico %> contar como foi, chega um aviso no sininho.</p>
         </div>
       <% else %>
-        <div class="acompanha-cartao">
-          <div class="linha-ic">
-            <%= render "icones/visita" %>
-            <span>
-              <b><%= visita_por_extenso(@match.data_visita).capitalize %></b>
-              <small><%= pet.endereco&.completo %></small>
-            </span>
+        <% endereco = pet.endereco %>
+        <% casa = @match.adoption.address %>
+        <div class="acompanha-cartao visita-marcada">
+          <%# mapa com o pino no endereço da visita %>
+          <% if endereco&.geocoded? %>
+            <div class="visita-mapa" data-controller="mapa"
+                 data-mapa-latitude-value="<%= endereco.latitude %>" data-mapa-longitude-value="<%= endereco.longitude %>">
+              <template data-mapa-target="pino">
+                <div class="mapa-pino">
+                  <span class="mapa-pino-nome"><%= pet.nome %> está aqui</span>
+                  <span class="mapa-pino-foto"><%= render "shared/foto_pet", pet: pet, largura: 120, altura: 120 %></span>
+                </div>
+              </template>
+            </div>
+          <% end %>
+          <div class="visita-corpo">
+            <div class="linha-ic">
+              <%= render "icones/visita" %>
+              <span>
+                <b><%= visita_por_extenso(@match.data_visita).capitalize %></b>
+                <small>
+                  <%= endereco&.completo %>
+                  <% if endereco&.geocoded? && casa&.geocoded? %>
+                    · a <%= distancia(casa, endereco) %> de você
+                  <% end %>
+                </small>
+              </span>
+            </div>
+            <div class="visita-acoes">
+              <% if endereco&.geocoded? %>
+                <%= render "shared/botao", texto: "Como chegar",
+                           caminho: "https://www.google.com/maps/dir/?api=1&destination=#{endereco.latitude},#{endereco.longitude}",
+                           target: "_blank" %>
+              <% end %>
+              <%# mudar o dia: abre o mesmo calendário %>
+              <details class="mudar-dia">
+                <summary>Mudar o dia</summary>
+                <%= render "matches/escolher_visita", match: @match %>
+              </details>
+            </div>
+            <p class="apoio">Depois da visita, <%= pet.user.nome_publico %> conta aqui se <%= pet.artigo %> <%= pet.nome %> vai para a sua casa.</p>
           </div>
-          <p class="apoio">Depois da visita, <%= pet.user.nome_publico %> conta aqui se <%= pet.artigo %> <%= pet.nome %> vai para a sua casa.</p>
-          <%# mudar o dia: abre o mesmo calendário %>
-          <details class="mudar-dia">
-            <summary>Mudar o dia</summary>
-            <%= render "matches/escolher_visita", match: @match %>
-          </details>
         </div>
       <% end %>
 
@@ -89,12 +118,24 @@
         <% if @match.recado.present? %>
           <blockquote class="pedido-recado">“<%= @match.recado %>”</blockquote>
         <% end %>
-        <ul class="pet-checklist">
-          <li class="sim">Mora em: <%= @match.adoption.tipo_moradia %></li>
-          <li class="<%= @match.adoption.tem_criancas ? "sim" : "nao" %>">Tem crianças</li>
-          <li class="<%= @match.adoption.tem_cachorros ? "sim" : "nao" %>">Tem cachorros</li>
-          <li class="<%= @match.adoption.tem_gatos ? "sim" : "nao" %>">Tem gatos</li>
-        </ul>
+        <%# a % de match e a casa de quem pediu, na mesma caixa da página do pet %>
+        <% casa = @match.adoption %>
+        <div class="pet-caixa">
+          <%= render "pets/faixa_match", adoption: casa, pet: @match.pet, classe: "pet-caixa-faixa" %>
+          <h3>A casa de <%= casa.user.nome_publico %></h3>
+          <div class="pet-caixa-itens">
+            <%= render "pets/item", texto: casa.tipo_moradia.to_s.capitalize, estado: "bom" %>
+            <%= render "pets/item", texto: casa.tem_criancas ? "Tem crianças" : "Só adultos", estado: "bom" %>
+            <%= render "pets/item", texto: casa.tem_cachorros ? "Tem cachorro" : "Sem cachorro", estado: casa.tem_cachorros ? "bom" : "nao" %>
+            <%= render "pets/item", texto: casa.tem_gatos ? "Tem gato" : "Sem gato", estado: casa.tem_gatos ? "bom" : "nao" %>
+            <% if casa.horas_fora %>
+              <%= render "pets/item", texto: "Casa vazia #{Adoption::HORAS_FORA[casa.horas_fora]}", estado: "bom" %>
+            <% end %>
+            <% if casa.companhias.any? %>
+              <%= render "pets/item", texto: "Procura #{casa.companhias.map { |companhia| companhia == "sofa" ? "sofá" : companhia }.join(" e ")}", estado: "bom" %>
+            <% end %>
+          </div>
+        </div>
         <div class="responder">
           <%= simple_form_for @match do |f| %>
             <%= f.hidden_field :status, value: "aceito" %>

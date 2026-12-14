@@ -1,3 +1,4 @@
+<% content_for :title, "Preferências de adoção · PetMatch" %>
 <%= simple_form_for(@adoption, html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
   <%= render "shared/topo_perguntas" %>
 
@@ -45,6 +46,35 @@
     </div>
     <%# "Não tenho" desmarca os dois e já passa para a próxima, como o "tanto faz" %>
     <button type="button" class="opcao-tanto-faz" data-action="perguntas#nenhum">Não tenho</button>
+    <div><%= render "shared/continuar", texto: "Continuar" %></div>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Quanto tempo a casa fica <strong>vazia</strong>?</h1>
+    <p class="pergunta-sub">Pense num dia de semana: quantas horas o pet ficaria sem ninguém?</p>
+    <div class="opcoes opcoes-bichos opcoes-porte opcoes-tres">
+      <%= render "adoptions/opcao", f: f, campo: :horas_fora, valor: 4, nome: "Até 4 horas", apoio: "quase sempre tem alguém", icone: "relogio_4" %>
+      <%= render "adoptions/opcao", f: f, campo: :horas_fora, valor: 8, nome: "De 4 a 8 horas", apoio: "meio período fora", icone: "relogio_8" %>
+      <%= render "adoptions/opcao", f: f, campo: :horas_fora, valor: 12, nome: "Mais de 8 horas", apoio: "o dia todo fora", icone: "relogio_12" %>
+    </div>
+  </section>
+
+  <section class="pergunta" data-perguntas-target="passo">
+    <h1>Que tipo de <strong>companhia</strong> você procura?</h1>
+    <p class="pergunta-sub">Marque quantas quiser.</p>
+    <%= hidden_field_tag "adoption[companhias][]", "", id: nil %>
+    <div class="opcoes opcoes-bichos opcoes-marcar opcoes-tres">
+      <% [["sofa", "Parceiro de sofá", "colo, cochilo, carinho", "sofa"],
+          ["brincadeira", "Companheiro de brincadeira", "brincar um pouco todo dia", "bolinha"],
+          ["aventura", "Parceiro de aventura", "correr, explorar, gastar energia", "montanha"]].each do |valor, nome, apoio, icone| %>
+        <label class="opcao">
+          <%= check_box_tag "adoption[companhias][]", valor, f.object.companhias.include?(valor), id: "adoption_companhias_#{valor}" %>
+          <span class="opcao-desenho"><%= render "icones/#{icone}" %></span>
+          <span class="opcao-nome"><%= nome %></span>
+          <small class="opcao-apoio"><%= apoio %></small>
+        </label>
+      <% end %>
+    </div>
     <div><%= render "shared/continuar", texto: "Continuar" %></div>
   </section>
 

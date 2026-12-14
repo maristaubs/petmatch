@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <title><%= content_for(:title) || "PetMatch" %></title>
+    <%= render "shared/meta" %>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -12,8 +12,8 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <%# tela cheia amarela, sem navbar: uma pergunta por vez %>
-  <body class="tela-perguntas">
+  <%# tela cheia, sem navbar: uma pergunta por vez. "chegando": no cadastro, a cor muda ao entrar %>
+  <body class="tela-perguntas <%= classe_do_perfil %> <%= "chegando" unless user_signed_in? %>">
     <%= render "shared/flashes" %>
     <%= yield %>
   </body>

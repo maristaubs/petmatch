@@ -26,4 +26,19 @@ module ApplicationHelper
   def foto_do_pet(pet, photo, largura, altura, html = {})
     cl_image_tag photo.key, opcoes_da_foto(pet, photo, largura, altura).merge(html)
   end
+
+  # classe do body de quem cuida de pets (cores em bege); quem adota fica com o amarelo do site.
+  # no cadastro a pessoa ainda não tem conta: vale o que ela escolheu ("doar")
+  def classe_do_perfil
+    perfil = user_signed_in? ? current_user.perfil : params[:quem]
+    "perfil-cuida" if %w[cuidar doar].include?(perfil)
+  end
+
+  # distância entre dois endereços em texto: "3,3 km"; abaixo de 1 km, "menos de 1 km"
+  def distancia(de, ate)
+    km = de.distance_to(ate)
+    return "menos de 1 km" if km < 1
+
+    "#{number_with_precision(km, precision: 1, separator: ',')} km"
+  end
 end

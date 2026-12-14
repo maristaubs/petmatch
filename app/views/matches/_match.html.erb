@@ -13,6 +13,8 @@
     </div>
   </div>
 
+  <%= render "pets/faixa_match", adoption: match.adoption, pet: match.pet, classe: "pedido-match" %>
+
   <div class="pedido-onde">
     <span class="pontos">
       <% match.etapas(sou_quem_cuida).each do |classe, _titulo, _detalhe| %>

@@ -1,9 +1,12 @@
 <nav class="nb">
   <ul class="nb-links">
-    <li><%= link_to "Pets", pets_path %></li>
+    <% if current_page?(root_path) %>
+      <li><%= render "shared/seletor_bicho" %></li>
+    <% end %>
     <% if user_signed_in? %>
-      <%# quem adota acompanha os pedidos que fez; quem cuida, os pets e os pedidos que chegaram %>
+      <%# quem adota vê os pets e acompanha os pedidos que fez; quem cuida, os próprios pets e os pedidos que chegaram %>
       <% if current_user.adota? %>
+        <li><%= link_to "Pets", pets_path %></li>
         <li><%= link_to "Minhas solicitações", matches_path %></li>
       <% end %>
       <% if current_user.cuida_de_pets? %>
@@ -15,11 +18,17 @@
 
   <%= link_to root_path, class: "nb-logo", aria: { label: "PetMatch, página inicial" } do %>
     <%= render "shared/logo", completo: !current_page?(root_path) %>
+    <%# na home o selo fica no texto embaixo do nome %>
+    <% if user_signed_in? && current_user.cuida_de_pets? && !current_page?(root_path) %>
+      <%= render "shared/selo" %>
+    <% end %>
   <% end %>
 
-  <div class="nb-dir">
+  <div class="nb-dir <%= "nb-visitante" unless user_signed_in? %>">
     <% if user_signed_in? %>
-      <%= render "shared/avisos" %>
+      <%# avisos novos chegam sem recarregar a página %>
+      <%= turbo_stream_from current_user, :avisos %>
+      <%= render "shared/avisos", user: current_user %>
       <%# favoritos: pets salvos antes de pedir, só para quem adota %>
       <% if current_user.adota? %>
         <%= link_to favorites_path, class: "nb-ic", aria: { label: "Favoritos" } do %>
@@ -32,15 +41,22 @@
       <% else %>
         <%= link_to "Quero adotar", new_adoption_path, class: "pilula-nav" %>
       <% end %>
-      <%# a foto leva direto para as configurações %>
-      <%= link_to configuracoes_path, class: "nb-foto", aria: { label: "Configurações" } do %>
-        <%= render "shared/avatar", user: current_user, tamanho: 46 %>
-      <% end %>
+      <%# a foto abre o menu da conta; abre e fecha como o sininho %>
+      <div class="nb-conta" data-controller="avisos">
+        <button type="button" class="nb-foto" aria-label="Sua conta" aria-expanded="false" data-avisos-target="botao" data-action="avisos#alternar">
+          <%= render "shared/avatar", user: current_user, tamanho: 46 %>
+        </button>
+        <div class="pop pop-conta" data-avisos-target="lista" hidden>
+          <p class="pop-nome"><%= current_user.nome_publico %></p>
+          <%= link_to "Configurações", configuracoes_path, class: "pop-opcao" %>
+          <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "pop-opcao" %>
+        </div>
+      </div>
     <% else %>
-      <%# o mesmo "Entrar" para os dois perfis; "Doar um pet" é para quem ainda não tem conta %>
+      <%# o mesmo "Entrar" para os dois perfis; adotar e doar com o mesmo tamanho, doar no bege de quem cuida %>
       <%= link_to "Entrar", new_user_session_path, class: "nb-entrar" %>
-      <%= link_to "Doar um pet", new_user_registration_path(quem: "doar"), class: "nb-entrar" %>
       <%= link_to "Quero adotar", new_user_registration_path(quem: "adotar"), class: "pilula-nav" %>
+      <%= link_to "Doar um pet", new_user_registration_path(quem: "doar"), class: "pilula-nav pilula-bege" %>
     <% end %>
   </div>
 </nav>

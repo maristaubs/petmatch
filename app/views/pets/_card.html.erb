@@ -1,4 +1,6 @@
-<%# card da lista de pets (também usado nos favoritos) %>
+<%# card da lista de pets (também usado nos favoritos).
+    Com a casa de quem adota: faixa com a % de match e o porquê; sem casa: pílulas de porte, castração e vacina %>
+<% motivo = adoption.motivo(pet) if adoption %>
 <%= link_to pet_path(pet), class: "cp" do %>
   <div class="cp-foto">
     <%= render "shared/foto_pet", pet: pet, largura: 600, altura: 500 %>
@@ -8,25 +10,36 @@
       <h2><%= pet.nome %></h2>
       <span><%= pet.sexo.capitalize %></span>
     </div>
-    <p class="cp-linha"><%= render "icones/pata" %><%= [pet.especie.capitalize, pet.idade].compact_blank.join(" · ") %></p>
+    <% if adoption %>
+      <%= render "pets/faixa_match", adoption: adoption, pet: pet %>
+    <% end %>
+    <%# com a faixa de match, o porte aparece nesta linha %>
+    <% porte = "porte #{pet.porte}" if adoption && pet.especie == "cachorro" && pet.porte.present? %>
+    <p class="cp-linha"><%= render "icones/pata" %><%= [pet.especie.capitalize, pet.idade, porte].compact_blank.join(" · ") %></p>
     <p class="cp-linha">
       <%= render "icones/local" %>
       <%= pet.endereco&.cidade %>
       <% if adoption && pet.endereco&.geocoded? && adoption.address.geocoded? %>
-        · <%= adoption.address.distance_to(pet.endereco).round(1) %> km
+        · <%= distancia(adoption.address, pet.endereco) %>
       <% end %>
     </p>
-    <div class="pills">
-      <% if pet.especie == "cachorro" && pet.porte.present? %>
-        <span class="pill">Porte <%= pet.porte %></span>
+    <% if adoption %>
+      <% if motivo %>
+        <p class="cp-motivo <%= motivo[:bom] ? "bom" : "atencao" %>"><b><%= motivo[:bom] ? "✓" : "!" %></b><%= motivo[:texto] %></p>
       <% end %>
-      <% if pet.castrado %>
-        <span class="pill"><%= pet.sexo == "fêmea" ? "Castrada" : "Castrado" %></span>
-      <% end %>
-      <% if pet.vacinado %>
-        <span class="pill"><%= pet.sexo == "fêmea" ? "Vacinada" : "Vacinado" %></span>
-      <% end %>
-    </div>
+    <% else %>
+      <div class="pills">
+        <% if pet.especie == "cachorro" && pet.porte.present? %>
+          <span class="pill">Porte <%= pet.porte %></span>
+        <% end %>
+        <% if pet.castrado %>
+          <span class="pill"><%= pet.sexo == "fêmea" ? "Castrada" : "Castrado" %></span>
+        <% end %>
+        <% if pet.vacinado %>
+          <span class="pill"><%= pet.sexo == "fêmea" ? "Vacinada" : "Vacinado" %></span>
+        <% end %>
+      </div>
+    <% end %>
     <div class="cp-rodape">
       <span class="cp-ong"><%= render "shared/avatar", user: pet.user, tamanho: 28 %><span><%= pet.user.nome_publico %></span></span>
       <span class="cp-ir"><%= render "icones/seta" %></span>

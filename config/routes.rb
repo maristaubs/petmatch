@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations" }
   root to: "pages#home"
+  get "perguntas-frequentes", to: "pages#perguntas", as: :perguntas_frequentes
 
   get "pets/contagem", to: "pets#contagem", as: :contagem_pets
   # pets de quem cuida: editar, pausar

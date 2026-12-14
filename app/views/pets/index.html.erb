@@ -1,3 +1,4 @@
+<% content_for :title, "Pets para adoção · PetMatch" %>
 <% if @adoption %>
   <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe %>
   <%= render "pets/filtros", adoption: @adoption %>
@@ -11,7 +12,7 @@
     <p class="mb-4"><%= link_to "Conte como é a sua casa", new_adoption_path %> para ver os pets que combinam com você.</p>
   <% end %>
 
-  <% if @pets.empty? %>
+  <% if @pets.empty? && @pets_que_combinam_menos.empty? %>
     <%= render "pets/sem_pets", adoption: @adoption, sugestoes: @sugestoes %>
   <% end %>
 
@@ -20,6 +21,21 @@
       <%= render "pets/card", pet: pet, adoption: @adoption %>
     <% end %>
   </div>
+
+  <%# os que combinam menos ficam fechados no fim da lista %>
+  <% if @pets_que_combinam_menos.any? %>
+    <details class="combinam-menos">
+      <summary>
+        <span class="combinam-menos-abrir">Ver mais <%= pluralize(@pets_que_combinam_menos.size, "pet", plural: "pets") %> que <%= @pets_que_combinam_menos.size == 1 ? "combina" : "combinam" %> menos com a sua casa</span>
+        <span class="combinam-menos-fechar">Esconder</span>
+      </summary>
+      <div class="cps">
+        <% @pets_que_combinam_menos.each do |pet| %>
+          <%= render "pets/card", pet: pet, adoption: @adoption %>
+        <% end %>
+      </div>
+    </details>
+  <% end %>
 
   <% if @total_paginas > 1 %>
     <nav class="paginas" aria-label="Páginas">

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_173651) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_135237) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -68,6 +68,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_173651) do
     t.string "especies", default: [], null: false, array: true
     t.string "portes", default: [], null: false, array: true
     t.string "idades", default: [], null: false, array: true
+    t.integer "horas_fora"
+    t.string "companhias", default: [], null: false, array: true
     t.index ["address_id"], name: "index_adoptions_on_address_id"
     t.index ["user_id"], name: "index_adoptions_on_user_id"
   end
@@ -135,6 +137,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_173651) do
     t.datetime "updated_at", null: false
     t.string "idade"
     t.jsonb "recortes", default: {}, null: false
+    t.string "fica_sozinho"
+    t.string "energia"
     t.index ["user_id"], name: "index_pets_on_user_id"
   end
 

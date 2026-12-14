@@ -9,20 +9,30 @@ class PetsController < ApplicationController
     if user_signed_in? && params[:todos].blank?
       @adoption = adoption_escolhida
     end
+    @pets_que_combinam_menos = []
     if @adoption
-      @pets = @adoption.pets_que_combinam
+      @pets = @adoption.pets_que_combinam.to_a
       # nenhum pet combina: sugere mudar uma preferência só
       @sugestoes = @adoption.sugestoes if @pets.empty?
+      # do que mais combina para o que menos combina; abaixo de 60% fica no "Ver mais", no fim da lista
+      porcentagens = @pets.to_h { |pet| [pet, @adoption.compatibilidade(pet)] }
+      @pets = @pets.sort_by { |pet| [-porcentagens[pet], pet.id] }
+      @pets_que_combinam_menos = @pets.select { |pet| porcentagens[pet] < 60 }
+      @pets -= @pets_que_combinam_menos
+    else
+      @pets = @pets.order(:id).to_a
     end
 
-    @total_pets = @pets.count
+    @total_pets = @pets.size + @pets_que_combinam_menos.size
 
     # 12 pets por página
     @pagina = params[:pagina].to_i
     @pagina = 1 if @pagina < 1
-    @total_paginas = (@pets.count / 12.0).ceil
+    @total_paginas = (@pets.size / 12.0).ceil
     @pagina = @total_paginas if @pagina > @total_paginas && @total_paginas > 0
-    @pets = @pets.order(:id).limit(12).offset((@pagina - 1) * 12)
+    @pets = @pets[(@pagina - 1) * 12, 12] || []
+    # o "Ver mais" só aparece na última página
+    @pets_que_combinam_menos = [] if @pagina < @total_paginas
   end
 
   # painel de filtros: quantos pets aparecem com as opções marcadas (sem salvar nada)
@@ -116,6 +126,7 @@ class PetsController < ApplicationController
   def pet_params
     params.require(:pet).permit(:status, :nome, :especie, :porte, :idade, :sexo, :personalidade,
                                 :vacinado, :castrado, :vermifugado,
-                                :convive_com_criancas, :convive_com_cachorros, :convive_com_gatos, :se_adapta_a_ape, photos: [])
+                                :convive_com_criancas, :convive_com_cachorros, :convive_com_gatos, :se_adapta_a_ape,
+                                :fica_sozinho, :energia, photos: [])
   end
 end

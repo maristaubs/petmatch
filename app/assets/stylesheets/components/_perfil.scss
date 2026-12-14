@@ -1,0 +1,39 @@
+// Cores por perfil, pela classe do body: quem adota fica no amarelo, quem cuida fica no bege
+.perfil-cuida {
+  .nb, .faixa-nav, .topo-pagina, .hero-pm, .etapas-ilu { background: $bege; }
+}
+.perfil-cuida.tela-perguntas { background: $bege; }
+
+// etiqueta "ONGs E PARCEIROS" depois do logo, só para quem cuida
+.selo {
+  display: none;
+  margin-left: 12px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  font: 700 12px/1 $body-font;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  background: $preto;
+  color: $amarelo;
+}
+.perfil-cuida .selo { display: inline-block; }
+.nb-logo { display: flex; align-items: center; }
+// um traço separa o logo da etiqueta
+.perfil-cuida .nb-logo .logo:has(+ .selo) { padding-right: 14px; border-right: 2px solid $preto; }
+.nb-logo .selo { margin-left: 14px; }
+.hero-cta .selo { margin: 0 0 14px; }
+
+// chegando no cadastro pelo "Doar um pet": o amarelo da home vira bege e o selo aparece
+@keyframes vira-bege { from { background: $amarelo; } }
+@keyframes selo-entra { from { opacity: 0; transform: translateY(6px) scale(.9); } }
+.chegando.perfil-cuida { animation: vira-bege .9s .35s ease both; }
+.chegando .selo { animation: selo-entra .5s 1s ease both; }
+
+@media (max-width: 520px) {
+  .nb .selo { font-size: 10px; padding: 6px 9px; margin-left: 10px; }
+  .perfil-cuida .nb-logo .logo:has(+ .selo) { padding-right: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chegando.perfil-cuida, .chegando .selo { animation: none; }
+}

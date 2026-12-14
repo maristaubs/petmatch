@@ -1,4 +1,4 @@
-<div class="hero-pm" data-controller="seletor" data-bicho="cachorro">
+<div class="hero-pm" data-controller="lado" data-bicho="cachorro" data-lado="adota">
   <h1 class="nome-gigante">petmatch</h1>
 
   <div class="hero-cao">
@@ -11,26 +11,46 @@
 
   <div class="hero-base">
     <div class="hero-cta">
-      <p>Conte da sua rotina e a gente mostra os pets que combinam com você.</p>
       <% if user_signed_in? && current_user.cuida_de_pets? %>
+        <%= render "shared/selo" %>
+        <p>Cadastre seus pets e acompanhe quem quer adotar cada um.</p>
         <%= render "shared/botao", texto: "Cadastrar pet", caminho: new_pet_path %>
       <% elsif user_signed_in? %>
+        <p>Conte da sua rotina e a gente mostra os pets que combinam com você.</p>
         <%= render "shared/botao", texto: "Achar meu pet", caminho: new_adoption_path %>
       <% else %>
-        <%= render "shared/botao", texto: "Achar meu pet", caminho: new_user_registration_path(quem: "adotar") %>
+        <%# quem não entrou escolhe no seletor da direita se quer adotar ou doar %>
+        <div class="lados">
+          <div class="lado lado-adota">
+            <h2>Ache o pet que <strong>combina</strong> com a sua casa</h2>
+            <p>Conte da sua rotina e a gente mostra cães e gatos de ONGs e protetores perto de você.</p>
+            <%= render "shared/botao", texto: "Achar meu pet", caminho: new_user_registration_path(quem: "adotar") %>
+            <p class="mt-3 mb-0"><%= link_to "Só quero ver os pets", pets_path, class: "link-seta" %></p>
+          </div>
+          <div class="lado lado-doa">
+            <h2>Encontre uma <strong>casa</strong> para o pet que você cuida</h2>
+            <p>Cadastre o pet e receba pedidos de quem combina com ele. ONGs e protetores, de graça.</p>
+            <%= render "shared/botao", texto: "Doar um pet", caminho: new_user_registration_path(quem: "doar") %>
+            <p class="mt-3 mb-0"><%= link_to "Como funciona", perguntas_frequentes_path(anchor: "grupo-2"), class: "link-seta" %></p>
+          </div>
+        </div>
       <% end %>
-      <p class="mt-3 mb-0"><%= link_to "Só quero ver os pets", pets_path, class: "link-seta" %></p>
+      <% if user_signed_in? && current_user.adota? %>
+        <p class="mt-3 mb-0"><%= link_to "Só quero ver os pets", pets_path, class: "link-seta" %></p>
+      <% end %>
     </div>
 
-    <div class="seletor" role="group" aria-label="Cachorro ou gato">
-      <button type="button" aria-pressed="true" aria-label="Cachorro" data-seletor-target="botao" data-action="click->seletor#escolher" data-bicho="cachorro">
-        <%= render "icones/cachorro" %>
-      </button>
-      <button type="button" aria-pressed="false" aria-label="Gato" data-seletor-target="botao" data-action="click->seletor#escolher" data-bicho="gato">
-        <%= render "icones/gato" %>
-      </button>
-      <span class="fundo" data-seletor-target="fundo"></span>
-    </div>
+    <% unless user_signed_in? %>
+      <div class="seletor seletor-lado" role="group" aria-label="Adotar ou doar">
+        <button type="button" aria-pressed="true" data-lado-target="botao" data-action="click->lado#escolher" data-lado="adota">
+          <%= render "icones/coracao" %> Adotar
+        </button>
+        <button type="button" aria-pressed="false" data-lado-target="botao" data-action="click->lado#escolher" data-lado="doa">
+          <%= render "icones/casa_contorno" %> Doar
+        </button>
+        <span class="fundo" data-lado-target="fundo"></span>
+      </div>
+    <% end %>
   </div>
 </div>
 <%= render "icones/pelo" %>

@@ -1,3 +1,4 @@
+<% content_for :title, "Horários de visita · PetMatch" %>
 <%# horário de visita: começa com "mesmo horário em todos os dias" (dias + um horário).
     Desligando a chave, aparece um dia por linha, cada um com o seu horário (como no Calendly e no Google) %>
 <%= simple_form_for(@user, url: horarios_path(para: params[:para]), method: :patch,

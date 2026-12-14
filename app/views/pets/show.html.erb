@@ -1,3 +1,4 @@
+<% content_for :title, "#{@pet.nome} para adoção · PetMatch" %>
 <%= render "shared/topo", titulo: @pet.nome,
            texto: @pet.descricao %>
 
@@ -29,21 +30,62 @@
     <div>
       <p class="cp-linha"><%= render "icones/local" %><%= @pet.endereco&.cidade %>
         <% if @adoption && @pet.endereco&.geocoded? && @adoption.address.geocoded? %>
-          · <%= @adoption.address.distance_to(@pet.endereco).round(1) %> km de você
+          · a <%= distancia(@adoption.address, @pet.endereco) %> de você
         <% end %>
       </p>
 
       <p class="pet-sobre"><%= @pet.personalidade %></p>
 
-      <ul class="pet-checklist">
-        <li class="<%= @pet.vacinado ? "sim" : "nao" %>">Vacinas em dia</li>
-        <li class="<%= @pet.castrado ? "sim" : "nao" %>">Castração</li>
-        <li class="<%= @pet.vermifugado ? "sim" : "nao" %>">Vermífugo</li>
-        <li class="<%= @pet.se_adapta_a_ape ? "sim" : "nao" %>">Se adapta a apartamento</li>
-        <li class="<%= @pet.convive_com_criancas ? "sim" : "nao" %>">Convive com crianças</li>
-        <li class="<%= @pet.convive_com_cachorros ? "sim" : "nao" %>">Convive com cachorros</li>
-        <li class="<%= @pet.convive_com_gatos ? "sim" : "nao" %>">Convive com gatos</li>
-      </ul>
+      <%# a caixa do pet: com a casa de quem adota, a % de match e o que combina ou não; sempre, a saúde %>
+      <% femea = @pet.sexo == "fêmea" %>
+      <div class="pet-caixa">
+        <% if @adoption %>
+          <%= render "pets/faixa_match", adoption: @adoption, pet: @pet, classe: "pet-caixa-faixa" %>
+          <% criterios = @adoption.criterios(@pet).select { |criterio| criterio[:texto] } %>
+          <% combina = criterios.select { |criterio| criterio[:bom] } %>
+          <% atencao = criterios.reject { |criterio| criterio[:bom] } %>
+          <div class="pet-caixa-colunas">
+            <% if combina.any? %>
+              <div>
+                <h3>Combina</h3>
+                <% combina.each do |criterio| %>
+                  <%= render "pets/item", texto: criterio[:texto], estado: "bom" %>
+                <% end %>
+              </div>
+            <% end %>
+            <% if atencao.any? %>
+              <div>
+                <h3><%= atencao.size == 1 ? "Ponto de atenção" : "Pontos de atenção" %></h3>
+                <% atencao.each do |criterio| %>
+                  <%= render "pets/item", texto: criterio[:texto], estado: "atencao" %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="pet-caixa-parte">
+            <h3>Convivência</h3>
+            <div class="pet-caixa-itens">
+              <% [[@pet.convive_com_criancas, "convive com crianças"], [@pet.convive_com_cachorros, "convive com cachorros"],
+                  [@pet.convive_com_gatos, "convive com gatos"], [@pet.se_adapta_a_ape, "vive bem em apartamento"]].each do |sim, texto| %>
+                <%= render "pets/item", texto: sim ? texto.capitalize : "Não se sabe se #{texto}", estado: sim ? "bom" : "nao" %>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+        <div class="pet-caixa-parte">
+          <h3>Saúde</h3>
+          <%# o que está em dia vem primeiro %>
+          <% saude = [[@pet.vacinado, "Vacinas em dia", "Vacinas ainda não em dia"],
+                      [@pet.vermifugado, "Vermífugo em dia", "Vermífugo ainda não em dia"],
+                      [@pet.castrado, femea ? "Castrada" : "Castrado", femea ? "Ainda não castrada" : "Ainda não castrado"]] %>
+          <div class="pet-caixa-itens">
+            <% saude.sort_by { |sim, _, _| sim ? 0 : 1 }.each do |sim, texto_sim, texto_nao| %>
+              <%= render "pets/item", texto: sim ? texto_sim : texto_nao, estado: sim ? "bom" : "nao" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
 
       <div class="quem-cuida">
         <%= render "shared/avatar", user: @pet.user, tamanho: 40 %>
@@ -96,3 +138,23 @@
     </div>
   </div>
 </div>
+
+<%# onde fica: um círculo de 800 m de raio em volta de um centro arredondado (até uns 700 m da casa),
+    para não mostrar a casa de quem cuida; o endereço exato só aparece com a visita confirmada %>
+<% endereco = @pet.endereco %>
+<% if endereco&.geocoded? %>
+  <section class="container pet-onde">
+    <h2>Onde você vai conhecer <%= @pet.artigo %> <strong><%= @pet.nome %></strong></h2>
+    <p>
+      <%= endereco.cidade %>
+      <% if @adoption && @adoption.address.geocoded? %>
+        · a <%= distancia(@adoption.address, endereco) %> de você
+      <% end %>
+    </p>
+    <div class="pet-onde-mapa" data-controller="mapa"
+         data-mapa-latitude-value="<%= endereco.latitude.round(2) %>"
+         data-mapa-longitude-value="<%= endereco.longitude.round(2) %>"
+         data-mapa-raio-value="800"></div>
+    <p class="pet-onde-aviso">O endereço exato aparece quando a visita for confirmada.</p>
+  </section>
+<% end %>

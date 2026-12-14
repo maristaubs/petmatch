@@ -1,4 +1,4 @@
-// Tela cheia amarela com uma pergunta por vez (conta, endereço e preferências)
+// Tela cheia (amarela ou bege, conforme o perfil) com uma pergunta por vez (conta, endereço e preferências)
 .tela-perguntas { background: $amarelo; }
 
 // a pergunta fica no meio da tela; se for mais alta que a janela, a página só cresce
@@ -193,3 +193,9 @@ button.opcao-tanto-faz { background: none; border: 0; border-bottom: 2px solid $
 .opcoes-distancia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 10px; max-width: 360px; margin-inline: auto; align-items: end; }
 .opcoes-distancia .objeto { width: clamp(84px, 14vw, 110px); height: auto; display: block; }
 @media (min-width: 760px) { .opcoes-distancia { grid-template-columns: repeat(4, 1fr); max-width: 680px; } }
+
+// tempo sozinho e companhia: três desenhos com uma linha de apoio embaixo
+.opcoes-tres .opcao { flex: 0 1 190px; }
+.opcoes-bichos .relogio { width: clamp(80px, 12vw, 104px); }
+.opcoes-tres.opcoes-marcar .opcao-desenho { min-height: clamp(90px, 13vw, 118px); align-items: center; }
+@media (max-width: 520px) { .opcoes-tres .opcao { flex: 1 1 28%; } .opcoes-tres .opcao-apoio { font-size: 12px; } }

@@ -1,8 +1,9 @@
 <%# sininho da navbar: abre a lista dos últimos avisos por cima da página.
-    Os novos ficam em destaque; clicar num aviso marca como lido e leva para a solicitação %>
-<% avisos = current_user.notifications.includes(match: [:pet, { adoption: :user }]).order(created_at: :desc).limit(8) %>
-<% novos = current_user.notifications.where(lida: false).count %>
-<div class="nb-avisos" data-controller="avisos">
+    Os novos ficam em destaque; clicar num aviso marca como lido e leva para a solicitação.
+    Quando chega um aviso, o Notification manda esta parte de novo para a página aberta %>
+<% avisos = user.notifications.includes(match: [:pet, { adoption: :user }]).order(created_at: :desc).limit(8) %>
+<% novos = user.notifications.where(lida: false).count %>
+<div class="nb-avisos" id="avisos" data-controller="avisos">
   <button type="button" class="nb-ic nb-sino" aria-label="Avisos" aria-expanded="false" data-avisos-target="botao" data-action="avisos#alternar">
     <%= render "icones/sino" %>
     <% if novos > 0 %>

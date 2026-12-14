@@ -1,0 +1,10 @@
+<%# seletor cachorro/gato da home, na navbar: troca o bicho da hero %>
+<div class="seletor seletor-bicho" role="group" aria-label="Cachorro ou gato" data-controller="seletor">
+  <button type="button" aria-pressed="true" aria-label="Cachorro" data-seletor-target="botao" data-action="click->seletor#escolher" data-bicho="cachorro">
+    <%= render "icones/cachorro" %>
+  </button>
+  <button type="button" aria-pressed="false" aria-label="Gato" data-seletor-target="botao" data-action="click->seletor#escolher" data-bicho="gato">
+    <%= render "icones/gato" %>
+  </button>
+  <span class="fundo" data-seletor-target="fundo"></span>
+</div>

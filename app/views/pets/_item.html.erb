@@ -1,0 +1,2 @@
+<%# uma linha da caixa do pet: estado "bom" (✓ verde), "atencao" (! caramelo) ou "nao" (– cinza) %>
+<p class="pet-item pet-item-<%= estado %>"><b><%= { "bom" => "✓", "atencao" => "!", "nao" => "–" }[estado] %></b><%= texto %></p>
