@@ -1,5 +1,8 @@
 <nav class="nb">
   <ul class="nb-links">
+    <% if current_page?(root_path) %>
+      <li><%= render "shared/seletor_bicho" %></li>
+    <% end %>
     <% if user_signed_in? %>
       <%# quem adota vê os pets e acompanha os pedidos que fez; quem cuida, os próprios pets e os pedidos que chegaram %>
       <% if current_user.adota? %>
