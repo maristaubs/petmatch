@@ -1,3 +1,4 @@
+<% content_for :title, "Sobre a ONG · PetMatch" %>
 <%= simple_form_for(@organization, html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
   <%= render "shared/topo_perguntas" %>
 
