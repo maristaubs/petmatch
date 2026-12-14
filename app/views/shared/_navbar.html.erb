@@ -21,7 +21,7 @@
     <% end %>
   <% end %>
 
-  <div class="nb-dir">
+  <div class="nb-dir <%= "nb-visitante" unless user_signed_in? %>">
     <% if user_signed_in? %>
       <%# avisos novos chegam sem recarregar a página %>
       <%= turbo_stream_from current_user, :avisos %>
@@ -50,10 +50,10 @@
         </div>
       </div>
     <% else %>
-      <%# o mesmo "Entrar" para os dois perfis; "Doar um pet" é para quem ainda não tem conta %>
+      <%# o mesmo "Entrar" para os dois perfis; adotar e doar com o mesmo tamanho, doar no bege de quem cuida %>
       <%= link_to "Entrar", new_user_session_path, class: "nb-entrar" %>
-      <%= link_to "Doar um pet", new_user_registration_path(quem: "doar"), class: "nb-entrar" %>
       <%= link_to "Quero adotar", new_user_registration_path(quem: "adotar"), class: "pilula-nav" %>
+      <%= link_to "Doar um pet", new_user_registration_path(quem: "doar"), class: "pilula-nav pilula-bege" %>
     <% end %>
   </div>
 </nav>
