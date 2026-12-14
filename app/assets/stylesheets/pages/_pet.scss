@@ -53,22 +53,52 @@
   margin: 20px 0;
 }
 
-.pet-checklist {
-  list-style: none;
-  padding: 16px 18px;
-  margin: 0 0 24px;
-  border-radius: 18px;
+// caixa do pet: a faixa do match em cima, depois combina / pontos de atenção e a saúde
+.pet-caixa {
   background: $creme;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 16px;
-  font-size: 14px;
-  li { display: flex; gap: 8px; align-items: baseline; }
-  .sim::before { content: "✓"; font-weight: 700; color: $aprovado; }
-  .nao { color: $cinza-texto; }
-  .nao::before { content: "–"; font-weight: 700; }
-  @media (max-width: 420px) { grid-template-columns: minmax(0, 1fr); }
+  border-radius: 18px;
+  padding: 6px 18px 18px;
+  margin: 0 0 24px;
+  h3 {
+    font-family: $headers-font;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -.02em;
+    margin: 0 0 4px;
+  }
 }
+.pet-caixa-faixa {
+  background: transparent;
+  border-radius: 0;
+  padding: 10px 0 14px;
+  margin: 0 0 14px;
+  border-bottom: 1.5px dotted #E3C98A;
+  .cp-match-patas i { width: 30px; height: 30px; }
+  .cp-match-txt { font-size: 19px; }
+  .cp-match-txt strong { font-size: 30px; }
+}
+.pet-caixa-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.pet-caixa-parte { padding-top: 14px; }
+.pet-caixa-colunas + .pet-caixa-parte, .pet-caixa-parte + .pet-caixa-parte { margin-top: 16px; border-top: 1.5px dotted #E3C98A; }
+.pet-caixa-itens { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+@media (max-width: 520px) { .pet-caixa-colunas, .pet-caixa-itens { grid-template-columns: 1fr; } }
+
+.pet-caixa .pet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  b { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; flex: none; margin-top: 1px; font-size: 11px; color: $branco; }
+}
+.pet-item-bom b { background: $aprovado; }
+.pet-item-atencao { color: #A55A12; }
+.pet-item-atencao b { background: #A55A12; }
+.pet-item-nao { color: $cinza-texto; font-weight: 400; }
+.pet-item-nao b { background: $linha; color: $cinza-texto; }
 
 .quem-cuida {
   display: flex;

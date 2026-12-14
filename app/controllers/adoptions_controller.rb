@@ -54,6 +54,6 @@ class AdoptionsController < ApplicationController
 
   def adoption_params
     params.require(:adoption).permit(:tipo_moradia, :tem_criancas, :tem_cachorros, :tem_gatos,
-                                     :distancia_maxima, especies: [], portes: [], idades: [])
+                                     :distancia_maxima, :horas_fora, especies: [], portes: [], idades: [], companhias: [])
   end
 end

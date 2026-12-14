@@ -8,5 +8,9 @@
   <%= f.input :tem_cachorros, label: "Tenho cachorro" %>
   <%= f.input :tem_gatos, label: "Tenho gato" %>
   <%= f.input :distancia_maxima, label: "Distância máxima (km)" %>
+  <%= f.input :horas_fora, label: "Quanto tempo a casa fica vazia",
+              collection: [["Até 4 horas", 4], ["De 4 a 8 horas", 8], ["Mais de 8 horas", 12]] %>
+  <%= f.input :companhias, as: :check_boxes, label: "Que tipo de companhia você procura",
+              collection: [["Parceiro de sofá", "sofa"], ["Companheiro de brincadeira", "brincadeira"], ["Parceiro de aventura", "aventura"]] %>
   <%= f.button :submit, "Salvar", class: "btn btn-primary" %>
 <% end %>

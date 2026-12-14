@@ -89,12 +89,24 @@
         <% if @match.recado.present? %>
           <blockquote class="pedido-recado">“<%= @match.recado %>”</blockquote>
         <% end %>
-        <ul class="pet-checklist">
-          <li class="sim">Mora em: <%= @match.adoption.tipo_moradia %></li>
-          <li class="<%= @match.adoption.tem_criancas ? "sim" : "nao" %>">Tem crianças</li>
-          <li class="<%= @match.adoption.tem_cachorros ? "sim" : "nao" %>">Tem cachorros</li>
-          <li class="<%= @match.adoption.tem_gatos ? "sim" : "nao" %>">Tem gatos</li>
-        </ul>
+        <%# a % de match e a casa de quem pediu, na mesma caixa da página do pet %>
+        <% casa = @match.adoption %>
+        <div class="pet-caixa">
+          <%= render "pets/faixa_match", adoption: casa, pet: @match.pet, classe: "pet-caixa-faixa" %>
+          <h3>A casa de <%= casa.user.nome_publico %></h3>
+          <div class="pet-caixa-itens">
+            <%= render "pets/item", texto: casa.tipo_moradia.to_s.capitalize, estado: "bom" %>
+            <%= render "pets/item", texto: casa.tem_criancas ? "Tem crianças" : "Só adultos", estado: "bom" %>
+            <%= render "pets/item", texto: casa.tem_cachorros ? "Tem cachorro" : "Sem cachorro", estado: casa.tem_cachorros ? "bom" : "nao" %>
+            <%= render "pets/item", texto: casa.tem_gatos ? "Tem gato" : "Sem gato", estado: casa.tem_gatos ? "bom" : "nao" %>
+            <% if casa.horas_fora %>
+              <%= render "pets/item", texto: "Casa vazia #{Adoption::HORAS_FORA[casa.horas_fora]}", estado: "bom" %>
+            <% end %>
+            <% if casa.companhias.any? %>
+              <%= render "pets/item", texto: "Procura #{casa.companhias.map { |companhia| companhia == "sofa" ? "sofá" : companhia }.join(" e ")}", estado: "bom" %>
+            <% end %>
+          </div>
+        </div>
         <div class="responder">
           <%= simple_form_for @match do |f| %>
             <%= f.hidden_field :status, value: "aceito" %>

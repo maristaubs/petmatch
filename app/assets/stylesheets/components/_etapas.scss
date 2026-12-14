@@ -116,3 +116,19 @@ button.botao { border: 0; }
 .etapas-form [hidden] { display: none !important; }
 .etapas-voltar-lista { text-align: center; margin: -40px 0 56px; font-weight: 600; }
 .botao.enviando { opacity: .6; pointer-events: none; }
+
+// energia: três cartões, com uma, duas ou três patinhas
+.energias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.energia-op { position: relative; margin: 0; cursor: pointer; }
+.energia-op input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.energia-op > span { display: grid; gap: 2px; justify-items: start; height: 100%; border: 1.5px solid $linha; border-radius: 16px; padding: 12px; }
+.energia-op:hover > span { border-color: $preto; }
+.energia-op input:checked + span { border-color: $preto; box-shadow: 0 0 0 1.5px $preto; background: $creme; }
+.energia-op input:focus-visible + span { outline: 2px solid $preto; outline-offset: 2px; }
+.energia-op strong { font-size: 14px; margin-top: 6px; }
+.energia-op small { font-size: 12.5px; color: $cinza-texto; line-height: 1.3; }
+.energia-patas { display: flex; gap: 3px; }
+.energia-patas i { display: block; width: 18px; height: 18px; }
+.energia-patas svg { display: block; width: 100%; height: 100%; }
+.energia-patas i:not(.cheia) svg * { fill: $linha; }
+@media (max-width: 520px) { .energias { grid-template-columns: 1fr; } }

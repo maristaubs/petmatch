@@ -108,6 +108,35 @@
           </div>
           <p class="dica">Marque só o que você já viu acontecer. Se não sabe, deixe desmarcado.</p>
         </div>
+        <div class="campo">
+          <span class="rotulo">Quanto tempo fica bem sozinho?</span>
+          <div class="esc">
+            <%= f.collection_radio_buttons :fica_sozinho, Pet::FICA_SOZINHO.to_a + [["", "Não sei"]], :first, :last do |b| %>
+              <%= b.label(class: "esc-op") { b.radio_button + content_tag(:span, b.text) } %>
+            <% end %>
+          </div>
+        </div>
+        <div class="campo">
+          <span class="rotulo">Energia</span>
+          <div class="energias">
+            <% [["calmo", "Calmo", "dorme boa parte do dia"],
+                ["equilibrado", "Equilibrado", "brinca e descansa"],
+                ["agitado", "Agitado", "quer brincar o tempo todo"]].each_with_index do |(valor, nome, apoio), i| %>
+              <label class="energia-op">
+                <%= f.radio_button :energia, valor %>
+                <span>
+                  <b class="energia-patas">
+                    <% 3.times do |n| %>
+                      <i class="<%= "cheia" if n <= i %>"><%= render "icones/pata_adulto" %></i>
+                    <% end %>
+                  </b>
+                  <strong><%= nome %></strong>
+                  <small><%= apoio %></small>
+                </span>
+              </label>
+            <% end %>
+          </div>
+        </div>
         <%= f.input :personalidade, label: "Como ele é", hint: "O que gosta de fazer, como reage a gente nova.", required: true, input_html: { rows: 3 } %>
       </section>
 
