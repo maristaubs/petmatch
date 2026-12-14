@@ -13,4 +13,12 @@ module ApplicationHelper
   def foto_do_pet(pet, photo, largura, altura, html = {})
     cl_image_tag photo.key, opcoes_da_foto(pet, photo, largura, altura).merge(html)
   end
+
+  # distância entre dois endereços em texto: "3,3 km"; abaixo de 1 km, "menos de 1 km"
+  def distancia(de, ate)
+    km = de.distance_to(ate)
+    return "menos de 1 km" if km < 1
+
+    "#{number_with_precision(km, precision: 1, separator: ',')} km"
+  end
 end

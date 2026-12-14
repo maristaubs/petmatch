@@ -1,7 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 import * as maplibregl from "maplibre-gl"
 
-// Mapa da visita: mostra o endereço com um pino (a foto do pet) e pinta o mapa com as cores do site.
+// Mapa com as cores do site. Com o target "pino", marca o endereço com ele (mapa da visita);
+// com o valor "raio", desenha um círculo em volta do centro (região aproximada, na página do pet).
 // Usa o MapLibre com os mapas gratuitos do OpenFreeMap, sem chave.
 const CORES = {
   fundo: "#FBF3DC",
@@ -15,7 +16,7 @@ const CORES = {
 }
 
 export default class extends Controller {
-  static values = { latitude: Number, longitude: Number }
+  static values = { latitude: Number, longitude: Number, raio: Number }
   static targets = ["pino"]
 
   connect() {
@@ -24,19 +25,39 @@ export default class extends Controller {
       container: this.element,
       style: "https://tiles.openfreemap.org/styles/positron",
       center: centro,
-      zoom: 14.6,
+      // com o círculo, mais afastado para mostrar a região em volta; no celular, mais ainda
+      zoom: this.raioValue ? (window.innerWidth < 600 ? 12.6 : 13.4) : 14.6,
       scrollZoom: false,
       attributionControl: { compact: true }
     })
     this.mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right")
-    this.mapa.on("style.load", () => this.pintar())
+    this.mapa.on("style.load", () => {
+      this.pintar()
+      if (this.raioValue) this.desenharCirculo()
+    })
 
-    const pino = this.pinoTarget.content.firstElementChild.cloneNode(true)
-    new maplibregl.Marker({ element: pino, anchor: "bottom" }).setLngLat(centro).addTo(this.mapa)
+    if (this.hasPinoTarget) {
+      const pino = this.pinoTarget.content.firstElementChild.cloneNode(true)
+      new maplibregl.Marker({ element: pino, anchor: "bottom" }).setLngLat(centro).addTo(this.mapa)
+    }
   }
 
   disconnect() {
     this.mapa.remove()
+  }
+
+  // círculo amarelo com borda caramelo, de "raio" metros, em volta do centro
+  desenharCirculo() {
+    const pontos = []
+    for (let i = 0; i <= 64; i++) {
+      const angulo = (i / 64) * 2 * Math.PI
+      const lng = this.longitudeValue + (this.raioValue / (111320 * Math.cos((this.latitudeValue * Math.PI) / 180))) * Math.cos(angulo)
+      const lat = this.latitudeValue + (this.raioValue / 110540) * Math.sin(angulo)
+      pontos.push([lng, lat])
+    }
+    this.mapa.addSource("regiao", { type: "geojson", data: { type: "Feature", geometry: { type: "Polygon", coordinates: [pontos] } } })
+    this.mapa.addLayer({ id: "regiao", type: "fill", source: "regiao", paint: { "fill-color": CORES.avenida, "fill-opacity": 0.35 } })
+    this.mapa.addLayer({ id: "regiao-borda", type: "line", source: "regiao", paint: { "line-color": "#C46A21", "line-width": 2.5 } })
   }
 
   // troca as cores de cada camada do mapa pelas do site
