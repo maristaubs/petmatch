@@ -6,6 +6,12 @@ class Pet < ApplicationRecord
   has_many :favorites, dependent: :destroy
   has_many_attached :photos
 
+  # quanto tempo fica bem sozinho (vazio = não se sabe)
+  FICA_SOZINHO = { "ate_2h" => "Até 2 horas", "meio_periodo" => "Meio período", "dia_todo" => "O dia todo" }
+  ENERGIAS = ["calmo", "equilibrado", "agitado"]
+  # frase do card quando a energia é a que a pessoa procura
+  FRASE_ENERGIA = { "calmo" => "Perfil de sofá e colo", "equilibrado" => "Gosta de brincar todo dia", "agitado" => "Muita energia para aventura" }
+
   validates :nome, :especie, :sexo, :idade, :personalidade, presence: true
   # porte é só de cachorro
   validates :porte, presence: true, if: -> { especie == "cachorro" }

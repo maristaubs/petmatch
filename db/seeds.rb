@@ -64,7 +64,8 @@ casa_ana = Address.create!(user: ana, rua: "Rua Cardeal Arcoverde", numero: "800
 Adoption.create!(
   user: ana, address: casa_ana,
   especies: [], portes: ["médio"], idades: ["adulto"],
-  tipo_moradia: "apartamento", tem_criancas: true, tem_cachorros: false, tem_gatos: false, distancia_maxima: 10
+  tipo_moradia: "apartamento", tem_criancas: true, tem_cachorros: false, tem_gatos: true, distancia_maxima: 10,
+  horas_fora: 12, companhias: ["sofa", "brincadeira"]
 )
 
 bruno = User.create!(email: "bruno@petmatch.com", password: "123456", nome: "Bruno")
@@ -76,12 +77,14 @@ sitio_bruno = Address.create!(user: bruno, rua: "Estrada do Embu", numero: "300"
 Adoption.create!(
   user: bruno, address: casa_bruno,
   especies: ["gato"], portes: [], idades: ["filhote"],
-  tipo_moradia: "apartamento", tem_criancas: false, tem_cachorros: false, tem_gatos: false, distancia_maxima: 10
+  tipo_moradia: "apartamento", tem_criancas: false, tem_cachorros: false, tem_gatos: false, distancia_maxima: 10,
+  horas_fora: 12, companhias: ["sofa"]
 )
 Adoption.create!(
   user: bruno, address: sitio_bruno,
   especies: ["cachorro"], portes: ["grande"], idades: ["adulto"],
-  tipo_moradia: "casa", tem_criancas: false, tem_cachorros: true, tem_gatos: false, distancia_maxima: 30
+  tipo_moradia: "casa", tem_criancas: false, tem_cachorros: true, tem_gatos: false, distancia_maxima: 30,
+  horas_fora: 4, companhias: ["aventura"]
 )
 
 18.times do |index|
@@ -94,7 +97,9 @@ Adoption.create!(
     idades: [["filhote"], ["adulto"], ["idoso"], ["filhote", "adulto"], []].sample,
     tipo_moradia: ["apartamento", "casa"].sample,
     tem_criancas: [true, false].sample, tem_cachorros: [true, false].sample, tem_gatos: [true, false].sample,
-    distancia_maxima: [5, 10, 20, 30].sample
+    distancia_maxima: [5, 10, 20, 30].sample,
+    horas_fora: Adoption::HORAS_FORA.sample,
+    companhias: Adoption::COMPANHIAS.keys.sample(rand(1..2))
   )
 end
 
@@ -198,6 +203,8 @@ nomes.each do |dados|
     convive_com_cachorros: [true, false].sample,
     convive_com_gatos: [true, false].sample,
     se_adapta_a_ape: porte != "grande",
+    fica_sozinho: [*Pet::FICA_SOZINHO.keys, nil].sample,
+    energia: Pet::ENERGIAS.sample,
     status: "disponível"
   )
 
