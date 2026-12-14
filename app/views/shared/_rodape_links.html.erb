@@ -1,45 +1,37 @@
-<%# os links do rodapé: só páginas que existem %>
+<%# os links do rodapé: o que dá para ver sem conta, e o caminho para criar conta (ou a conta de quem já entrou) %>
 <div class="rodape-colunas">
-  <%# logado, a pessoa vê só a coluna do perfil dela %>
-  <% unless user_signed_in? && current_user.cuida_de_pets? %>
   <div>
-    <h3>Adotar</h3>
+    <h3>Explorar</h3>
     <ul>
-      <li><%= link_to "Ver os pets", pets_path(todos: true) %></li>
-      <li><%= link_to "Achar meu pet", user_signed_in? ? new_adoption_path : new_user_registration_path(quem: "adotar") %></li>
-      <% if user_signed_in? %>
-        <li><%= link_to "Minhas solicitações", matches_path %></li>
+      <%# quem cuida só vê os próprios pets, em "Meus pets" %>
+      <% unless user_signed_in? && current_user.cuida_de_pets? %>
+        <li><%= link_to "Ver os pets", pets_path(todos: true) %></li>
       <% end %>
-    </ul>
-  </div>
-  <% end %>
-  <% unless user_signed_in? && current_user.adota? %>
-  <div>
-    <h3>Quem cuida de pets</h3>
-    <ul>
-      <% if user_signed_in? %>
-        <li><%= link_to "Cadastrar um pet", new_pet_path %></li>
-        <li><%= link_to "Meus pets", meus_pets_path %></li>
-        <li><%= link_to "Adoções em andamento", pedidos_recebidos_path %></li>
-      <% else %>
-        <%# o cadastro pergunta se é ONG ou se cuida por conta própria %>
-        <li><%= link_to "Doar um pet", new_user_registration_path(quem: "doar") %></li>
-      <% end %>
-    </ul>
-  </div>
-  <% end %>
-  <% if user_signed_in? %>
-  <div>
-    <h3>Sua conta</h3>
-    <ul>
-      <li><%= link_to "Configurações", configuracoes_path %></li>
-    </ul>
-  </div>
-  <% end %>
-  <div>
-    <h3>Ajuda</h3>
-    <ul>
       <li><%= link_to "Perguntas frequentes", perguntas_frequentes_path %></li>
     </ul>
   </div>
+  <% if user_signed_in? %>
+    <div>
+      <h3>Sua conta</h3>
+      <ul>
+        <% if current_user.cuida_de_pets? %>
+          <li><%= link_to "Meus pets", meus_pets_path %></li>
+          <li><%= link_to "Adoções em andamento", pedidos_recebidos_path %></li>
+        <% else %>
+          <li><%= link_to "Minhas solicitações", matches_path %></li>
+          <li><%= link_to "Favoritos", favorites_path %></li>
+        <% end %>
+        <li><%= link_to "Configurações", configuracoes_path %></li>
+      </ul>
+    </div>
+  <% else %>
+    <div>
+      <h3>Criar conta</h3>
+      <ul>
+        <li><%= link_to "Quero adotar", new_user_registration_path(quem: "adotar") %></li>
+        <li><%= link_to "Quero doar", new_user_registration_path(quem: "doar") %></li>
+      </ul>
+      <p class="rodape-entrar">Já tem conta? <%= link_to "Entrar", new_user_session_path %></p>
+    </div>
+  <% end %>
 </div>
