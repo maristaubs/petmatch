@@ -1,0 +1,15 @@
+<%# título da aba, descrição e prévia do link (WhatsApp, LinkedIn, Facebook) %>
+<% titulo = content_for(:title) || "PetMatch · Adoção de cães e gatos perto de você" %>
+<% descricao = "Cachorros e gatos de ONGs e protetores esperando uma casa, perto de você. Veja quanto cada um combina com a sua casa." %>
+<title><%= titulo %></title>
+<meta name="description" content="<%= descricao %>">
+<meta property="og:title" content="<%= titulo %>">
+<meta property="og:description" content="<%= descricao %>">
+<meta property="og:image" content="<%= request.base_url %>/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="<%= request.original_url %>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PetMatch">
+<meta property="og:locale" content="pt_BR">

@@ -1,3 +1,4 @@
+<% content_for :title, "Criar a sua conta · PetMatch" %>
 <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name),
                     html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
   <%= render "shared/topo_perguntas" %>

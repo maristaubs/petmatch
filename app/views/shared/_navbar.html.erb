@@ -26,7 +26,9 @@
 
   <div class="nb-dir">
     <% if user_signed_in? %>
-      <%= render "shared/avisos" %>
+      <%# avisos novos chegam sem recarregar a página %>
+      <%= turbo_stream_from current_user, :avisos %>
+      <%= render "shared/avisos", user: current_user %>
       <%# favoritos: pets salvos antes de pedir, só para quem adota %>
       <% if current_user.adota? %>
         <%= link_to favorites_path, class: "nb-ic", aria: { label: "Favoritos" } do %>

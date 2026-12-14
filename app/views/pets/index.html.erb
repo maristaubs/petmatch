@@ -1,3 +1,4 @@
+<% content_for :title, "Pets para adoção · PetMatch" %>
 <% if @adoption %>
   <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe %>
   <%= render "pets/filtros", adoption: @adoption %>

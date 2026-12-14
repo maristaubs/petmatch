@@ -1,3 +1,4 @@
+<% content_for :title, "Preferências de adoção · PetMatch" %>
 <%= simple_form_for(@adoption, html: { class: "perguntas", data: { controller: "perguntas", action: "keydown.enter->perguntas#enter" } }) do |f| %>
   <%= render "shared/topo_perguntas" %>
 
