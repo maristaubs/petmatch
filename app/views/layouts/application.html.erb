@@ -24,6 +24,7 @@
     <%= render "shared/navbar" %>
     <%= render "shared/flashes" %>
     <%= yield %>
+    <%= render "shared/chat" if mostrar_chat? %>
     <%= render "shared/rodape" %>
   </body>
 </html>

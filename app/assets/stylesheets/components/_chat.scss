@@ -1,0 +1,211 @@
+// Chat do canto da tela (só para quem adota): botão preto e janela que sobe,
+// com o cachorro ou o gato da home espiando por cima
+
+.chat {
+  // altura da janela: 440px, ou menos se a janela do navegador for baixa
+  --chat-altura: min(440px, calc(100vh - 200px));
+  position: fixed;
+  z-index: 1040; // abaixo do painel de filtros (offcanvas do Bootstrap)
+  right: 24px;
+  bottom: 24px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+}
+
+// botão redondo: balão para abrir, X para fechar
+.chat-botao {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 50%;
+  background: $preto;
+  color: $amarelo;
+  box-shadow: 0 10px 28px rgba($preto, .22);
+  cursor: pointer;
+  svg { width: 26px; height: 26px; }
+  .chat-ic-fechar { display: none; }
+  &:focus-visible { outline: 3px solid $preto; outline-offset: 3px; }
+}
+.chat-aberto .chat-botao {
+  .chat-ic-abrir { display: none; }
+  .chat-ic-fechar { display: block; }
+}
+
+// o bicho: fechado, pequeno atrás do botão; aberto, grande atrás do topo da janela.
+// a parte de baixo dele fica escondida pela janela (75px), então só a cabeça aparece
+.chat-bicho {
+  position: absolute;
+  z-index: 1;
+  right: -6px;
+  bottom: 40px;
+  width: 76px;
+  pointer-events: none;
+  transition: width .5s $ease, right .5s $ease, bottom .5s $ease;
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+}
+.chat-aberto .chat-bicho {
+  right: 156px;
+  bottom: calc(80px + var(--chat-altura) - 75px);
+  width: 170px;
+}
+
+// a janela sobe e aparece; fechada, some também para o teclado (visibility)
+.chat-janela {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 80px;
+  width: 100%;
+  height: var(--chat-altura);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .3s ease, transform .5s $ease, visibility 0s .5s;
+}
+.chat-aberto .chat-janela {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity .3s ease, transform .5s $ease, visibility 0s;
+}
+
+// as patinhas do bicho apoiadas na borda de cima da janela
+.chat-patas {
+  position: absolute;
+  z-index: 3;
+  left: 61px;
+  top: -9px;
+  display: flex;
+  gap: 26px;
+  i {
+    position: relative;
+    width: 22px;
+    height: 14px;
+    border-radius: 50%;
+    background: #FFFDF6;
+    // dois risquinhos de dedo em cada pata
+    &::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 4px;
+      width: 1.6px;
+      height: 6px;
+      border-radius: 1px;
+      background: $preto;
+      box-shadow: 5px 0 0 $preto;
+    }
+  }
+}
+
+.chat-caixa {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: $branco;
+  box-shadow: 0 18px 50px rgba($preto, .2);
+}
+
+.chat-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 14px 0 18px;
+  background: $amarelo;
+  strong { display: block; font: 800 17px/1.1 $headers-font; }
+  span { font-size: 12px; }
+}
+
+.chat-x {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: $branco;
+  color: $preto;
+  svg { width: 14px; height: 14px; }
+}
+
+.chat-mensagens {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.chat-msg {
+  align-self: flex-start;
+  max-width: 85%;
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 14px 14px 14px 4px;
+  background: $cinza-card;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.chat-msg-minha {
+  align-self: flex-end;
+  border-radius: 14px 14px 4px 14px;
+  background: $preto;
+  color: $branco;
+}
+
+.chat-opcoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.chat-opcao {
+  padding: 7px 12px;
+  border: 1.5px solid $preto;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  color: $preto;
+  text-decoration: none;
+  &:hover { background: $amarelo; color: $preto; }
+}
+
+.chat-enviar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 12px 16px;
+  border-top: 1px solid $linha;
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 14px;
+    border: 1.5px solid $linha;
+    border-radius: 99px;
+    font: 13px $body-font;
+    &:focus { outline: none; border-color: $preto; }
+  }
+  button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $preto;
+    color: $amarelo;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-bicho, .chat-janela { transition: none; }
+}
