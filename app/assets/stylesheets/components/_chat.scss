@@ -2,8 +2,8 @@
 // com o cachorro ou o gato da home espiando por cima
 
 .chat {
-  // altura da janela: 440px, ou menos se a janela do navegador for baixa
-  --chat-altura: min(440px, calc(100vh - 200px));
+  // altura da janela: 440px (em telas baixas, a media query embaixo encolhe para caber)
+  --chat-altura: 440px;
   position: fixed;
   z-index: 1040; // abaixo do painel de filtros (offcanvas do Bootstrap)
   right: 24px;
@@ -204,6 +204,12 @@
     background: $preto;
     color: $amarelo;
   }
+}
+
+// navegador baixo (menos de 440px de chat + 200px de folga): o chat encolhe para caber.
+// sem min(), que o Sass de produção não aceita
+@media (max-height: 640px) {
+  .chat { --chat-altura: calc(100vh - 200px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
