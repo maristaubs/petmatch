@@ -1,5 +1,6 @@
-<%# botão principal da tela, com a bolinha que cresce: render "shared/botao", texto: "...", caminho: ... %>
-<%= link_to caminho, class: "botao" do %>
+<%# botão principal da tela, com a bolinha que cresce: render "shared/botao", texto: "...", caminho: ...
+    target: "_blank" (opcional) abre em outra aba %>
+<%= link_to caminho, class: "botao", target: local_assigns[:target] do %>
   <span class="botao-txt"><%= texto %></span>
   <span class="botao-bola">
     <span class="botao-seta s1"><%= render "icones/seta" %></span>

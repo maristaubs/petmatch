@@ -51,20 +51,48 @@
           <p>Quando <%= pet.user.nome_publico %> contar como foi, chega um aviso no sininho.</p>
         </div>
       <% else %>
-        <div class="acompanha-cartao">
-          <div class="linha-ic">
-            <%= render "icones/visita" %>
-            <span>
-              <b><%= visita_por_extenso(@match.data_visita).capitalize %></b>
-              <small><%= pet.endereco&.completo %></small>
-            </span>
+        <% endereco = pet.endereco %>
+        <% casa = @match.adoption.address %>
+        <div class="acompanha-cartao visita-marcada">
+          <%# mapa com o pino no endereço da visita %>
+          <% if endereco&.geocoded? %>
+            <div class="visita-mapa" data-controller="mapa"
+                 data-mapa-latitude-value="<%= endereco.latitude %>" data-mapa-longitude-value="<%= endereco.longitude %>">
+              <template data-mapa-target="pino">
+                <div class="mapa-pino">
+                  <span class="mapa-pino-nome"><%= pet.nome %> está aqui</span>
+                  <span class="mapa-pino-foto"><%= render "shared/foto_pet", pet: pet, largura: 120, altura: 120 %></span>
+                </div>
+              </template>
+            </div>
+          <% end %>
+          <div class="visita-corpo">
+            <div class="linha-ic">
+              <%= render "icones/visita" %>
+              <span>
+                <b><%= visita_por_extenso(@match.data_visita).capitalize %></b>
+                <small>
+                  <%= endereco&.completo %>
+                  <% if endereco&.geocoded? && casa&.geocoded? %>
+                    · a <%= number_with_delimiter(casa.distance_to(endereco).round(1), separator: ",") %> km de você
+                  <% end %>
+                </small>
+              </span>
+            </div>
+            <div class="visita-acoes">
+              <% if endereco&.geocoded? %>
+                <%= render "shared/botao", texto: "Como chegar",
+                           caminho: "https://www.google.com/maps/dir/?api=1&destination=#{endereco.latitude},#{endereco.longitude}",
+                           target: "_blank" %>
+              <% end %>
+              <%# mudar o dia: abre o mesmo calendário %>
+              <details class="mudar-dia">
+                <summary>Mudar o dia</summary>
+                <%= render "matches/escolher_visita", match: @match %>
+              </details>
+            </div>
+            <p class="apoio">Depois da visita, <%= pet.user.nome_publico %> conta aqui se <%= pet.artigo %> <%= pet.nome %> vai para a sua casa.</p>
           </div>
-          <p class="apoio">Depois da visita, <%= pet.user.nome_publico %> conta aqui se <%= pet.artigo %> <%= pet.nome %> vai para a sua casa.</p>
-          <%# mudar o dia: abre o mesmo calendário %>
-          <details class="mudar-dia">
-            <summary>Mudar o dia</summary>
-            <%= render "matches/escolher_visita", match: @match %>
-          </details>
         </div>
       <% end %>
 
