@@ -122,3 +122,32 @@
   }
   b { display: block; font-size: 15px; }
 }
+
+// onde fica: seção no fim da página, com o mapa da região
+.pet-onde {
+  margin-bottom: 56px;
+  padding-top: 40px;
+  border-top: 1px solid $linha;
+  h2 {
+    font-family: $headers-font;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    font-weight: 400;
+    font-size: 40px;
+    letter-spacing: -.04em;
+    line-height: 1;
+    margin: 0 0 14px;
+    strong { font-weight: 900; }
+  }
+  p { margin: 0 0 18px; }
+  @media (max-width: 800px) { h2 { font-size: 30px; } }
+}
+.pet-onde-mapa {
+  height: 420px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FBF3DC;
+  .maplibregl-ctrl-group { border-radius: 10px; box-shadow: 0 2px 8px rgba(20, 20, 20, .12); }
+  .maplibregl-ctrl-attrib { font-size: 10px; }
+  @media (max-width: 800px) { height: 280px; }
+}
+.pet-onde .pet-onde-aviso { margin: 12px 0 0; font-size: 13px; color: $cinza-texto; }

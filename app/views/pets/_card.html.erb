@@ -20,7 +20,7 @@
       <%= render "icones/local" %>
       <%= pet.endereco&.cidade %>
       <% if adoption && pet.endereco&.geocoded? && adoption.address.geocoded? %>
-        · <%= adoption.address.distance_to(pet.endereco).round(1) %> km
+        · <%= distancia(adoption.address, pet.endereco) %>
       <% end %>
     </p>
     <% if adoption %>
