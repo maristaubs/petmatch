@@ -48,12 +48,119 @@
   .ico { width: 30%; height: auto; }
 }
 
+// sobre o pet: logo no começo da coluna, em destaque
+.pet-sobre-titulo {
+  margin: 0 0 10px;
+  font: 800 22px/1.1 $headers-font;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  letter-spacing: -.02em;
+}
 .pet-sobre {
-  font-size: 1.1rem;
-  margin: 20px 0;
+  margin: 0 0 26px;
+  font-size: 19px;
+  line-height: 1.5;
 }
 
-// caixa do pet: a faixa do match em cima, depois combina / pontos de atenção e a saúde
+// no computador, a coluna da direita acompanha a rolagem
+@media (min-width: 901px) {
+  .pet-perfil { align-items: start; }
+  .pet-lado { position: sticky; top: 24px; }
+}
+
+// topo da página do pet: mais baixo, para a foto aparecer logo no celular
+.topo-pet { padding: 22px 0 48px; }
+@media (max-width: 700px) { .topo-pet { padding: 10px 0 36px; } }
+
+// sexo, idade e porte embaixo do nome, com os desenhos das perguntas do cadastro
+.pet-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 15px 0 9px;
+    border-radius: 99px;
+    background: #FFFDF6;
+    box-shadow: 0 1px 0 rgba($preto, .12);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  svg { display: block; width: 18px; height: 18px; }
+  // o osso é creme: no fundo claro, fica caramelo
+  [fill="#FFFDF6"] { fill: #C46A21; }
+}
+.pet-etiqueta-sexo {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: $lingua;
+  color: $branco;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+// saúde em selos, embaixo da caixa do match
+.pet-saude {
+  margin-bottom: 20px;
+  h3 { margin: 0 0 10px; font: 800 17px/1.1 $headers-font; }
+}
+.pet-selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: 1.5px solid $linha;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 600;
+    color: $cinza-texto;
+  }
+  .bom { border-color: #BFE3CC; background: #EEF8F1; color: #1F6B3E; }
+}
+
+// celular: Quero adotar e o coração fixos no pé da tela (só quando há botão)
+@media (max-width: 900px) {
+  .pet-acoes:has(.botao) {
+    position: fixed;
+    z-index: 900;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 12px 16px;
+    background: $branco;
+    box-shadow: 0 -8px 24px rgba($preto, .1);
+    .botao { flex: 1; justify-content: space-between; }
+    .favoritar { width: 52px; height: 52px; flex: none; }
+  }
+  body:has(.pet-acoes .botao) { padding-bottom: 84px; }
+  body:has(.pet-acoes .botao) .chat { bottom: 96px; }
+  // o recado do chat cobre o texto do pet: some sozinho depois de 5 segundos
+  body:has(.pet-acoes .botao) .chat-recado {
+    animation: chat-recado-entra .5s ease both .6s, pet-recado-some .4s ease forwards 5s;
+  }
+}
+@keyframes pet-recado-some { to { opacity: 0; visibility: hidden; } }
+
+// tela larga: a página fica mais larga
+@media (min-width: 1800px) {
+  body:has(.pet-perfil) .container { max-width: 1500px; }
+}
+
+// caixa do pet: a faixa do match em cima e, embaixo, a lista (o que combina primeiro); sem casa, a convivência
 .pet-caixa {
   background: $creme;
   border-radius: 18px;
@@ -81,11 +188,9 @@
   .cp-match-txt strong { font-size: 30px; }
   .cp-match-txt small { font-size: 14px; }
 }
-.pet-caixa-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .pet-caixa-parte { padding-top: 14px; }
-.pet-caixa-colunas + .pet-caixa-parte, .pet-caixa-parte + .pet-caixa-parte { margin-top: 16px; border-top: 1.5px dotted #E3C98A; }
 .pet-caixa-itens { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
-@media (max-width: 520px) { .pet-caixa-colunas, .pet-caixa-itens { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .pet-caixa-itens { grid-template-columns: 1fr; } }
 
 .pet-caixa .pet-item {
   display: flex;

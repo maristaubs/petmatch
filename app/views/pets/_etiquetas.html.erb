@@ -1,0 +1,9 @@
+<%# embaixo do nome do pet, no topo amarelo: sexo, idade e porte, cada um com o desenho das perguntas do cadastro %>
+<% ossos = { "pequeno" => "icones/osso_pequeno", "médio" => "icones/osso_medio", "grande" => "icones/osso_grande" } %>
+<div class="pet-etiquetas">
+  <span><i class="pet-etiqueta-sexo"><%= pet.sexo == "fêmea" ? "♀" : "♂" %></i><%= pet.sexo.capitalize %></span>
+  <span><%= render "icones/pata_#{pet.idade}" %><%= pet.idade.capitalize %></span>
+  <% if pet.especie == "cachorro" && ossos[pet.porte] %>
+    <span><%= render ossos[pet.porte] %>Porte <%= pet.porte %></span>
+  <% end %>
+</div>
