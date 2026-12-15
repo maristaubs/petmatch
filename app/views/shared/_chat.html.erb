@@ -30,9 +30,10 @@
           <% if current_user.casa.nil? %>
             <%= link_to "Achar meu pet ideal", new_adoption_path, class: "chat-opcao" %>
           <% end %>
-          <%# perguntas prontas: o texto do botão é a pergunta que vai para a IA %>
-          <button type="button" class="chat-opcao" data-action="chat#sugerir">Como funciona a visita?</button>
-          <button type="button" class="chat-opcao" data-action="chat#sugerir">O que é a porcentagem de match?</button>
+          <%# perguntas prontas, conforme a página (ver perguntas_do_chat): o texto do botão é a pergunta que vai para a IA %>
+          <% perguntas_do_chat.each do |pergunta| %>
+            <button type="button" class="chat-opcao" data-action="chat#sugerir"><%= pergunta %></button>
+          <% end %>
         </div>
       </div>
 
