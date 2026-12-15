@@ -1,5 +1,6 @@
 # chat do canto da tela: a pessoa que adota pergunta e a IA responde,
-# sabendo as perguntas frequentes, como é a casa da pessoa e, na página de um pet ou de uma solicitação, os dados do pet
+# sabendo as perguntas frequentes, como é a casa da pessoa, as solicitações e os favoritos dela
+# e, na página de um pet ou de uma solicitação, os dados do pet
 class AssistenteController < ApplicationController
   INSTRUCOES = <<~PROMPT
     Você é o assistente virtual do PetMatch, um site brasileiro de adoção de cães e gatos.
@@ -26,7 +27,7 @@ class AssistenteController < ApplicationController
     return render json: { resposta: "Escreva a sua pergunta." } if pergunta.blank?
 
     chat = RubyLLM.chat(provider: :openai, assume_model_exists: true)
-    chat.with_instructions("#{INSTRUCOES}\n#{perguntas_frequentes}\n#{sobre_a_casa}\n#{sobre_o_pet}")
+    chat.with_instructions("#{INSTRUCOES}\n#{perguntas_frequentes}\n#{sobre_a_casa}\n#{solicitacoes}\n#{favoritos}\n#{sobre_o_pet}")
 
     # as últimas mensagens da conversa, para a IA lembrar do que já foi falado
     Array(params[:historico]).last(10).each do |mensagem|
@@ -60,6 +61,27 @@ class AssistenteController < ApplicationController
       outros cachorros: #{sim_nao(casa.tem_cachorros)}; gatos: #{sim_nao(casa.tem_gatos)};
       a casa fica vazia #{Adoption::HORAS_FORA[casa.horas_fora] || 'não informado'}; procura um pet #{companhias.presence || 'de qualquer energia'}.
     TEXTO
+  end
+
+  # cada solicitação com a linha do tempo da tela dela: "Solicitação enviada 09/12 → Resposta de Ana: Esperando (agora) → ..."
+  def solicitacoes
+    matches = current_user.matches.includes(pet: :user).order(created_at: :desc)
+    return "A pessoa ainda não fez nenhuma solicitação de adoção." if matches.empty?
+
+    linhas = matches.map do |match|
+      etapas = match.etapas.map do |classe, titulo, detalhe|
+        "#{titulo}#{": #{detalhe}" if detalhe.present?}#{' (etapa atual)' if classe == 'agora'}"
+      end
+      "#{match.pet.nome}, cuidado por #{match.pet.user.nome_publico}: #{etapas.join(' → ')}"
+    end
+    "Solicitações de adoção da pessoa:\n#{linhas.join("\n")}"
+  end
+
+  def favoritos
+    nomes = current_user.favorites.includes(:pet).map { |favorite| favorite.pet.nome }
+    return "A pessoa não salvou nenhum pet nos favoritos." if nomes.empty?
+
+    "Pets que a pessoa salvou nos favoritos: #{nomes.to_sentence(last_word_connector: ' e ')}."
   end
 
   # na página de um pet ou de uma solicitação: a pessoa pode perguntar sobre ele
