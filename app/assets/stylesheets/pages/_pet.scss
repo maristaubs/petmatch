@@ -129,6 +129,8 @@
     color: $cinza-texto;
   }
   .bom { border-color: #BFE3CC; background: #EEF8F1; color: #1F6B3E; }
+  .falta { gap: 7px; border-style: dashed; }
+  .falta i { width: 13px; height: 13px; border: 1.8px solid #A39C90; border-radius: 50%; }
 }
 
 // celular: Quero adotar e o coração fixos no pé da tela (só quando há botão)

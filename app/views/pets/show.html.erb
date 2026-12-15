@@ -61,7 +61,8 @@
         <% end %>
       </div>
 
-      <%# saúde em selos, fora da caixa: o que está em dia vem primeiro, em verde %>
+      <%# saúde em selos, fora da caixa: o que está em dia vem primeiro, em verde;
+          o que falta tem um círculo vazio, como uma caixinha ainda não marcada %>
       <div class="pet-saude">
         <h3>Saúde</h3>
         <% saude = [[@pet.vacinado, "Vacinas em dia", "Vacinas pendentes"],
@@ -69,7 +70,11 @@
                     [@pet.castrado, femea ? "Castrada" : "Castrado", "Castração pendente"]] %>
         <div class="pet-selos">
           <% saude.sort_by { |sim, _, _| sim ? 0 : 1 }.each do |sim, texto_sim, texto_nao| %>
-            <span class="<%= "bom" if sim %>"><%= sim ? "✓" : "–" %> <%= sim ? texto_sim : texto_nao %></span>
+            <% if sim %>
+              <span class="bom">✓ <%= texto_sim %></span>
+            <% else %>
+              <span class="falta"><i></i><%= texto_nao %></span>
+            <% end %>
           <% end %>
         </div>
       </div>
