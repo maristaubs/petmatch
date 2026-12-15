@@ -118,6 +118,7 @@ class AssistenteController < ApplicationController
       Convive com crianças: #{convive(pet.convive_com_criancas)}; com cachorros: #{convive(pet.convive_com_cachorros)};
       com gatos: #{convive(pet.convive_com_gatos)}; vive bem em apartamento: #{convive(pet.se_adapta_a_ape)}.
       Fica sozinho: #{Pet::FICA_SOZINHO[pet.fica_sozinho] || 'não se sabe'}; energia: #{pet.energia || 'não se sabe'}.
+      Se a pergunta não disser o nome de um pet, ela é sobre #{pet.nome}, mesmo que outra solicitação esteja mais adiantada.
     TEXTO
     casa = current_user.casa
     texto += "Match com a casa da pessoa: #{casa.compatibilidade(pet)}%." if casa

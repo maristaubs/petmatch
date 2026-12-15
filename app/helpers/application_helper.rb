@@ -31,7 +31,9 @@ module ApplicationHelper
     when "matches#index"
       ["Como estão minhas solicitações?", "Quantos pedidos posso fazer?"]
     when "matches#show"
-      ["O que acontece agora?", "Como me preparo para a visita?"]
+      # com o nome do pet, para a IA não confundir com outra solicitação da pessoa
+      pet = @match.pet
+      ["O que acontece agora com #{pet.artigo} #{pet.nome}?", "Como me preparo para a visita d#{pet.artigo} #{pet.nome}?"]
     when "notifications#index"
       ["Como estão minhas solicitações?", "Como funciona a visita?"]
     when "configuracoes#show"
