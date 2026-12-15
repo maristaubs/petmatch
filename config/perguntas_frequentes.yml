@@ -38,9 +38,9 @@
       resposta: "Pode. Em “Meus pets”, pause o pet. Ele some da busca até você colocar de volta."
 - grupo: "Conta e segurança"
   perguntas:
-    - pergunta: "Esqueci minha senha."
+    - pergunta: "Como recupero minha senha?"
       resposta: "Na tela de entrar, toque em “Esqueci a senha” e use o e-mail do cadastro. Se o e-mail não chegar, olhe o spam."
     - pergunta: "Encontrei um animal abandonado. O que faço?"
       resposta: "Leve a um veterinário para ver a saúde dele e, se puder, dê abrigo por um tempo. Enquanto ele estiver com você, pode cadastrá-lo aqui para encontrar uma casa."
-    - pergunta: "Sei de um animal sofrendo maus-tratos."
+    - pergunta: "Como denuncio maus-tratos a um animal?"
       resposta: "Maus-tratos é crime (Lei 9.605/98). Se estiver acontecendo agora, ligue 190. Se não, junte fotos, vídeos e testemunhas e registre um boletim de ocorrência."
