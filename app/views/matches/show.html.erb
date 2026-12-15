@@ -121,7 +121,7 @@
         <%# a % de match e a casa de quem pediu, na mesma caixa da página do pet %>
         <% casa = @match.adoption %>
         <div class="pet-caixa">
-          <%= render "pets/faixa_match", adoption: casa, pet: @match.pet, classe: "pet-caixa-faixa" %>
+          <%= render "pets/faixa_match", adoption: casa, pet: @match.pet, classe: "pet-caixa-faixa", fotos: false %>
           <h3>A casa de <%= casa.user.nome_publico %></h3>
           <div class="pet-caixa-itens">
             <%= render "pets/item", texto: casa.tipo_moradia.to_s.capitalize, estado: "bom" %>
