@@ -32,6 +32,14 @@ export default class extends Controller {
     this.botaoTarget.setAttribute("aria-label", "Abrir o chat")
   }
 
+  // botão de pergunta pronta: escreve a pergunta no campo e envia, como se a pessoa tivesse digitado
+  sugerir(event) {
+    if (this.esperando) return
+
+    this.perguntaTarget.value = event.currentTarget.textContent.trim()
+    this.perguntaTarget.form.requestSubmit()
+  }
+
   async enviar(event) {
     event.preventDefault()
     const texto = this.perguntaTarget.value.trim()

@@ -24,6 +24,9 @@
         <p class="chat-msg">Oi! Quer ajuda para achar o pet ideal ou tirar dúvidas sobre adoção?</p>
         <div class="chat-opcoes">
           <%= link_to "Achar meu pet ideal", new_adoption_path, class: "chat-opcao" %>
+          <%# perguntas prontas: o texto do botão é a pergunta que vai para a IA %>
+          <button type="button" class="chat-opcao" data-action="chat#sugerir">Como funciona a visita?</button>
+          <button type="button" class="chat-opcao" data-action="chat#sugerir">O que é a porcentagem de match?</button>
         </div>
       </div>
 
