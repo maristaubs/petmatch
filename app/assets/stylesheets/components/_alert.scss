@@ -12,5 +12,6 @@
 }
 // nas telas com o chat do canto, o aviso fica acima do botão
 body:has(.chat) .alert { bottom: 104px; }
-.alert-info { background: $preto; color: $branco; .btn-close { filter: invert(1); } }
+// borda amarela para o aviso preto não sumir em cima do rodapé preto
+.alert-info { background: $preto; color: $branco; border: 2px solid $amarelo; .btn-close { filter: invert(1); } }
 .alert-warning { background: $branco; color: $recusado; }
