@@ -9,6 +9,17 @@ export default class extends Controller {
   connect() {
     // a conversa até aqui, para a IA lembrar do que já foi falado
     this.historico = []
+    this.conferirRodape()
+  }
+
+  // em cima do rodapé preto, o recado do botão fica branco
+  conferirRodape() {
+    const rodape = document.querySelector(".rodape")
+    if (!rodape) return
+
+    const botao = this.botaoTarget.getBoundingClientRect()
+    const sobreORodape = rodape.getBoundingClientRect().top < botao.top + botao.height / 2
+    this.element.classList.toggle("chat-sobre-rodape", sobreORodape)
   }
 
   alternar() {
