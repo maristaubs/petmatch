@@ -18,8 +18,7 @@
 
   <%= link_to root_path, class: "nb-logo", aria: { label: "PetMatch, página inicial" } do %>
     <%= render "shared/logo", completo: !current_page?(root_path) %>
-    <%# na home o selo fica no texto embaixo do nome %>
-    <% if user_signed_in? && current_user.cuida_de_pets? && !current_page?(root_path) %>
+    <% if user_signed_in? && current_user.cuida_de_pets? %>
       <%= render "shared/selo" %>
     <% end %>
   <% end %>
