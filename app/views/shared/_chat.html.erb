@@ -1,0 +1,41 @@
+<%# chat do canto da tela, só para quem adota (ver mostrar_chat? no ApplicationHelper).
+    O cachorro ou o gato da home, conforme o seletor da home, espia por cima do botão e, com o chat aberto, por cima da janela.
+    Ainda não responde: por enquanto abre, fecha e dá boas-vindas %>
+<div class="chat" data-controller="chat" data-action="keydown.esc->chat#fechar">
+  <div class="chat-bicho">
+    <%= render(bicho_do_chat == "gato" ? "icones/gato_pincel" : "icones/cao_pincel") %>
+  </div>
+
+  <div class="chat-janela" id="chat-janela" role="dialog" aria-label="Assistente virtual do PetMatch">
+    <span class="chat-patas" aria-hidden="true"><i></i><i></i></span>
+    <div class="chat-caixa">
+      <div class="chat-topo">
+        <div>
+          <strong>Assistente virtual</strong>
+          <span>do PetMatch</span>
+        </div>
+        <button type="button" class="chat-x" aria-label="Fechar o chat" data-action="chat#fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="chat-mensagens" data-chat-target="mensagens">
+        <p class="chat-msg">Oi! Quer ajuda para achar o pet ideal ou tirar dúvidas sobre adoção?</p>
+        <div class="chat-opcoes">
+          <%= link_to "Achar meu pet ideal", new_adoption_path, class: "chat-opcao" %>
+        </div>
+      </div>
+
+      <form class="chat-enviar" data-action="submit->chat#enviar">
+        <label for="chat-pergunta" class="visually-hidden">Sua pergunta</label>
+        <input id="chat-pergunta" type="text" placeholder="Escreva sua pergunta" autocomplete="off" data-chat-target="pergunta">
+        <button type="submit" aria-label="Enviar"><%= render "icones/seta" %></button>
+      </form>
+    </div>
+  </div>
+
+  <button type="button" class="chat-botao" aria-label="Abrir o chat" aria-expanded="false" aria-controls="chat-janela" data-chat-target="botao" data-action="chat#alternar">
+    <svg class="chat-ic-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-4 3v-3H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/></svg>
+    <svg class="chat-ic-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+</div>

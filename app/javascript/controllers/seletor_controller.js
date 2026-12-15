@@ -13,6 +13,8 @@ export default class extends Controller {
     this.botaoTargets.forEach((b) => b.setAttribute("aria-pressed", "false"))
     botao.setAttribute("aria-pressed", "true")
     document.querySelector(".hero-pm").dataset.bicho = botao.dataset.bicho
+    // guarda a escolha por 1 ano para o chat das outras telas mostrar o mesmo bicho
+    document.cookie = `bicho=${botao.dataset.bicho}; path=/; max-age=31536000; SameSite=Lax`
     this.moverFundo(botao)
   }
 
