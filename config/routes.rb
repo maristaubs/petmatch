@@ -2,6 +2,8 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations" }
   root to: "pages#home"
   get "perguntas-frequentes", to: "pages#perguntas", as: :perguntas_frequentes
+  # chat do canto da tela: recebe a pergunta e devolve a resposta da IA
+  post "assistente", to: "assistente#responder", as: :assistente
 
   get "pets/contagem", to: "pets#contagem", as: :contagem_pets
   # pets de quem cuida: editar, pausar

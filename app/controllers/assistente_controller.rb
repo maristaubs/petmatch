@@ -1,0 +1,95 @@
+# chat do canto da tela: a pessoa que adota pergunta e a IA responde,
+# sabendo as perguntas frequentes, como é a casa da pessoa e, na página de um pet, os dados dele
+class AssistenteController < ApplicationController
+  INSTRUCOES = <<~PROMPT
+    Você é o assistente virtual do PetMatch, um site brasileiro de adoção de cães e gatos.
+    Quem fala com você quer adotar. Responda em português do Brasil, como uma pessoa simpática que entende de adoção.
+
+    - Respostas curtas: no máximo 3 frases. Texto simples, sem Markdown, sem listas e sem emoji.
+    - Fale só de adoção, do PetMatch e de cuidados com cães e gatos. Se a pergunta for sobre outra coisa, diga numa frase que aqui você só ajuda com adoção.
+    - Use as informações abaixo. Não invente pets, ONGs, regras, preços nem prazos. Se não souber, diga que não sabe e indique a página Perguntas frequentes.
+    - Saúde: dê orientações gerais e diga para levar ao veterinário. Não dê diagnóstico nem dose de remédio.
+    - Não peça telefone, e-mail, documento nem endereço.
+    - Para tirar uma dúvida com quem cuida do pet, a pessoa escreve no recado do pedido de adoção (botão "Quero adotar" na página do pet).
+
+    Como funciona a % de match: ela compara a casa da pessoa com o pet em 6 pontos, somando 100.
+    Crianças (20), cachorros (15), gatos (15), apartamento (15), tempo que o pet fica sozinho (20) e energia (15).
+    Quando a ONG não sabe um ponto, ele vale metade. Verde a partir de 85%, caramelo de 60% a 84%.
+  PROMPT
+
+  def responder
+    return head :forbidden unless current_user.adota?
+
+    pergunta = params[:pergunta].to_s.strip.first(500)
+    return render json: { resposta: "Escreva a sua pergunta." } if pergunta.blank?
+
+    chat = RubyLLM.chat(provider: :openai, assume_model_exists: true)
+    chat.with_instructions("#{INSTRUCOES}\n#{perguntas_frequentes}\n#{sobre_a_casa}\n#{sobre_o_pet}")
+
+    # as últimas mensagens da conversa, para a IA lembrar do que já foi falado
+    Array(params[:historico]).last(10).each do |mensagem|
+      papel = mensagem[:papel] == "pessoa" ? :user : :assistant
+      chat.add_message(role: papel, content: mensagem[:texto].to_s.first(1000))
+    end
+
+    resposta = chat.ask(pergunta)
+    render json: { resposta: resposta.content }
+  rescue RubyLLM::Error, RubyLLM::ConfigurationError
+    render json: { resposta: "Não consegui responder agora. Tente de novo daqui a pouco." }
+  end
+
+  private
+
+  def perguntas_frequentes
+    grupos = YAML.load_file(Rails.root.join("config/perguntas_frequentes.yml"))
+    linhas = grupos.flat_map do |grupo|
+      grupo["perguntas"].map { |item| "#{item['pergunta']} #{item['resposta']}" }
+    end
+    "Perguntas frequentes do site:\n#{linhas.join("\n")}"
+  end
+
+  def sobre_a_casa
+    casa = current_user.casa
+    return "A pessoa ainda não contou como é a casa dela." if casa.nil?
+
+    companhias = casa.companhias.map { |companhia| Adoption::COMPANHIAS[companhia] }.join(", ")
+    <<~TEXTO
+      A casa da pessoa: mora em #{casa.tipo_moradia}; crianças: #{sim_nao(casa.tem_criancas)};
+      outros cachorros: #{sim_nao(casa.tem_cachorros)}; gatos: #{sim_nao(casa.tem_gatos)};
+      a casa fica vazia #{Adoption::HORAS_FORA[casa.horas_fora] || 'não informado'}; procura um pet #{companhias.presence || 'de qualquer energia'}.
+    TEXTO
+  end
+
+  # só na página de um pet: a pessoa pode perguntar sobre ele
+  def sobre_o_pet
+    pet = Pet.find_by(id: params[:pet_id])
+    return "" if pet.nil?
+
+    texto = <<~TEXTO
+      A pessoa está vendo a página de #{pet.nome}: #{pet.especie}, #{pet.sexo}, #{pet.idade}#{", porte #{pet.porte}" if pet.porte.present?},
+      em #{pet.endereco&.cidade}, cuidado por #{pet.user.nome_publico}. Como é: #{pet.personalidade}
+      Vacinado: #{sim_nao(pet.vacinado)}; castrado: #{sim_nao(pet.castrado)}; vermifugado: #{sim_nao(pet.vermifugado)}.
+      Convive com crianças: #{convive(pet.convive_com_criancas)}; com cachorros: #{convive(pet.convive_com_cachorros)};
+      com gatos: #{convive(pet.convive_com_gatos)}; vive bem em apartamento: #{convive(pet.se_adapta_a_ape)}.
+      Fica sozinho: #{Pet::FICA_SOZINHO[pet.fica_sozinho] || 'não se sabe'}; energia: #{pet.energia || 'não se sabe'}.
+    TEXTO
+    casa = current_user.casa
+    texto += "Match com a casa da pessoa: #{casa.compatibilidade(pet)}%." if casa
+    texto
+  end
+
+  # no cadastro do pet, a chave de convivência desligada quer dizer que a ONG não sabe
+  def convive(valor)
+    valor ? "sim" : "não se sabe"
+  end
+
+  def sim_nao(valor)
+    if valor.nil?
+      "não se sabe"
+    elsif valor
+      "sim"
+    else
+      "não"
+    end
+  end
+end

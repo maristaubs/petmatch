@@ -1,7 +1,8 @@
 <%# chat do canto da tela, só para quem adota (ver mostrar_chat? no ApplicationHelper).
     O cachorro ou o gato da home, conforme o seletor da home, espia por cima do botão e, com o chat aberto, por cima da janela.
-    Ainda não responde: por enquanto abre, fecha e dá boas-vindas %>
-<div class="chat" data-controller="chat" data-action="keydown.esc->chat#fechar">
+    A pergunta vai para o AssistenteController; na página de um pet, vai junto o id dele %>
+<div class="chat" data-controller="chat" data-action="keydown.esc->chat#fechar"
+     data-chat-url-value="<%= assistente_path %>" data-chat-pet-value="<%= @pet&.id %>">
   <div class="chat-bicho">
     <%= render(bicho_do_chat == "gato" ? "icones/gato_pincel" : "icones/cao_pincel") %>
   </div>
