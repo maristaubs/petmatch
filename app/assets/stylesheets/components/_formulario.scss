@@ -31,7 +31,7 @@
   margin-bottom: 24px;
   &:empty { display: none; }
 }
-.moldura { user-select: none; -webkit-user-select: none; }
+.moldura { position: relative; user-select: none; -webkit-user-select: none; }
 .moldura-janela {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -53,7 +53,6 @@
 }
 
 // em cima de cada foto: "Capa" na primeira, aviso de arrastar (some depois que a pessoa mexe) e o × para tirar
-.moldura { position: relative; }
 .moldura-capa {
   position: absolute; top: 10px; left: 10px; display: none;
   background: $amarelo; color: $preto; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; pointer-events: none;

@@ -128,10 +128,10 @@
   color: $preto;
   white-space: nowrap;
   max-width: 300px;
+  text-decoration: none;
 }
 .botao-endereco .ico { width: 16px; height: 16px; flex-shrink: 0; }
 .botao-endereco-txt { overflow: hidden; text-overflow: ellipsis; }
-.botao-endereco { text-decoration: none; }
 .botao-endereco:hover { border-color: $preto; color: $preto; }
 
 @media (max-width: 600px) {
