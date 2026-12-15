@@ -14,9 +14,11 @@ module ApplicationHelper
     user_signed_in? && current_user.adota? && TELAS_COM_CHAT.fetch(controller_name, []).include?(action_name)
   end
 
-  # cachorro ou gato no chat, conforme o que a pessoa escolheu no seletor da home (guardado no cookie "bicho")
+  # cachorro ou gato no chat, conforme o que a pessoa procura;
+  # quem procura os dois (ou ainda não respondeu) vê um deles, sorteado a cada página
   def bicho_do_chat
-    cookies[:bicho] == "gato" ? "gato" : "cachorro"
+    especies = current_user.casa&.especies || []
+    especies.size == 1 ? especies.first : %w[cachorro gato].sample
   end
 
   # opções do Cloudinary para uma foto de pet no tamanho pedido.
