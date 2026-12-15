@@ -31,17 +31,22 @@ class AssistenteController < ApplicationController
     pergunta = params[:pergunta].to_s.strip.first(500)
     return render json: { resposta: "Escreva a sua pergunta." } if pergunta.blank?
 
+    # sem conversa (primeira pergunta ou "Nova conversa"), começa uma
+    conversa = current_user.conversations.find_by(id: params[:conversation_id]) || current_user.conversations.create!
+
     chat = RubyLLM.chat(provider: :openai, assume_model_exists: true)
     chat.with_instructions("#{INSTRUCOES}\n#{perguntas_frequentes}\n#{sobre_a_casa}\n#{solicitacoes}\n#{favoritos}\n#{sobre_o_pet}")
 
     # as últimas mensagens da conversa, para a IA lembrar do que já foi falado
-    Array(params[:historico]).last(10).each do |mensagem|
-      papel = mensagem[:papel] == "pessoa" ? :user : :assistant
-      chat.add_message(role: papel, content: mensagem[:texto].to_s.first(1000))
+    conversa.messages.order(:created_at).last(10).each do |mensagem|
+      papel = mensagem.papel == "pessoa" ? :user : :assistant
+      chat.add_message(role: papel, content: mensagem.texto)
     end
 
     resposta = chat.ask(pergunta)
-    render json: { resposta: resposta.content }
+    conversa.messages.create!(papel: "pessoa", texto: pergunta)
+    conversa.messages.create!(papel: "assistente", texto: resposta.content)
+    render json: { resposta: resposta.content, conversation_id: conversa.id }
   rescue RubyLLM::Error, RubyLLM::ConfigurationError, Faraday::Error
     render json: { resposta: "Não consegui responder agora. Tente de novo daqui a pouco." }
   end

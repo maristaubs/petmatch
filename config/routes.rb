@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   get "perguntas-frequentes", to: "pages#perguntas", as: :perguntas_frequentes
   # chat do canto da tela: recebe a pergunta e devolve a resposta da IA
   post "assistente", to: "assistente#responder", as: :assistente
+  # aba "Anteriores" do chat: a lista das conversas e cada conversa, em JSON
+  resources :conversations, only: [:index, :show]
 
   get "pets/contagem", to: "pets#contagem", as: :contagem_pets
   # pets de quem cuida: editar, pausar

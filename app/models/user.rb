@@ -12,6 +12,8 @@ class User < ApplicationRecord
   has_many :pets, dependent: :destroy
   has_many :notifications, dependent: :destroy
   has_many :favorites, dependent: :destroy
+  # conversas com o chat do canto da tela
+  has_many :conversations, dependent: :destroy
   # foto de perfil (para ONG, o logo)
   has_one_attached :photo
 

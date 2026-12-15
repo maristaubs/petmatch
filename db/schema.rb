@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_135237) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_181257) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -74,6 +74,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_135237) do
     t.index ["user_id"], name: "index_adoptions_on_user_id"
   end
 
+  create_table "conversations", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_conversations_on_user_id"
+  end
+
   create_table "favorites", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "pet_id", null: false
@@ -96,6 +103,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_135237) do
     t.boolean "perguntou_visita", default: false
     t.index ["adoption_id"], name: "index_matches_on_adoption_id"
     t.index ["pet_id"], name: "index_matches_on_pet_id"
+  end
+
+  create_table "messages", force: :cascade do |t|
+    t.bigint "conversation_id", null: false
+    t.string "papel"
+    t.text "texto"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conversation_id"], name: "index_messages_on_conversation_id"
   end
 
   create_table "notifications", force: :cascade do |t|
@@ -166,10 +182,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_135237) do
   add_foreign_key "addresses", "users"
   add_foreign_key "adoptions", "addresses"
   add_foreign_key "adoptions", "users"
+  add_foreign_key "conversations", "users"
   add_foreign_key "favorites", "pets"
   add_foreign_key "favorites", "users"
   add_foreign_key "matches", "adoptions"
   add_foreign_key "matches", "pets"
+  add_foreign_key "messages", "conversations"
   add_foreign_key "notifications", "matches"
   add_foreign_key "notifications", "users"
   add_foreign_key "organizations", "users"

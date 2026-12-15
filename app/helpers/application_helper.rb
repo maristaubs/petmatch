@@ -14,6 +14,11 @@ module ApplicationHelper
     user_signed_in? && current_user.adota? && TELAS_COM_CHAT.fetch(controller_name, []).include?(action_name)
   end
 
+  # a conversa que aparece ao abrir o chat: a última em que a pessoa falou (nil se ainda não conversou)
+  def conversa_do_chat
+    current_user.conversations.where.associated(:messages).distinct.order(updated_at: :desc).first
+  end
+
   # as perguntas prontas do chat, conforme a página em que a pessoa está
   def perguntas_do_chat
     case "#{controller_name}##{action_name}"
