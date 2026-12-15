@@ -10,5 +10,7 @@
   border-radius: 18px;
   box-shadow: 0 18px 40px rgba($preto, .16);
 }
+// nas telas com o chat do canto, o aviso fica acima do botão
+body:has(.chat) .alert { bottom: 104px; }
 .alert-info { background: $preto; color: $branco; .btn-close { filter: invert(1); } }
 .alert-warning { background: $branco; color: $recusado; }

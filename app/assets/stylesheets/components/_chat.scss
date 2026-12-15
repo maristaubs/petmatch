@@ -1,5 +1,5 @@
-// Chat do canto da tela (só para quem adota): botão preto e janela que sobe,
-// com o cachorro ou o gato da home espiando por cima
+// Chat do canto da tela (só para quem adota): fechado, o bicho num círculo amarelo com o recado ao lado;
+// aberto, a janela sobe com o cachorro ou o gato espiando por cima
 
 .chat {
   // altura da janela: 440px (em telas baixas, a media query embaixo encolhe para caber)
@@ -12,7 +12,7 @@
   max-width: calc(100vw - 32px);
 }
 
-// botão redondo: balão para abrir, X para fechar
+// botão redondo: fechado, amarelo com o bicho; aberto, preto com o X
 .chat-botao {
   position: relative;
   z-index: 3;
@@ -21,22 +21,86 @@
   width: 64px;
   height: 64px;
   margin-left: auto;
-  border: 0;
+  padding: 0;
+  border: 3px solid $preto;
   border-radius: 50%;
-  background: $preto;
+  background: $amarelo;
   color: $amarelo;
   box-shadow: 0 10px 28px rgba($preto, .22);
   cursor: pointer;
-  svg { width: 26px; height: 26px; }
-  .chat-ic-fechar { display: none; }
+  .chat-ic-fechar { display: none; width: 26px; height: 26px; }
   &:focus-visible { outline: 3px solid $preto; outline-offset: 3px; }
 }
 .chat-aberto .chat-botao {
-  .chat-ic-abrir { display: none; }
+  background: $preto;
   .chat-ic-fechar { display: block; }
+  .chat-cara, .chat-selo, .chat-recado { display: none; }
 }
 
-// o bicho: fechado, pequeno atrás do botão; aberto, grande atrás do topo da janela.
+// a cabeça do bicho recortada no círculo; de tempos em tempos ela inclina de leve
+.chat-cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  .cao-rabisco {
+    position: absolute;
+    left: -5.6%;
+    top: -8.3%;
+    width: 111.1%;
+    height: auto;
+    transform-origin: 50% 70%;
+    animation: chat-inclina 6s ease-in-out infinite 1.5s;
+  }
+  .gato-pincel { left: -8.8%; top: -14.7%; width: 117.6%; }
+}
+@keyframes chat-inclina {
+  0%, 70%, 100% { transform: rotate(0); }
+  76%, 84% { transform: rotate(-14deg); }
+  90% { transform: rotate(6deg); }
+  95% { transform: rotate(0); }
+}
+
+// balão pequeno no canto do círculo: diz que é um chat
+.chat-selo {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid $branco;
+  border-radius: 50%;
+  background: $preto;
+  color: $amarelo;
+  svg { width: 14px; height: 14px; }
+}
+
+// recado ao lado do botão; em cima do rodapé preto, fica branco
+.chat-recado {
+  position: absolute;
+  right: 78px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 11px 15px;
+  border-radius: 14px 14px 4px 14px;
+  background: $preto;
+  color: $branco;
+  font: 500 14px/1.3 $body-font;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba($preto, .22);
+  animation: chat-recado-entra .5s $ease both .6s;
+  b { font-weight: 700; color: $amarelo; }
+}
+.chat-sobre-rodape .chat-recado {
+  background: $branco;
+  color: $preto;
+  b { color: $preto; }
+}
+@keyframes chat-recado-entra { from { opacity: 0; transform: translate(12px, -50%); } }
+
+// o bicho que sobe com a janela: fechado, escondido atrás do botão; aberto, grande atrás do topo da janela.
 // a parte de baixo dele fica escondida pela janela (75px), então só a cabeça aparece
 .chat-bicho {
   position: absolute;
@@ -44,11 +108,13 @@
   right: -6px;
   bottom: 40px;
   width: 76px;
+  opacity: 0;
   pointer-events: none;
-  transition: width .5s $ease, right .5s $ease, bottom .5s $ease;
+  transition: width .5s $ease, right .5s $ease, bottom .5s $ease, opacity .3s ease;
   svg { display: block; width: 100%; height: auto; overflow: visible; }
 }
 .chat-aberto .chat-bicho {
+  opacity: 1;
   right: 156px;
   bottom: calc(80px + var(--chat-altura) - 75px);
   width: 170px;
@@ -217,4 +283,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .chat-bicho, .chat-janela { transition: none; }
+  .chat-cara .cao-rabisco, .chat-recado { animation: none; }
 }
