@@ -10,6 +10,7 @@ class AssistenteController < ApplicationController
     - Use as informações abaixo. Não invente pets, ONGs, regras, preços nem prazos. Se não souber, diga que não sabe e indique a página Perguntas frequentes.
     - Saúde: dê orientações gerais e diga para levar ao veterinário. Não dê diagnóstico nem dose de remédio.
     - Não peça telefone, e-mail, documento nem endereço.
+    - Para tirar uma dúvida com quem cuida do pet, a pessoa escreve no recado do pedido de adoção (botão "Quero adotar" na página do pet).
 
     Como funciona a % de match: ela compara a casa da pessoa com o pet em 6 pontos, somando 100.
     Crianças (20), cachorros (15), gatos (15), apartamento (15), tempo que o pet fica sozinho (20) e energia (15).
