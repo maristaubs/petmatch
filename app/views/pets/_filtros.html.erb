@@ -32,7 +32,7 @@
   </div>
 
   <%= form_with model: adoption, method: :patch, class: "painel-form",
-                data: { controller: "filtros", action: "change->filtros#contar",
+                data: { controller: "filtros", action: "change->filtros#contar hide.bs.offcanvas@document->filtros#aplicar",
                         filtros_url_value: contagem_pets_path(adoption_id: adoption.id) } do |f| %>
     <%= hidden_field_tag :voltar_para_pets, true %>
     <div class="offcanvas-body">
