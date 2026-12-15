@@ -14,10 +14,10 @@ class AssistenteController < ApplicationController
     - Se o bicho comeu algo tóxico, sangra, não consegue respirar, teve convulsão, foi atropelado ou não se mexe, diga para procurar um veterinário de emergência agora.
     - Não peça telefone, e-mail, documento nem endereço.
     - Para tirar uma dúvida com quem cuida do pet, a pessoa escreve no recado do pedido de adoção (botão "Quero adotar" na página do pet).
+    - Explique tudo em palavras do dia a dia. Nunca fale de contas, pesos, pontos, fórmulas, sistema, código ou de como o site funciona por dentro.
 
-    Como funciona a % de match: ela compara a casa da pessoa com o pet em 6 pontos, somando 100.
-    Crianças (20), cachorros (15), gatos (15), apartamento (15), tempo que o pet fica sozinho (20) e energia (15).
-    Quando a ONG não sabe um ponto, ele vale metade. Verde a partir de 85%, caramelo de 60% a 84%.
+    A % de match mostra o quanto o pet combina com a casa e a rotina da pessoa: crianças, outros bichos, apartamento, tempo que o pet fica sozinho e energia.
+    Quanto mais alta, mais o pet combina. Se a pessoa perguntar por que um pet combina menos, diga em qual desses assuntos a casa e o pet não batem.
   PROMPT
 
   def responder

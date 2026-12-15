@@ -112,6 +112,10 @@
   pointer-events: none;
   transition: width .5s $ease, right .5s $ease, bottom .5s $ease, opacity .3s ease;
   svg { display: block; width: 100%; height: auto; overflow: visible; }
+  // contorno preto que segue a silhueta: separa o bicho de qualquer foto atrás
+  .cao-rabisco {
+    filter: drop-shadow(2px 0 0 $preto) drop-shadow(-2px 0 0 $preto) drop-shadow(0 2px 0 $preto) drop-shadow(0 -2px 0 $preto);
+  }
 }
 .chat-aberto .chat-bicho {
   opacity: 1;
@@ -184,11 +188,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 56px;
-  padding: 0 14px 0 18px;
+  min-height: 72px;
+  padding: 14px 16px 14px 20px;
   background: $amarelo;
-  strong { display: block; font: 800 17px/1.1 $headers-font; }
-  span { font-size: 12px; }
+  strong { display: block; margin-bottom: 4px; font: 800 19px/1.15 $headers-font; }
+  span { font-size: 13px; line-height: 1.3; }
 }
 
 .chat-x {
