@@ -1,8 +1,8 @@
 <%# chat do canto da tela, só para quem adota (ver mostrar_chat? no ApplicationHelper).
     O cachorro ou o gato da home, conforme o seletor da home, espia por cima do botão e, com o chat aberto, por cima da janela.
-    A pergunta vai para o AssistenteController; na página de um pet, vai junto o id dele %>
+    A pergunta vai para o AssistenteController; na página de um pet ou de uma solicitação, vai junto o id do pet %>
 <div class="chat" data-controller="chat" data-action="keydown.esc->chat#fechar"
-     data-chat-url-value="<%= assistente_path %>" data-chat-pet-value="<%= @pet&.id %>">
+     data-chat-url-value="<%= assistente_path %>" data-chat-pet-value="<%= @pet&.id || @match&.pet&.id %>">
   <div class="chat-bicho">
     <%= render(bicho_do_chat == "gato" ? "icones/gato_pincel" : "icones/cao_pincel") %>
   </div>
@@ -23,7 +23,10 @@
       <div class="chat-mensagens" data-chat-target="mensagens">
         <p class="chat-msg">Oi! Quer ajuda para achar o pet ideal ou tirar dúvidas sobre adoção?</p>
         <div class="chat-opcoes">
-          <%= link_to "Achar meu pet ideal", new_adoption_path, class: "chat-opcao" %>
+          <%# só para quem ainda não contou como é a casa: quem já contou já vê os pets que combinam %>
+          <% if current_user.casa.nil? %>
+            <%= link_to "Achar meu pet ideal", new_adoption_path, class: "chat-opcao" %>
+          <% end %>
           <%# perguntas prontas: o texto do botão é a pergunta que vai para a IA %>
           <button type="button" class="chat-opcao" data-action="chat#sugerir">Como funciona a visita?</button>
           <button type="button" class="chat-opcao" data-action="chat#sugerir">O que é a porcentagem de match?</button>
