@@ -64,9 +64,9 @@
       <%# saúde em selos, fora da caixa: o que está em dia vem primeiro, em verde %>
       <div class="pet-saude">
         <h3>Saúde</h3>
-        <% saude = [[@pet.vacinado, "Vacinas em dia", "Vacinas ainda não em dia"],
-                    [@pet.vermifugado, "Vermífugo em dia", "Vermífugo ainda não em dia"],
-                    [@pet.castrado, femea ? "Castrada" : "Castrado", femea ? "Ainda não castrada" : "Ainda não castrado"]] %>
+        <% saude = [[@pet.vacinado, "Vacinas em dia", "Vacinas pendentes"],
+                    [@pet.vermifugado, "Vermífugo em dia", "Vermífugo pendente"],
+                    [@pet.castrado, femea ? "Castrada" : "Castrado", "Castração pendente"]] %>
         <div class="pet-selos">
           <% saude.sort_by { |sim, _, _| sim ? 0 : 1 }.each do |sim, texto_sim, texto_nao| %>
             <span class="<%= "bom" if sim %>"><%= sim ? "✓" : "–" %> <%= sim ? texto_sim : texto_nao %></span>
