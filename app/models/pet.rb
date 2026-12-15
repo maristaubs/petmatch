@@ -26,14 +26,6 @@ class Pet < ApplicationRecord
     user.endereco
   end
 
-  # frase do topo da página do pet, pulando o que estiver vazio
-  # ex.: "Cachorro, macho, adulto, porte pequeno."
-  def descricao
-    partes = [especie.capitalize, sexo, idade]
-    partes << "porte #{porte}" if porte.present? && especie == "cachorro"
-    "#{partes.compact_blank.join(", ")}."
-  end
-
   # "a" para fêmea, "o" para macho: "Quer adotar a Mel?", "Quer adotar o Caramelo?"
   def artigo
     sexo == "fêmea" ? "a" : "o"

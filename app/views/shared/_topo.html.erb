@@ -1,5 +1,6 @@
-<%# faixa amarela com o título da página: render "shared/topo", titulo: "...", texto: "..." (ou pills: [...]) %>
-<div class="topo-pagina">
+<%# faixa amarela com o título da página: render "shared/topo", titulo: "...", texto: "..." (ou pills: [...]);
+    classe: uma classe a mais, para mudar a faixa numa página só %>
+<div class="topo-pagina <%= local_assigns[:classe] %>">
   <div class="container">
     <h1><%= titulo %></h1>
     <% if local_assigns[:texto] %>
