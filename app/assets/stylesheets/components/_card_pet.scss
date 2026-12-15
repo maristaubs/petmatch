@@ -5,20 +5,53 @@
   gap: 20px;
   margin-bottom: 48px;
 }
+// tela larga: a página fica mais larga e cabem 4 cards por linha
+@media (min-width: 1800px) {
+  body:has(.cps) .container { max-width: 1680px; }
+  .cps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+}
 @media (max-width: 700px) { .cps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 @media (max-width: 520px) { .cps { grid-template-columns: minmax(0, 1fr); } }
 
+// a caixa junta o card (link) e o coração; é ela que sobe no hover, para o coração subir junto
+.cp-caixa {
+  position: relative;
+  display: flex;
+  transition: transform .45s $ease;
+  &:hover { transform: translateY(-6px); }
+}
 .cp {
   display: flex;
   flex-direction: column;
+  width: 100%;
   background: $branco;
   border-radius: 24px;
   overflow: hidden;
   color: $preto;
   text-decoration: none;
   box-shadow: 0 1px 0 $linha, 0 10px 30px rgba($preto, .06);
-  transition: transform .45s $ease, box-shadow .45s $ease;
-  &:hover { color: $preto; transform: translateY(-6px); box-shadow: 0 1px 0 $linha, 0 18px 40px rgba($preto, .12); }
+  transition: box-shadow .45s $ease;
+  &:hover { color: $preto; }
+}
+.cp-caixa:hover .cp { box-shadow: 0 1px 0 $linha, 0 18px 40px rgba($preto, .12); }
+
+// coração no canto da foto: salva nos favoritos
+.cp-caixa form { position: absolute; top: 12px; right: 12px; margin: 0; }
+.cp-fav {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: $branco;
+  color: $preto;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba($preto, .18);
+  transition: transform .15s ease;
+  .ico { width: 21px; height: 21px; }
+  &:hover { transform: scale(1.08); }
 }
 
 // quando o pet ainda não tem foto, aparece o ícone da espécie
@@ -32,7 +65,7 @@
   img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s $ease; }
   .ico { width: 38%; height: auto; }
 }
-.cp:hover .cp-foto img { transform: scale(1.04); }
+.cp-caixa:hover .cp-foto img { transform: scale(1.04); }
 
 .cp-corpo { padding: 12px 14px 12px; flex: 1; display: flex; flex-direction: column; }
 .cp-topo {
@@ -40,17 +73,19 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  h2 { margin: 0; font-size: 22px; line-height: 1.1; }
+  h2 { margin: 0; font-size: 26px; line-height: 1.1; }
   span { font-size: 13px; color: $cinza-texto; }
 }
+// idade e porte com a pata, distância com o alfinete, na mesma linha
 .cp-linha {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 4px 0 0;
-  font-size: 13.5px;
-  color: $cinza-texto;
-  .pic { width: 18px; height: 18px; }
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: #4A453D;
+  span { display: inline-flex; align-items: center; gap: 7px; }
+  .pic { width: 16px; height: 16px; flex: none; }
 }
 .cp-corpo .pills { margin-top: 10px; margin-bottom: 12px; }
 .cp-corpo .pill { height: 26px; padding: 0 10px; font-size: 12.5px; }
@@ -96,8 +131,8 @@
   transition: background .35s $ease, color .35s $ease;
   .seta { transition: transform .35s $ease; }
 }
-.cp:hover .cp-ir { background: $preto; color: $amarelo; }
-.cp:hover .cp-ir .seta { transform: translateX(3px); }
+.cp-caixa:hover .cp-ir { background: $preto; color: $amarelo; }
+.cp-caixa:hover .cp-ir .seta { transform: translateX(3px); }
 
 // Anteriores · Página 1 de 5 · Próximos
 .paginas {

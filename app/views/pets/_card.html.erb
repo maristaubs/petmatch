@@ -1,6 +1,8 @@
 <%# card da lista de pets (também usado nos favoritos).
-    Com a casa de quem adota: faixa com a % de match e o porquê; sem casa: pílulas de porte, castração e vacina %>
+    Com a casa de quem adota: faixa com a % de match e o porquê; sem casa: pílulas de porte, castração e vacina.
+    O coração fica fora do link (um botão não pode ficar dentro de outro link) e aparece por cima da foto %>
 <% motivo = adoption.motivo(pet) if adoption %>
+<div class="cp-caixa">
 <%= link_to pet_path(pet), class: "cp" do %>
   <div class="cp-foto">
     <%= render "shared/foto_pet", pet: pet, largura: 600, altura: 500 %>
@@ -13,15 +15,18 @@
     <% if adoption %>
       <%= render "pets/faixa_match", adoption: adoption, pet: pet %>
     <% end %>
-    <%# com a faixa de match, o porte aparece nesta linha %>
-    <% porte = "porte #{pet.porte}" if adoption && pet.especie == "cachorro" && pet.porte.present? %>
-    <p class="cp-linha"><%= render "icones/pata" %><%= [pet.especie.capitalize, pet.idade, porte].compact_blank.join(" · ") %></p>
+    <%# uma linha: idade e porte com a pata, distância com o alfinete.
+        sem casa: espécie e idade, e a cidade no lugar da distância %>
+    <% if adoption %>
+      <% porte = "porte #{pet.porte}" if pet.especie == "cachorro" && pet.porte.present? %>
+      <% bicho = [pet.idade.to_s.capitalize, porte] %>
+    <% else %>
+      <% bicho = [pet.especie.capitalize, pet.idade] %>
+    <% end %>
+    <% perto = adoption && pet.endereco&.geocoded? && adoption.address.geocoded? %>
     <p class="cp-linha">
-      <%= render "icones/local" %>
-      <%= pet.endereco&.cidade %>
-      <% if adoption && pet.endereco&.geocoded? && adoption.address.geocoded? %>
-        · <%= distancia(adoption.address, pet.endereco) %>
-      <% end %>
+      <span><%= render "icones/pata" %><%= bicho.compact_blank.join(" · ") %></span>
+      <span><%= render "icones/local" %><%= perto ? distancia(adoption.address, pet.endereco) : pet.endereco&.cidade %></span>
     </p>
     <% if adoption %>
       <% if motivo %>
@@ -46,3 +51,16 @@
     </div>
   </div>
 <% end %>
+<% if user_signed_in? && current_user.adota? %>
+  <% favorito = favorito_de(pet) %>
+  <% if favorito %>
+    <%= button_to favorite_path(favorito), method: :delete, class: "cp-fav favoritado", aria: { label: "Tirar #{pet.nome} dos favoritos" } do %>
+      <%= render "icones/coracao" %>
+    <% end %>
+  <% else %>
+    <%= button_to pet_favorites_path(pet), class: "cp-fav", aria: { label: "Salvar #{pet.nome} nos favoritos" } do %>
+      <%= render "icones/coracao" %>
+    <% end %>
+  <% end %>
+<% end %>
+</div>

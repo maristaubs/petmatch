@@ -1,0 +1,8 @@
+<%# no topo da lista: como é a casa da pessoa, para a % de match fazer sentido %>
+<% horas = Adoption::HORAS_FORA[adoption.horas_fora] %>
+<% companhias = adoption.companhias.map { |companhia| Adoption::COMPANHIAS[companhia] }.compact %>
+<p class="resumo-casa">
+  Sua casa: <%= adoption.tipo_moradia %>, <%= adoption.tem_criancas ? "com crianças" : "sem crianças" %><% if horas %>, fica vazia <%= horas %> por dia<% end %>.
+  <% if companhias.any? %>Você procura um pet <%= companhias.to_sentence(two_words_connector: " ou ", last_word_connector: " ou ") %>.<% end %>
+  <%= link_to "Mudar", edit_adoption_path(adoption) %>
+</p>

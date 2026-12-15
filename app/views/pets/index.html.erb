@@ -1,6 +1,9 @@
 <% content_for :title, "Pets para adoção · PetMatch" %>
+<%# o coração do card recarrega a página no mesmo lugar, sem voltar para o topo %>
+<%= turbo_refreshes_with method: :morph, scroll: :preserve %>
 <% if @adoption %>
-  <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe %>
+  <%= render "shared/topo", titulo: "Pets que <strong>combinam</strong> com você".html_safe,
+             conteudo: render("pets/resumo_da_casa", adoption: @adoption) %>
   <%= render "pets/filtros", adoption: @adoption %>
 <% else %>
   <%= render "shared/topo", titulo: "Pets para <strong>adoção</strong>".html_safe,
