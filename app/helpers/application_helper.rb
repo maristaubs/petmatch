@@ -14,6 +14,12 @@ module ApplicationHelper
     user_signed_in? && current_user.adota? && TELAS_COM_CHAT.fetch(controller_name, []).include?(action_name)
   end
 
+  # o favorito da pessoa logada para este pet (nil se ela não salvou), buscando todos de uma vez
+  def favorito_de(pet)
+    @favoritos ||= current_user.favorites.index_by(&:pet_id)
+    @favoritos[pet.id]
+  end
+
   # cachorro ou gato no chat, conforme o que a pessoa procura;
   # quem procura os dois (ou ainda não respondeu) vê um deles, sorteado a cada página
   def bicho_do_chat

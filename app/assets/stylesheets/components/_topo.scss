@@ -20,3 +20,8 @@
 // preferências do pedido, em pílulas, embaixo do título da lista
 .topo-pills { margin-top: 14px; }
 .topo-pills .pill { background: $branco; color: $preto; font-weight: 600; }
+
+// lista de pets: o resumo da casa embaixo do título
+.resumo-casa {
+  a { color: $preto; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; }
+}
