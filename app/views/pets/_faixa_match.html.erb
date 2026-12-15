@@ -1,10 +1,18 @@
-<%# faixa da % de match: cinco patinhas e "80% de match"; a cor muda com o nível %>
+<%# faixa da % de match: a foto do pet encostada na de quem adota e "80% de match com você"; a cor do número muda com o nível.
+    fotos: false onde as duas fotos já estão logo acima (card e tela do pedido) %>
 <% porcentagem = adoption.compatibilidade(pet) %>
+<% fotos = local_assigns.fetch(:fotos, true) %>
 <div class="cp-match cp-match-<%= adoption.nivel(pet) %> <%= local_assigns[:classe] %>">
-  <span class="cp-match-patas">
-    <% 5.times do |n| %>
-      <i class="<%= "cheia" if n < (porcentagem / 20.0).round %>"><%= render "icones/pata" %></i>
+  <% if fotos %>
+    <span class="cp-match-fotos">
+      <span><%= render "shared/foto_pet", pet: pet, largura: 96, altura: 96 %></span>
+      <%= render "shared/avatar", user: adoption.user, tamanho: 48 %>
+    </span>
+  <% end %>
+  <span class="cp-match-txt">
+    <span><strong><%= porcentagem %>%</strong> de match</span>
+    <% if fotos %>
+      <small>com você</small>
     <% end %>
   </span>
-  <span class="cp-match-txt"><strong><%= porcentagem %>%</strong> de match</span>
 </div>

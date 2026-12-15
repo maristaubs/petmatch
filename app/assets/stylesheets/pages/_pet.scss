@@ -74,9 +74,12 @@
   padding: 10px 0 14px;
   margin: 0 0 14px;
   border-bottom: 1.5px dotted #E3C98A;
-  .cp-match-patas i { width: 30px; height: 30px; }
+  .cp-match-fotos > * { width: 56px; height: 56px; }
+  .cp-match-fotos > * + * { margin-left: -16px; }
+  .cp-match-fotos i { font-size: 24px; }
   .cp-match-txt { font-size: 19px; }
   .cp-match-txt strong { font-size: 30px; }
+  .cp-match-txt small { font-size: 14px; }
 }
 .pet-caixa-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .pet-caixa-parte { padding-top: 14px; }
