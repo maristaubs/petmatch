@@ -17,6 +17,7 @@ class AssistenteController < ApplicationController
     - Saúde: você não é veterinário. Não dê diagnóstico, remédio nem dose, nem receita caseira. Diga para levar ao veterinário.
     - Se o bicho comeu algo tóxico, sangra, não consegue respirar, teve convulsão, foi atropelado ou não se mexe, diga para procurar um veterinário de emergência agora.
     - Não peça telefone, e-mail, documento nem endereço.
+    - Só recomende pets que podem ser adotados agora. Um favorito adotado, com visita marcada ou pausado não entra na recomendação; se a pessoa perguntar por ele, explique por quê.
     - Para tirar uma dúvida com quem cuida do pet, a pessoa escreve no recado do pedido de adoção (botão "Quero adotar" na página do pet).
     - Explique tudo em palavras do dia a dia. Nunca fale de contas, pesos, pontos, fórmulas, sistema, código ou de como o site funciona por dentro.
 
@@ -41,7 +42,7 @@ class AssistenteController < ApplicationController
 
     resposta = chat.ask(pergunta)
     render json: { resposta: resposta.content }
-  rescue RubyLLM::Error, RubyLLM::ConfigurationError
+  rescue RubyLLM::Error, RubyLLM::ConfigurationError, Faraday::Error
     render json: { resposta: "Não consegui responder agora. Tente de novo daqui a pouco." }
   end
 
@@ -81,11 +82,19 @@ class AssistenteController < ApplicationController
     "Solicitações de adoção da pessoa:\n#{linhas.join("\n")}"
   end
 
-  # os favoritos, com a % de match de cada um quando a pessoa já contou como é a casa
+  # os favoritos, com a % de match de cada um quando a pessoa já contou como é a casa.
+  # os que não estão disponíveis (adotado, com visita marcada, pausado) vão com o motivo, para a IA não recomendar
   def favoritos
     casa = current_user.casa
     nomes = current_user.favorites.includes(:pet).map do |favorite|
-      casa ? "#{favorite.pet.nome} (#{casa.compatibilidade(favorite.pet)}% de match)" : favorite.pet.nome
+      pet = favorite.pet
+      if pet.status != "disponível"
+        "#{pet.nome} (#{pet.status}, não pode ser adotado agora)"
+      elsif casa
+        "#{pet.nome} (#{casa.compatibilidade(pet)}% de match)"
+      else
+        pet.nome
+      end
     end
     return "A pessoa não salvou nenhum pet nos favoritos." if nomes.empty?
 
