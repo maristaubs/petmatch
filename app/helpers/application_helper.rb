@@ -14,6 +14,30 @@ module ApplicationHelper
     user_signed_in? && current_user.adota? && TELAS_COM_CHAT.fetch(controller_name, []).include?(action_name)
   end
 
+  # as perguntas prontas do chat, conforme a página em que a pessoa está
+  def perguntas_do_chat
+    case "#{controller_name}##{action_name}"
+    when "pets#index"
+      ["O que é a porcentagem de match?", "Como escolho o pet certo para mim?"]
+    when "pets#show"
+      ["#{@pet.artigo.capitalize} #{@pet.nome} combina comigo?", "Como peço para adotar?"]
+    when "favorites#index"
+      ["Qual dos meus favoritos combina mais comigo?", "Como peço para adotar?"]
+    when "matches#index"
+      ["Como estão minhas solicitações?", "Quantos pedidos posso fazer?"]
+    when "matches#show"
+      ["O que acontece agora?", "Como me preparo para a visita?"]
+    when "notifications#index"
+      ["Como estão minhas solicitações?", "Como funciona a visita?"]
+    when "configuracoes#show"
+      ["Como mudo as respostas sobre a minha casa?", "Como recupero minha senha?"]
+    when "adoptions#edit"
+      ["Por que vocês perguntam sobre a minha casa?", "O que é a porcentagem de match?"]
+    else
+      ["Como funciona a adoção?", "Como funciona a visita?"]
+    end
+  end
+
   # o favorito da pessoa logada para este pet (nil se ela não salvou), buscando todos de uma vez
   def favorito_de(pet)
     @favoritos ||= current_user.favorites.index_by(&:pet_id)
