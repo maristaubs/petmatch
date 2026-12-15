@@ -3,9 +3,11 @@
     Aberto: o bicho sobe e espia por cima da janela.
     A pergunta vai para o AssistenteController; na página de um pet ou de uma solicitação, vai junto o id do pet %>
 <% bicho = bicho_do_chat == "gato" ? "icones/gato_pincel" : "icones/cao_pincel" %>
+<% conversa = conversa_do_chat %>
 <div class="chat" data-controller="chat"
      data-action="keydown.esc->chat#fechar scroll@window->chat#conferirRodape resize@window->chat#conferirRodape"
-     data-chat-url-value="<%= assistente_path %>" data-chat-pet-value="<%= @pet&.id || @match&.pet&.id %>">
+     data-chat-url-value="<%= assistente_path %>" data-chat-pet-value="<%= @pet&.id || @match&.pet&.id %>"
+     data-chat-conversas-url-value="<%= conversations_path %>" data-chat-conversa-value="<%= conversa&.id %>">
   <div class="chat-bicho">
     <%= render bicho %>
   </div>
@@ -23,9 +25,27 @@
         </button>
       </div>
 
+      <%# abas: a conversa de agora e as anteriores (a lista chega do servidor ao abrir a aba) %>
+      <div class="chat-abas" role="tablist">
+        <button type="button" role="tab" class="chat-aba" aria-selected="true" data-chat-target="abaConversa" data-action="chat#mostrarConversa">Conversa</button>
+        <button type="button" role="tab" class="chat-aba" aria-selected="false" data-chat-target="abaAnteriores" data-action="chat#mostrarAnteriores">Anteriores</button>
+      </div>
+
+      <div class="chat-anteriores" data-chat-target="anteriores" hidden>
+        <button type="button" class="chat-nova" data-action="chat#novaConversa"><%= render "icones/mais" %>Nova conversa</button>
+        <div data-chat-target="lista"></div>
+      </div>
+
       <div class="chat-mensagens" data-chat-target="mensagens">
         <p class="chat-msg">Oi! Quer ajuda para achar o pet ideal ou tirar dúvidas sobre adoção?</p>
-        <div class="chat-opcoes">
+        <%# a última conversa continua de onde parou %>
+        <% if conversa %>
+          <% conversa.messages.order(:created_at).each do |mensagem| %>
+            <p class="chat-msg <%= "chat-msg-minha" if mensagem.papel == "pessoa" %>"><%= mensagem.texto %></p>
+          <% end %>
+        <% end %>
+        <%# as perguntas prontas só aparecem numa conversa nova %>
+        <div class="chat-opcoes" data-chat-target="opcoes" <%= "hidden" if conversa %>>
           <%# só para quem ainda não contou como é a casa: quem já contou já vê os pets que combinam %>
           <% if current_user.casa.nil? %>
             <%= link_to "Achar meu pet ideal", new_adoption_path, class: "chat-opcao" %>
@@ -37,7 +57,7 @@
         </div>
       </div>
 
-      <form class="chat-enviar" data-action="submit->chat#enviar">
+      <form class="chat-enviar" data-chat-target="formulario" data-action="submit->chat#enviar">
         <label for="chat-pergunta" class="visually-hidden">Sua pergunta</label>
         <input id="chat-pergunta" type="text" placeholder="Escreva sua pergunta" autocomplete="off" data-chat-target="pergunta">
         <button type="submit" aria-label="Enviar"><%= render "icones/seta" %></button>

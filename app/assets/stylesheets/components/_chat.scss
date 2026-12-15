@@ -208,6 +208,58 @@
   svg { width: 14px; height: 14px; }
 }
 
+// abas: Conversa e Anteriores
+.chat-abas { display: flex; gap: 4px; padding: 10px 14px 0; }
+.chat-aba {
+  flex: 1;
+  padding: 8px 0 10px;
+  border: 0;
+  border-bottom: 2.5px solid #EFE9DB;
+  background: none;
+  font: 600 13px/1 $body-font;
+  color: $cinza-texto;
+  &[aria-selected="true"] { color: $preto; border-color: $preto; }
+}
+
+// aba Anteriores: "Nova conversa" e a lista das conversas
+.chat-anteriores {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: $cinza-texto;
+  > div { display: flex; flex-direction: column; gap: 8px; }
+}
+.chat-nova {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: $preto;
+  color: $branco;
+  font: 600 13.5px/1 $body-font;
+  .ico { width: 14px; height: 14px; }
+}
+.chat-conversa {
+  padding: 11px 13px;
+  border: 1.5px solid #EFE9DB;
+  border-radius: 14px;
+  background: $branco;
+  text-align: left;
+  &:hover { border-color: $preto; }
+  &.atual { background: $creme; border-color: #F0DFA6; }
+  small { display: block; margin-bottom: 4px; font: 600 11.5px/1.2 $body-font; color: $cinza-texto; }
+  span { display: block; font: 500 13.5px/1.35 $body-font; color: $preto; }
+}
+// as partes escondidas pela aba (o display delas é flex, que venceria o hidden)
+.chat-anteriores[hidden], .chat-mensagens[hidden], .chat-enviar[hidden], .chat-opcoes[hidden] { display: none; }
+
 .chat-mensagens {
   flex: 1;
   overflow-y: auto;
