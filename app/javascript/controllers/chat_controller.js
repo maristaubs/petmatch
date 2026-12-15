@@ -1,9 +1,15 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Chat do canto da tela: abre e fecha a janela (o bicho sobe junto pelo CSS, com a classe chat-aberto).
-// Ainda não tem quem responda: a pergunta aparece na conversa e o chat avisa que está aprendendo.
+// Chat do canto da tela: abre e fecha a janela (o bicho sobe junto pelo CSS, com a classe chat-aberto)
+// e manda a pergunta para o AssistenteController, que responde com a IA.
 export default class extends Controller {
   static targets = ["botao", "mensagens", "pergunta"]
+  static values = { url: String, pet: String }
+
+  connect() {
+    // a conversa até aqui, para a IA lembrar do que já foi falado
+    this.historico = []
+  }
 
   alternar() {
     if (this.element.classList.contains("chat-aberto")) {
@@ -26,14 +32,35 @@ export default class extends Controller {
     this.botaoTarget.setAttribute("aria-label", "Abrir o chat")
   }
 
-  enviar(event) {
+  async enviar(event) {
     event.preventDefault()
     const texto = this.perguntaTarget.value.trim()
-    if (texto === "") return
+    if (texto === "" || this.esperando) return
 
     this.mensagem(texto, "chat-msg chat-msg-minha")
-    this.mensagem("Ainda estou aprendendo a responder. Em breve vou poder te ajudar com isso!", "chat-msg")
     this.perguntaTarget.value = ""
+    this.esperando = true
+    const resposta = this.mensagem("Digitando…", "chat-msg chat-msg-digitando")
+
+    try {
+      const pedido = await fetch(this.urlValue, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ pergunta: texto, historico: this.historico, pet_id: this.petValue })
+      })
+      const dados = await pedido.json()
+      resposta.textContent = dados.resposta
+      this.historico.push({ papel: "pessoa", texto: texto }, { papel: "assistente", texto: dados.resposta })
+    } catch {
+      resposta.textContent = "Não consegui responder agora. Tente de novo daqui a pouco."
+    }
+    resposta.classList.remove("chat-msg-digitando")
+    this.esperando = false
+    this.mensagensTarget.scrollTop = this.mensagensTarget.scrollHeight
   }
 
   // textContent (e não innerHTML) para o que a pessoa digitou aparecer só como texto
@@ -43,5 +70,6 @@ export default class extends Controller {
     paragrafo.textContent = texto
     this.mensagensTarget.appendChild(paragrafo)
     this.mensagensTarget.scrollTop = this.mensagensTarget.scrollHeight
+    return paragrafo
   }
 }

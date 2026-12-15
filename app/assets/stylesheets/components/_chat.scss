@@ -163,6 +163,8 @@
   background: $preto;
   color: $branco;
 }
+// enquanto a resposta não chega
+.chat-msg-digitando { color: $cinza-texto; }
 
 .chat-opcoes { display: flex; flex-wrap: wrap; gap: 6px; }
 .chat-opcao {
