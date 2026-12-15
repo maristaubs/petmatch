@@ -1,8 +1,15 @@
 module ApplicationHelper
   # telas onde aparece o chat do canto (controller => ações)
-  TELAS_COM_CHAT = { "pets" => %w[index show], "favorites" => %w[index], "matches" => %w[index] }.freeze
+  TELAS_COM_CHAT = {
+    "pets" => %w[index show],
+    "favorites" => %w[index],
+    "matches" => %w[index show],
+    "notifications" => %w[index],
+    "configuracoes" => %w[show],
+    "adoptions" => %w[edit]
+  }.freeze
 
-  # o chat é só para quem adota: na lista de pets, na página do pet, nos favoritos e em "Minhas solicitações"
+  # o chat é só para quem adota, nas telas da lista acima
   def mostrar_chat?
     user_signed_in? && current_user.adota? && TELAS_COM_CHAT.fetch(controller_name, []).include?(action_name)
   end
