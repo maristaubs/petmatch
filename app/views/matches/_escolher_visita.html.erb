@@ -42,7 +42,7 @@
     <%# quem cuida ainda não escolheu os horários: qualquer dia e hora %>
     <div class="visita-lado">
       <%= f.input :data_visita, as: :datetime, html5: true, label: "Quando você quer visitar?",
-                  input_html: { min: Date.tomorrow.strftime("%Y-%m-%dT00:00") } %>
+                  input_html: { min: Date.current.strftime("%Y-%m-%dT00:00") } %>
       <%= render "shared/enviar", texto: "Confirmar visita" %>
     </div>
   <% end %>
