@@ -13,19 +13,6 @@ module MatchesHelper
     "#{dia_por_extenso(data)}, às #{data.hour}h"
   end
 
-  # "hoje", "amanhã", "ontem" ou "17/12"
-  def dia_curto(data)
-    if data.to_date == Date.current
-      "hoje"
-    elsif data.to_date == Date.tomorrow
-      "amanhã"
-    elsif data.to_date == Date.yesterday
-      "ontem"
-    else
-      data.strftime("%d/%m")
-    end
-  end
-
   # a visita não aconteceu e a pessoa precisa escolher outro dia
   def remarcar_visita?(match)
     match.status == "aceito" && match.data_visita.nil? &&
