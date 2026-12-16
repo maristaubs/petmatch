@@ -16,7 +16,10 @@ module ApplicationHelper
 
   # a conversa que aparece ao abrir o chat: a última em que a pessoa falou (nil se ainda não conversou)
   def conversa_do_chat
-    current_user.conversations.where.associated(:messages).distinct.order(updated_at: :desc).first
+      conversas = current_user.conversations.where.associated(:messages).distinct.order(updated_at: :desc)
+      pet = @pet || @match&.pet
+      conversas = conversas.where(pet: pet) if pet
+      conversas.first
   end
 
   # as perguntas prontas do chat, conforme a página em que a pessoa está

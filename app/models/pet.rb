@@ -4,6 +4,7 @@ class Pet < ApplicationRecord
 
   has_many :matches, dependent: :destroy
   has_many :favorites, dependent: :destroy
+  has_many :conversations, dependent: :nullify
   has_many_attached :photos
 
   # quanto tempo fica bem sozinho (vazio = não se sabe)

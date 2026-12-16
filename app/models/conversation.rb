@@ -1,6 +1,7 @@
 # uma conversa do chat do canto da tela: as perguntas de quem adota e as respostas da IA
 class Conversation < ApplicationRecord
   belongs_to :user
+  belongs_to :pet, optional: true
   has_many :messages, dependent: :destroy
 
   # a primeira pergunta, que dá nome à conversa na aba "Anteriores"
