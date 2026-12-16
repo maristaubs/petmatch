@@ -16,6 +16,8 @@
   margin-top: 28px;
 }
 @media (max-width: 760px) { .pedidos-grade { grid-template-columns: minmax(0, 1fr); } }
+// um pedido só fica no meio, embaixo do título
+.pedidos-grade-um { grid-template-columns: minmax(0, 450px); justify-content: center; }
 
 // card de um pedido em andamento
 .pedido {

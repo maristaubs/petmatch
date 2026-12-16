@@ -1,0 +1,72 @@
+<%# card de Meus pets: o pet, a situação dele em duas linhas e o que dá para fazer %>
+<% pendentes = pet.matches.where(status: "pendente") %>
+<% visita = pet.visita %>
+<% adocao = pet.matches.find_by(status: "adotado") %>
+<% esperando = pendentes.any? || visita&.visita_feita? %>
+<article class="meu-pet <%= "meu-pet-esperando" if esperando %> <%= "pausado" if pet.status == "pausado" %>"
+         data-meus-pets-target="pet" data-nome="<%= pet.nome %>" data-aba="<%= aba_do_pet(pet) %>">
+  <%= link_to pet_path(pet), class: "meu-pet-foto" do %>
+    <%= render "shared/foto_pet", pet: pet, largura: 600, altura: 450 %>
+  <% end %>
+
+  <div class="meu-pet-corpo">
+    <h2><%= link_to pet.nome, pet_path(pet) %></h2>
+    <small class="meu-pet-info"><%= [pet.especie&.capitalize, pet.sexo, pet.idade].compact.join(" · ") %></small>
+
+    <div class="meu-pet-situacao situacao-<%= esperando ? "esperando" : aba_do_pet(pet) %>">
+      <i></i>
+      <p>
+        <% if pendentes.any? %>
+          <strong><%= pendentes.size %> <%= pendentes.size == 1 ? "solicitação" : "solicitações" %> para responder</strong>
+          <%= pendentes.map { |match| match.adoption.user.nome }.join(", ") %>
+        <% elsif visita&.visita_feita? %>
+          <strong>Como foi a visita?</strong>
+          <%= visita.adoption.user.nome %> veio <%= dia_curto(visita.data_visita) %>, <%= visita.data_visita.hour %>h
+        <% elsif visita %>
+          <strong>Visita <%= dia_curto(visita.data_visita) %>, <%= visita.data_visita.hour %>h</strong>
+          com <%= visita.adoption.user.nome %>
+        <% elsif pet.status == "adotado" %>
+          <strong>Adotad<%= pet.artigo %></strong>
+          <%= adocao ? "por #{adocao.adoption.user.nome}" : "fora do app" %>
+        <% elsif pet.status == "pausado" %>
+          <strong>Pausad<%= pet.artigo %></strong>
+          não aparece na lista
+        <% else %>
+          <strong>Na lista</strong>
+          sem solicitações
+        <% end %>
+      </p>
+    </div>
+
+    <div class="meu-pet-acoes">
+      <% if pendentes.any? %>
+        <%= link_to "Ver solicitação", pendentes.size == 1 ? match_path(pendentes.first) : pedidos_recebidos_path, class: "meu-pet-botao" %>
+      <% elsif visita&.visita_feita? %>
+        <%= link_to "Contar como foi", match_path(visita), class: "meu-pet-botao" %>
+      <% end %>
+
+      <div class="meu-pet-links">
+        <%= link_to "Editar", edit_pet_path(pet) %>
+        <% if pet.status == "adotado" %>
+          <%= link_to "Ver adoção", match_path(adocao) if adocao %>
+        <% elsif pet.status == "visita marcada" %>
+          <%# o pet volta sozinho para a lista se a visita não der certo %>
+          <%= link_to "Ver a visita", match_path(visita) if visita && !visita.visita_feita? %>
+        <% else %>
+          <%# pausar tira o pet da lista por um tempo (ficou doente, está em tratamento...) %>
+          <% if pet.status == "pausado" %>
+            <%= button_to "Voltar para a lista", pet_path(pet), method: :patch, params: { pet: { status: "disponível" } } %>
+          <% else %>
+            <%= button_to "Pausar", pet_path(pet), method: :patch, params: { pet: { status: "pausado" } } %>
+          <% end %>
+          <%# quem teve a solicitação aprovada é marcado como adotado depois da visita, na tela do pedido.
+              Este botão é para quando o pet foi adotado por alguém de fora do app %>
+          <% unless pet.matches.exists?(status: "aceito") %>
+            <%= button_to "Marcar como adotad#{pet.artigo}", pet_path(pet), method: :patch, params: { pet: { status: "adotado" } },
+                          form: { data: { turbo_confirm: "Marcar #{pet.artigo} #{pet.nome} como adotad#{pet.artigo}? #{pet.artigo.upcase} #{pet.nome} sai da lista de pets e as solicitações abertas são encerradas." } } %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,5 +1,8 @@
 <%# "Minhas solicitações" e "Adoções em andamento": em andamento em cima, depois adotados e encerradas %>
 <% andamento = pedidos.select { |m| ["pendente", "aceito"].include?(m.status) } %>
+<%# primeiro os pedidos que esperam alguma coisa de quem está vendo %>
+<% agora, depois = andamento.partition { |m| esperando_por_mim?(m, sou_quem_cuida) } %>
+<% andamento = agora + depois %>
 <% adotados = pedidos.select { |m| m.status == "adotado" } %>
 <% encerradas = pedidos - andamento - adotados %>
 
@@ -19,7 +22,7 @@
     </p>
   <% end %>
 
-  <div class="pedidos-grade">
+  <div class="pedidos-grade <%= "pedidos-grade-um" if andamento.size == 1 %>">
     <% andamento.each do |match| %>
       <%= render "matches/match", match: match, sou_quem_cuida: sou_quem_cuida %>
     <% end %>

@@ -77,7 +77,10 @@ class PetsController < ApplicationController
   end
 
   def meus
-    @pets = current_user.pets.order(created_at: :desc)
+    pets = current_user.pets.order(created_at: :desc)
+    # primeiro os pets que esperam alguma coisa de quem cuida
+    esperando, outros = pets.partition { |pet| pet.esperando_quem_cuida? }
+    @pets = esperando + outros
   end
 
   def edit

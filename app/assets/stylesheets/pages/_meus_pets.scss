@@ -1,0 +1,146 @@
+// meus pets: abas por situação, busca pelo nome e um card por pet
+
+.meus-pets { padding-bottom: 64px; }
+
+// abas e busca na mesma linha
+.meus-pets-barra {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid $linha;
+}
+.meus-pets-abas {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  button {
+    background: none;
+    border: 0;
+    border-bottom: 2.5px solid transparent;
+    margin-bottom: -1px;
+    padding: 12px 12px 14px;
+    font-weight: 600;
+    font-size: 15px;
+    color: $cinza-texto;
+    white-space: nowrap;
+    span { font-weight: 500; margin-left: 4px; color: rgba($preto, .35); }
+    &:hover { color: $preto; }
+    &.ativa { color: $preto; border-bottom-color: $preto; span { color: $preto; } }
+    &.vazia { color: rgba($preto, .35); }
+  }
+}
+.meus-pets-busca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 300px;
+  height: 42px;
+  margin: 0 0 8px;
+  padding: 0 14px;
+  border: 1.5px solid $linha;
+  border-radius: 12px;
+  background: $branco;
+  svg { width: 17px; height: 17px; flex: none; fill: none; stroke: $cinza-texto; stroke-width: 2.2; stroke-linecap: round; }
+  input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 15px; color: $preto; }
+  &:focus-within { border-color: $preto; }
+}
+
+.meus-pets-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+.meus-pets-vazio { color: $cinza-texto; margin: 28px 4px; }
+
+// card de um pet
+.meu-pet {
+  display: flex;
+  flex-direction: column;
+  background: $branco;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba($preto, .06), 0 6px 18px rgba($preto, .05);
+}
+.meu-pet-foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: $creme;
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ico { width: 56px; height: 56px; }
+}
+.meu-pet.pausado .meu-pet-foto img { filter: grayscale(1); opacity: .55; }
+.meu-pet-corpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  h2 { font-size: 1.3rem; margin: 0 0 -8px; line-height: 1.1; }
+  h2 a { color: $preto; text-decoration: none; }
+}
+.meu-pet.pausado h2 a { color: $cinza-texto; }
+.meu-pet-info { font-size: 13px; color: $cinza-texto; }
+
+// a situação: um ponto de cor e duas linhas curtas
+.meu-pet-situacao {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  i { flex: none; width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: rgba($preto, .25); }
+  p { margin: 0; font-size: 13.5px; line-height: 1.35; color: $cinza-texto; }
+  strong { display: block; font-size: 15px; font-weight: 600; color: $preto; }
+}
+.situacao-disponivel i { background: $aprovado; }
+.situacao-disponivel strong { font-weight: 500; }
+.situacao-visita i { background: $preto; box-shadow: 0 0 0 2.5px $amarelo; }
+.situacao-adotado i { background: $amarelo; }
+.situacao-pausado strong { font-weight: 500; color: $cinza-texto; }
+.situacao-esperando i { background: $amarelo; box-shadow: 0 0 0 3px rgba($amarelo, .35); }
+
+// o que dá para fazer: a ação principal é botão; as outras, discretas
+.meu-pet-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid $linha;
+}
+.meu-pet-botao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 38px;
+  border-radius: 10px;
+  background: $preto;
+  color: $branco;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  &:hover { background: #333; color: $branco; }
+}
+.meu-pet-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+  form { margin: 0; }
+  a, button { background: none; border: 0; padding: 0; color: $cinza-texto; font-weight: 500; text-decoration: none; }
+  a:hover, button:hover { color: $preto; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+// pet que espera alguma coisa de quem cuida
+.meu-pet-esperando { box-shadow: 0 0 0 2px $amarelo, 0 6px 18px rgba($preto, .06); }
+.meu-pet-esperando .meu-pet-corpo { background: $creme; }
+.meu-pet-esperando .meu-pet-acoes { border-top-color: rgba($amarelo, .5); }
+
+@media (max-width: 760px) {
+  .meus-pets-barra { flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+  .meus-pets-busca { flex: none; margin: 0; }
+  .meus-pets-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .meu-pet-corpo { padding: 12px; }
+}
