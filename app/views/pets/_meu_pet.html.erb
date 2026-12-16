@@ -3,10 +3,14 @@
 <% visita = pet.visita %>
 <% adocao = pet.matches.find_by(status: "adotado") %>
 <% esperando = pendentes.any? || visita&.visita_feita? %>
-<article class="meu-pet <%= "meu-pet-esperando" if esperando %> <%= "adotado" if pet.status == "adotado" %>"
+<article class="meu-pet <%= "meu-pet-esperando" if esperando %>"
          data-meus-pets-target="pet" data-nome="<%= pet.nome %>" data-aba="<%= aba_do_pet(pet) %>">
   <%= link_to pet_path(pet), class: "meu-pet-foto" do %>
     <%= render "shared/foto_pet", pet: pet, largura: 480, altura: 360 %>
+    <%# o selo que as ONGs colocam na foto quando o pet vai para casa %>
+    <% if pet.status == "adotado" %>
+      <span class="meu-pet-selo">Adotad<%= pet.artigo %></span>
+    <% end %>
   <% end %>
 
   <div class="meu-pet-corpo">
