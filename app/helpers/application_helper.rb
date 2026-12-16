@@ -65,7 +65,8 @@ module ApplicationHelper
   # opções do Cloudinary para uma foto de pet no tamanho pedido.
   # se quem cadastrou enquadrou a foto (arrastar e zoom), corta primeiro esse pedaço
   def opcoes_da_foto(pet, photo, largura, altura)
-    opcoes = { width: largura, height: altura, crop: :fill, gravity: :auto }
+    # fetch_format e quality automáticos: o Cloudinary manda o formato e a compressão mais leves para o navegador
+    opcoes = { width: largura, height: altura, crop: :fill, gravity: :auto, fetch_format: :auto, quality: :auto }
     recorte = pet.recortes[photo.key]
     return opcoes if recorte.blank?
 

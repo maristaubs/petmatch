@@ -6,7 +6,7 @@
 <article class="meu-pet <%= "meu-pet-esperando" if esperando %> <%= "pausado" if pet.status == "pausado" %>"
          data-meus-pets-target="pet" data-nome="<%= pet.nome %>" data-aba="<%= aba_do_pet(pet) %>">
   <%= link_to pet_path(pet), class: "meu-pet-foto" do %>
-    <%= render "shared/foto_pet", pet: pet, largura: 600, altura: 450 %>
+    <%= render "shared/foto_pet", pet: pet, largura: 480, altura: 360 %>
   <% end %>
 
   <div class="meu-pet-corpo">
