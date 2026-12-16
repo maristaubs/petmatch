@@ -32,6 +32,16 @@ class Pet < ApplicationRecord
     sexo == "fêmea" ? "a" : "o"
   end
 
+  # a visita aprovada e com dia escolhido (a mais próxima)
+  def visita
+    matches.where(status: "aceito").where.not(data_visita: nil).order(:data_visita).first
+  end
+
+  # tem solicitação para responder ou visita para contar como foi
+  def esperando_quem_cuida?
+    matches.where(status: "pendente").exists? || visita&.visita_feita?
+  end
+
   # adotado: sai da lista de pets e as outras solicitações abertas são encerradas,
   # com aviso para quem pediu. match_adotado = a solicitação de quem levou o pet (se veio pelo app)
   def marcar_como_adotado(match_adotado = nil)

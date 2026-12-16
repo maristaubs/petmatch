@@ -13,6 +13,19 @@ module MatchesHelper
     "#{dia_por_extenso(data)}, às #{data.hour}h"
   end
 
+  # "hoje", "amanhã", "ontem" ou "17/12"
+  def dia_curto(data)
+    if data.to_date == Date.current
+      "hoje"
+    elsif data.to_date == Date.tomorrow
+      "amanhã"
+    elsif data.to_date == Date.yesterday
+      "ontem"
+    else
+      data.strftime("%d/%m")
+    end
+  end
+
   # a visita não aconteceu e a pessoa precisa escolher outro dia
   def remarcar_visita?(match)
     match.status == "aceito" && match.data_visita.nil? &&
@@ -41,11 +54,20 @@ module MatchesHelper
     elsif match.visita_feita?
       sou_quem_cuida ? "Conte como foi a visita" : "Esperando #{quem_cuida} confirmar a adoção"
     elsif match.data_visita
-      "Visita #{visita_por_extenso(match.data_visita)}"
+      visita_por_extenso(match.data_visita).capitalize
     elsif remarcar_visita?(match)
       sou_quem_cuida ? "Esperando #{pessoa} escolher outro dia" : "A visita não aconteceu. Escolha outro dia"
     else
       sou_quem_cuida ? "Esperando #{pessoa} escolher o dia da visita" : "Falta escolher o dia da visita"
+    end
+  end
+
+  # pedidos que esperam alguma coisa de quem está vendo a lista
+  def esperando_por_mim?(match, sou_quem_cuida)
+    if sou_quem_cuida
+      match.status == "pendente" || match.visita_feita?
+    else
+      match.status == "aceito" && match.data_visita.nil?
     end
   end
 
