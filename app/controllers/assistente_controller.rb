@@ -31,9 +31,10 @@ class AssistenteController < ApplicationController
     pergunta = params[:pergunta].to_s.strip.first(500)
     return render json: { resposta: "Escreva a sua pergunta." } if pergunta.blank?
 
-    # sem conversa (primeira pergunta ou "Nova conversa"), começa uma
-    conversa = current_user.conversations.find_by(id: params[:conversation_id]) ||
-           current_user.conversations.create!(pet: Pet.find_by(id: params[:pet_id]))
+    # sem conversa (primeira pergunta ou "Nova conversa"), começa uma, ligada ao pet da página
+    conversa = current_user.conversations.find_by(id: params[:conversation_id])
+    conversa ||= current_user.conversations.create!(pet: Pet.find_by(id: params[:pet_id]))
+
     chat = RubyLLM.chat(provider: :openai, assume_model_exists: true)
     chat.with_instructions("#{INSTRUCOES}\n#{perguntas_frequentes}\n#{sobre_a_casa}\n#{solicitacoes}\n#{favoritos}\n#{sobre_o_pet}")
 
