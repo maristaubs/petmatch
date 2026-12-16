@@ -73,7 +73,7 @@ module MatchesHelper
 
   def proximo_passo(match, sou_quem_cuida)
     if match.status == "pendente"
-      sou_quem_cuida ? "Responder" : "Ver solicitação"
+      "Ver solicitação"
     elsif match.visita_feita?
       sou_quem_cuida ? "Contar como foi" : "Ver solicitação"
     elsif match.data_visita

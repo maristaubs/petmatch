@@ -40,7 +40,7 @@
 
     <div class="meu-pet-acoes">
       <% if pendentes.any? %>
-        <%= link_to "Responder", pendentes.size == 1 ? match_path(pendentes.first) : pedidos_recebidos_path, class: "meu-pet-botao" %>
+        <%= link_to "Ver solicitação", pendentes.size == 1 ? match_path(pendentes.first) : pedidos_recebidos_path, class: "meu-pet-botao" %>
       <% elsif visita&.visita_feita? %>
         <%= link_to "Contar como foi", match_path(visita), class: "meu-pet-botao" %>
       <% end %>
