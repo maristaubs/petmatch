@@ -46,25 +46,35 @@
       <% end %>
 
       <div class="meu-pet-links">
-        <%= link_to "Editar", edit_pet_path(pet) %>
-        <% if pet.status == "adotado" %>
-          <%= link_to "Ver adoção", match_path(adocao) if adocao %>
+        <%= link_to edit_pet_path(pet), class: "meu-pet-editar" do %>
+          <%= render "icones/lapis" %> Editar
+        <% end %>
+        <% if pet.status == "adotado" && adocao %>
+          <%= link_to "Ver adoção", match_path(adocao), class: "meu-pet-editar" %>
         <% elsif pet.status == "visita marcada" %>
           <%# o pet volta sozinho para a lista se a visita não der certo %>
-          <%= link_to "Ver a visita", match_path(visita) if visita && !visita.visita_feita? %>
-        <% else %>
-          <%# pausar tira o pet da lista por um tempo (ficou doente, está em tratamento...) %>
-          <% if pet.status == "pausado" %>
-            <%= button_to "Voltar para a lista", pet_path(pet), method: :patch, params: { pet: { status: "disponível" } } %>
-          <% else %>
-            <%= button_to "Pausar", pet_path(pet), method: :patch, params: { pet: { status: "pausado" } } %>
-          <% end %>
-          <%# quem teve a solicitação aprovada é marcado como adotado depois da visita, na tela do pedido.
-              Este botão é para quando o pet foi adotado por alguém de fora do app %>
-          <% unless pet.matches.exists?(status: "aceito") %>
-            <%= button_to "Marcar como adotad#{pet.artigo}", pet_path(pet), method: :patch, params: { pet: { status: "adotado" } },
-                          form: { data: { turbo_confirm: "Marcar #{pet.artigo} #{pet.nome} como adotad#{pet.artigo}? #{pet.artigo.upcase} #{pet.nome} sai da lista de pets e as solicitações abertas são encerradas." } } %>
-          <% end %>
+          <%= link_to "Ver a visita", match_path(visita), class: "meu-pet-editar" if visita && !visita.visita_feita? %>
+        <% elsif pet.status != "adotado" %>
+          <%# as ações que se usam menos ficam no menu dos três pontinhos %>
+          <div class="dropup">
+            <button type="button" class="meu-pet-mais" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mais ações">
+              <%= render "icones/tres_pontos" %>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end">
+              <%# pausar tira o pet da lista por um tempo (ficou doente, está em tratamento...) %>
+              <% if pet.status == "pausado" %>
+                <%= button_to "Voltar para a lista", pet_path(pet), method: :patch, params: { pet: { status: "disponível" } }, class: "dropdown-item" %>
+              <% else %>
+                <%= button_to "Pausar", pet_path(pet), method: :patch, params: { pet: { status: "pausado" } }, class: "dropdown-item" %>
+              <% end %>
+              <%# quem teve a solicitação aprovada é marcado como adotado depois da visita, na tela do pedido.
+                  Este botão é para quando o pet foi adotado por alguém de fora do app %>
+              <% unless pet.matches.exists?(status: "aceito") %>
+                <%= button_to "Marcar como adotad#{pet.artigo}", pet_path(pet), method: :patch, params: { pet: { status: "adotado" } }, class: "dropdown-item",
+                              form: { data: { turbo_confirm: "Marcar #{pet.artigo} #{pet.nome} como adotad#{pet.artigo}? #{pet.artigo.upcase} #{pet.nome} sai da lista de pets e as solicitações abertas são encerradas." } } %>
+              <% end %>
+            </div>
+          </div>
         <% end %>
       </div>
     </div>
