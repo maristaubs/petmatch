@@ -72,6 +72,26 @@
 
 .painel-linha { margin-bottom: 24px; }
 .painel-linha legend { font: 600 14px $body-font; margin-bottom: 10px; }
+// a casa da pessoa, no fim do painel: não filtra, só mostra o que conta para o match
+.sua-casa { margin-top: 28px; padding-top: 24px; border-top: 1px solid #ECE6D6; }
+.sua-casa-topo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.sua-casa-topo h3 { font: 700 13px $body-font; text-transform: uppercase; letter-spacing: .06em; margin: 0; }
+.sua-casa-topo a { color: $preto; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.sua-casa p { font-size: 14px; color: #5F5A52; margin: 0 0 14px; }
+.sua-casa-etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
+.sua-casa-etiquetas span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 9px;
+  border-radius: 99px;
+  background: #FBF6E8;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.sua-casa-etiquetas svg { display: block; width: auto; height: 22px; }
+
 .painel-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .painel-chip input { position: absolute; opacity: 0; pointer-events: none; }
 .painel-chip span {
