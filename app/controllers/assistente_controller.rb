@@ -18,6 +18,8 @@ class AssistenteController < ApplicationController
     - Se o bicho comeu algo tóxico, sangra, não consegue respirar, teve convulsão, foi atropelado ou não se mexe, diga para procurar um veterinário de emergência agora.
     - Não peça telefone, e-mail, documento nem endereço.
     - Só recomende pets que podem ser adotados agora. Um favorito adotado, com visita marcada ou pausado não entra na recomendação; se a pessoa perguntar por ele, explique por quê.
+    - Os favoritos marcados como "pode ser adotado agora" estão disponíveis: fale deles com segurança, sem dizer que não sabe se estão disponíveis.
+    - Se a pessoa estiver em dúvida entre os favoritos, diga qual combina mais com a casa e a rotina dela e por quê, com o jeito de cada pet. A escolha é dela.
     - Para tirar uma dúvida com quem cuida do pet, a pessoa escreve no recado do pedido de adoção (botão "Quero adotar" na página do pet).
     - Explique tudo em palavras do dia a dia. Nunca fale de contas, pesos, pontos, fórmulas, sistema, código ou de como o site funciona por dentro.
 
@@ -88,23 +90,25 @@ class AssistenteController < ApplicationController
     "Solicitações de adoção da pessoa:\n#{linhas.join("\n")}"
   end
 
-  # os favoritos, com a % de match de cada um quando a pessoa já contou como é a casa.
+  # os favoritos, com o jeito de cada um e a % de match quando a pessoa já contou como é a casa.
   # os que não estão disponíveis (adotado, com visita marcada, pausado) vão com o motivo, para a IA não recomendar
   def favoritos
     casa = current_user.casa
-    nomes = current_user.favorites.includes(:pet).map do |favorite|
+    linhas = current_user.favorites.includes(:pet).map do |favorite|
       pet = favorite.pet
       if pet.status != "disponível"
         "#{pet.nome} (#{pet.status}, não pode ser adotado agora)"
-      elsif casa
-        "#{pet.nome} (#{casa.compatibilidade(pet)}% de match)"
       else
-        pet.nome
+        linha = "#{pet.nome}: pode ser adotado agora; #{pet.especie}, #{pet.sexo}, #{pet.idade}#{", porte #{pet.porte}" if pet.porte.present?}, " \
+                "energia #{pet.energia || 'não se sabe'}; convive com crianças: #{convive(pet.convive_com_criancas)}; " \
+                "vive bem em apartamento: #{convive(pet.se_adapta_a_ape)}"
+        linha += "; #{casa.compatibilidade(pet)}% de match" if casa
+        linha
       end
     end
-    return "A pessoa não salvou nenhum pet nos favoritos." if nomes.empty?
+    return "A pessoa não salvou nenhum pet nos favoritos." if linhas.empty?
 
-    "Pets que a pessoa salvou nos favoritos: #{nomes.to_sentence(last_word_connector: ' e ')}."
+    "Pets que a pessoa salvou nos favoritos:\n#{linhas.join("\n")}"
   end
 
   # na página de um pet ou de uma solicitação: a pessoa pode perguntar sobre ele
