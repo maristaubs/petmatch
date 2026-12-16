@@ -1,20 +1,47 @@
-<%# rodapé: preto, com o pelo preto subindo; marca à esquerda e os links em colunas na mesma linha %>
+<%# rodapé: preto, com o pelo preto subindo. Quem entrou vê só a marca e a ajuda, porque os outros links já estão na navbar %>
 <%= render "icones/pelo", cor: "#141414", classe: "pelo-rodape" %>
-<footer class="rodape">
+<footer class="rodape <%= "rodape-curto" if user_signed_in? %>">
   <div class="container">
-    <div class="rodape-grade">
-      <div class="rodape-marca">
-        <%= link_to root_path, class: "plaquinha", aria: { label: "PetMatch, página inicial" } do %>
-          <%= render "icones/focinho" %>
-        <% end %>
-        <p>Cachorros e gatos esperando uma casa, perto de você.</p>
+    <% if user_signed_in? %>
+      <%= link_to root_path, class: "plaquinha", aria: { label: "PetMatch, página inicial" } do %>
+        <%= render "icones/focinho" %>
+      <% end %>
+      <p class="rodape-linha">
+        <span>© 2026 PetMatch</span>
+        <span class="rodape-ponto">·</span>
+        <%= link_to "Perguntas frequentes", perguntas_frequentes_path %>
+      </p>
+    <% else %>
+      <div class="rodape-grade">
+        <div class="rodape-marca">
+          <%= link_to root_path, class: "plaquinha", aria: { label: "PetMatch, página inicial" } do %>
+            <%= render "icones/focinho" %>
+          <% end %>
+          <p>Cachorros e gatos esperando uma casa, perto de você.</p>
+        </div>
+        <div class="rodape-colunas">
+          <div>
+            <h3>Explorar</h3>
+            <ul>
+              <li><%= link_to "Ver os pets", pets_path(todos: true) %></li>
+              <li><%= link_to "Perguntas frequentes", perguntas_frequentes_path %></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Criar conta</h3>
+            <ul>
+              <li><%= link_to "Quero adotar", new_user_registration_path(quem: "adotar") %></li>
+              <li><%= link_to "Quero doar", new_user_registration_path(quem: "doar") %></li>
+            </ul>
+            <p class="rodape-entrar">Já tem conta? <%= link_to "Entrar", new_user_session_path %></p>
+          </div>
+        </div>
       </div>
-      <%= render "shared/rodape_links" %>
-    </div>
-    <div class="rodape-fim">
-      <span>© 2026 PetMatch</span>
-      <span class="rodape-autoria"><b>Desenvolvido por</b> Mari, João e Jonathan</span>
-      <a href="#" class="rodape-subir">Voltar para o topo ↑</a>
-    </div>
+      <div class="rodape-fim">
+        <span>© 2026 PetMatch</span>
+        <span class="rodape-autoria"><b>Desenvolvido por</b> Mari, João e Jonathan</span>
+        <a href="#" class="rodape-subir">Voltar para o topo ↑</a>
+      </div>
+    <% end %>
   </div>
 </footer>
