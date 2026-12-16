@@ -1,0 +1,40 @@
+<%# no fim do painel de filtros: como é a casa da pessoa, em etiquetas com os desenhos das perguntas %>
+<% horas = { 4 => ["relogio_4", "Até 4h sozinho"], 8 => ["relogio_8", "4 a 8h sozinho"], 12 => ["relogio_12", "Mais de 8h sozinho"] } %>
+<% companhias = { "sofa" => "sofa", "brincadeira" => "bolinha", "aventura" => "montanha" } %>
+<%# de calmo para agitado, na ordem das perguntas %>
+<% procura = Adoption::COMPANHIAS.keys & adoption.companhias %>
+<div class="sua-casa">
+  <div class="sua-casa-topo">
+    <h3>Sua casa</h3>
+    <%= link_to "Editar", edit_adoption_path(adoption) %>
+  </div>
+  <p>É assim que a gente sabe quais pets combinam com você.</p>
+  <div class="sua-casa-etiquetas">
+    <% if adoption.tipo_moradia == "apartamento" %>
+      <span><%= render "icones/moradia_apartamento" %>Apartamento</span>
+    <% else %>
+      <span><%= render "icones/casa" %>Casa</span>
+    <% end %>
+    <span><%= render(adoption.tem_criancas ? "icones/crianca_sim" : "icones/crianca_nao") %><%= adoption.tem_criancas ? "Com crianças" : "Sem crianças" %></span>
+    <% if adoption.tem_cachorros %>
+      <span><%= render "icones/cachorro" %>Já tem cachorro</span>
+    <% end %>
+    <% if adoption.tem_gatos %>
+      <span><%= render "icones/gato" %>Já tem gato</span>
+    <% end %>
+    <% unless adoption.tem_cachorros || adoption.tem_gatos %>
+      <span><%= render "icones/pata" %>Sem outros bichos</span>
+    <% end %>
+    <% if horas[adoption.horas_fora] %>
+      <span><%= render "icones/#{horas[adoption.horas_fora][0]}" %><%= horas[adoption.horas_fora][1] %></span>
+    <% end %>
+    <% if procura.any? %>
+      <span>
+        <% procura.each do |companhia| %>
+          <%= render "icones/#{companhias[companhia]}" %>
+        <% end %>
+        Procura pet <%= procura.map { |companhia| Adoption::COMPANHIAS[companhia] }.to_sentence(two_words_connector: " ou ", last_word_connector: " ou ") %>
+      </span>
+    <% end %>
+  </div>
+</div>
