@@ -5,9 +5,9 @@
     <%# preferência em lista (espécie, porte, idade): aqui só uma resposta, mas o nome termina em [] %>
     <%= f.radio_button campo, valor, name: "adoption[#{campo}][]", id: "adoption_#{campo}_#{valor}",
                                      checked: f.object.send(campo) == [valor],
-                                     data: { action: "change->perguntas#escolher" } %>
+                                     data: { action: "click->perguntas#escolher" } %>
   <% else %>
-    <%= f.radio_button campo, valor, data: { action: "change->perguntas#escolher" } %>
+    <%= f.radio_button campo, valor, data: { action: "click->perguntas#escolher" } %>
   <% end %>
   <span class="opcao-desenho">
     <% if local_assigns[:icone] %>

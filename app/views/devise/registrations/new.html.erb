@@ -11,13 +11,13 @@
       <h1>O que te traz <strong>aqui</strong>?</h1>
       <div class="opcoes opcoes-bichos">
         <label class="opcao">
-          <%= radio_button_tag :quem, "adotar", false, data: { action: "change->perguntas#escolher" } %>
+          <%= radio_button_tag :quem, "adotar", false, data: { action: "click->perguntas#escolher" } %>
           <span class="opcao-desenho"><%= render "icones/quero_adotar" %></span>
           <span class="opcao-nome">Quero adotar</span>
           <small class="opcao-apoio">procuro um pet</small>
         </label>
         <label class="opcao">
-          <%= radio_button_tag :quem, "doar", false, data: { action: "change->perguntas#escolher" } %>
+          <%= radio_button_tag :quem, "doar", false, data: { action: "click->perguntas#escolher" } %>
           <span class="opcao-desenho"><%= render "icones/tenho_pet" %></span>
           <span class="opcao-nome">Tenho pet para doar</span>
           <small class="opcao-apoio">procuro uma casa para ele</small>
@@ -33,13 +33,13 @@
     <p class="pergunta-sub">Ou cuida dos bichos por conta própria.</p>
     <div class="opcoes opcoes-bichos">
       <label class="opcao">
-        <%= radio_button_tag :ong, "sim", params[:ong] == "sim", data: { action: "change->perguntas#escolher" } %>
+        <%= radio_button_tag :ong, "sim", params[:ong] == "sim", data: { action: "click->perguntas#escolher" } %>
         <span class="opcao-desenho"><%= render "icones/abrigo" %></span>
         <span class="opcao-nome">Sou de uma ONG</span>
         <small class="opcao-apoio">temos abrigo ou lar temporário</small>
       </label>
       <label class="opcao">
-        <%= radio_button_tag :ong, "nao", params[:ong] == "nao", data: { action: "change->perguntas#escolher" } %>
+        <%= radio_button_tag :ong, "nao", params[:ong] == "nao", data: { action: "click->perguntas#escolher" } %>
         <span class="opcao-desenho"><%= render "icones/casa_gato" %></span>
         <span class="opcao-nome">Cuido por conta própria</span>
         <small class="opcao-apoio">o pet está comigo em casa</small>

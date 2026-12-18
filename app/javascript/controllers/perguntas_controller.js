@@ -3,9 +3,12 @@ import { Controller } from "@hotwired/stimulus"
 // Mostra uma pergunta por vez. Clicar numa opção ou apertar Enter vai para a próxima;
 // na última, envia o formulário.
 export default class extends Controller {
-  static targets = ["passo", "progresso", "voltar"]
+  static targets = ["passo", "progresso", "voltar", "erro", "falha"]
 
   connect() {
+    this.element.addEventListener("turbo:submit-end", (event) => {
+      if (event.detail.error) this.avisarFalha("a conexão caiu")
+    })
     // se o Rails voltou com erro, começa na pergunta que deu erro
     const comErro = this.passoTargets.findIndex((passo) => passo.querySelector(".is-invalid"))
     // a primeira pergunta pode não valer para esta pessoa (ex.: "é de uma ONG?" para quem adota)
@@ -25,10 +28,28 @@ export default class extends Controller {
       // envia uma vez só: clicar de novo enquanto carrega criava o mesmo endereço duas vezes
       if (this.enviando) return
       this.enviando = true
+      this.erroTarget.hidden = true
       this.element.requestSubmit()
+      // internet ruim pode não dar erro nem resposta: depois de 15 segundos, avisa
+      this.demora = setTimeout(() => this.avisarFalha("sem resposta em 15 segundos"), 15000)
     } else {
       this.mostrar(proximo)
     }
+  }
+
+  // o envio falhou: mostra o aviso embaixo da pergunta e deixa enviar de novo
+  avisarFalha(motivo) {
+    clearTimeout(this.demora)
+    this.enviando = false
+    this.falhaTarget.disabled = false
+    this.falhaTarget.value = motivo
+    this.passoTargets[this.atual].append(this.erroTarget)
+    this.erroTarget.hidden = false
+  }
+
+  disconnect() {
+    clearTimeout(this.demora)
+    clearTimeout(this.espera)
   }
 
   // pergunta que não vale para o que a pessoa já respondeu (ex.: porte para quem quer gato):
@@ -59,7 +80,9 @@ export default class extends Controller {
   escolher(event) {
     // "O que te traz aqui?": as cores mudam na hora para o perfil escolhido
     if (event.target.name === "quem") document.body.classList.toggle("perfil-cuida", event.target.value === "doar")
-    setTimeout(() => this.avancar(), 350)
+    // trocou de opção bem rápido: só o último clique conta
+    clearTimeout(this.espera)
+    this.espera = setTimeout(() => this.avancar(), 350)
   }
 
   enter(event) {
@@ -76,6 +99,8 @@ export default class extends Controller {
   }
 
   mostrar(indice) {
+    clearTimeout(this.espera)
+    this.erroTarget.hidden = true
     this.atual = indice
     this.passoTargets.forEach((passo, i) => passo.classList.toggle("ativa", i === indice))
     this.progressoTarget.style.width = `${((indice + 1) / this.passoTargets.length) * 100}%`

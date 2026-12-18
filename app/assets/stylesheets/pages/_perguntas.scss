@@ -199,3 +199,36 @@ button.opcao-tanto-faz { background: none; border: 0; border-bottom: 2px solid $
 .opcoes-bichos .relogio { width: clamp(80px, 12vw, 104px); }
 .opcoes-tres.opcoes-marcar .opcao-desenho { min-height: clamp(90px, 13vw, 118px); align-items: center; }
 @media (max-width: 520px) { .opcoes-tres .opcao { flex: 1 1 28%; } .opcoes-tres .opcao-apoio { font-size: 12px; } }
+
+// o envio falhou: caixa de erro embaixo das respostas, com o botão para tentar de novo
+.erro-envio {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  max-width: 680px;
+  margin: 28px auto 0;
+  padding: 16px 16px 16px 20px;
+  text-align: left;
+  background: $branco;
+  border: 3px solid $recusado;
+  border-radius: 20px;
+  b { color: mix($preto, $recusado, 12%); font-size: 17px; }
+  p { margin: 2px 0 0; font-size: 15px; }
+  .botao { margin: 0; }
+}
+.erro-sinal {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: $recusado;
+  color: $branco;
+  font-weight: 800;
+  font-size: 22px;
+}
+@media (max-width: 620px) {
+  .erro-envio { grid-template-columns: auto 1fr; padding: 16px; }
+  .erro-envio .botao { grid-column: 1 / -1; justify-self: center; }
+}
