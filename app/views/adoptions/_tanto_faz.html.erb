@@ -4,9 +4,9 @@
   <% if f.object.send(campo).is_a?(Array) %>
     <%# lista vazia = tanto faz %>
     <%= f.radio_button campo, "", name: "adoption[#{campo}][]", id: "adoption_#{campo}_tanto_faz",
-                                  data: { action: "change->perguntas#escolher" } %>
+                                  data: { action: "click->perguntas#escolher" } %>
   <% else %>
-    <%= f.radio_button campo, valor, data: { action: "change->perguntas#escolher" } %>
+    <%= f.radio_button campo, valor, data: { action: "click->perguntas#escolher" } %>
   <% end %>
   <%= texto %>
 </label>

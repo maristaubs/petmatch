@@ -1,0 +1,11 @@
+<%# aparece embaixo da última pergunta quando o envio falha (o controller "perguntas" mostra).
+    "falha_no_envio" vai junto na nova tentativa: fica registrado no log do servidor %>
+<div class="erro-envio" role="alert" data-perguntas-target="erro" hidden>
+  <span class="erro-sinal" aria-hidden="true">!</span>
+  <div>
+    <b>Suas respostas não foram enviadas</b>
+    <p>A conexão falhou.</p>
+  </div>
+  <%= render "shared/continuar", texto: "Tentar de novo" %>
+  <%= hidden_field_tag :falha_no_envio, "", id: nil, disabled: true, data: { perguntas_target: "falha" } %>
+</div>
