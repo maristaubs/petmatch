@@ -80,4 +80,4 @@ end
 gem "faker", "~> 3.8"
 
 gem "geocoder", "~> 1.8"
-gem "ruby_llm", "~> 1.16.0"
+gem "ruby_llm", "~> 2.2.3"
